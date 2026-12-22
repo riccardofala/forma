@@ -2,23 +2,39 @@
 
 **Think messy. Prompt clearly.**
 
-Forma is a free Codex skill by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes the brief and leaves implementation to you.
+Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes the brief and leaves implementation to you.
 
 If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.gumroad.com/l/forma). A $5 contribution means a lot to me and helps me keep improving Forma.
 
 ## Install
 
-1. [Download the skill ZIP](docs/forma.zip) using GitHub’s download button and extract it.
-2. Place the extracted `forma` folder in `~/.agents/skills/` for personal use or in your project’s `.agents/skills/`. The final path should end in `forma/SKILL.md`. Back up existing preferences before upgrading.
-3. Start a new Codex chat, type `$forma` and select Forma. If it is missing, restart Codex.
+[Download the skill ZIP](https://riccardofala.github.io/forma/forma.zip) and unzip it. Copy the entire `forma` folder, including `SKILL.md` and `preferences.md`. Create the parent directories if needed. Back up your preferences before upgrading.
+
+### Codex
+
+1. Copy `forma` to `~/.agents/skills/forma/` for all your projects or `.agents/skills/forma/` inside one project.
+2. Start a new Codex chat, type `$forma`, select Forma and add your notes. If it is missing, restart Codex.
+
+### Claude Code
+
+1. Copy `forma` to `~/.claude/skills/forma/` for all your local projects or `.claude/skills/forma/` inside one project.
+2. Start a new Claude Code session. For a project installation, start it in that project. Type `/forma` followed by your notes.
 
 ## Try it
 
-> $forma i want my photography portfolio in framer to feel like prints on a table. drag around, tap to zoom, close and land exactly where i was. need a grid too, easy to update, works on phones.
+**Codex**
 
-[Read the complete photo wall prompt and explore two more examples](https://riccardofala.github.io/forma/#demo). Forma adjusts the detail to the scope of each task.
+```text
+$forma photography site in Framer... serif type, old magazine colours, subtle scroll effects. keep it minimal.
+```
 
-For a fix, try `$forma fix the gallery jumping when I go back, keep my existing layout`. Include the relevant source or screenshots again when moving the prompt to another chat.
+**Claude Code**
+
+```text
+/forma photography site in Framer... serif type, old magazine colours, subtle scroll effects. keep it minimal.
+```
+
+[Explore the example prompts](https://riccardofala.github.io/forma/#demo). You can paste the result into your preferred AI tool. Include relevant screenshots or source files again when switching chats.
 
 Edit [preferences.md](forma/preferences.md) to set your preferred language, detail and design conventions. Keep secrets out of this file. Forma uses your selected model. The skill has no separate API or subscription. Your usual model usage limits apply.
 
