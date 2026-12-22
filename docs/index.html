@@ -1,128 +1,127 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forma — A free prompt writing skill for Codex by Riccardo Fala</title>
+<title>Forma | A free prompt writing skill for Codex by Riccardo Fala</title>
 <meta name="description" content="Turn rough design notes into clear prompts for Codex, Claude and ChatGPT. Download Forma and try a Framer example.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@600&amp;family=Mozilla+Text:wght@400;500;600&amp;display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edece7;color:#0e0e10;font:400 18px/1.42 "Mozilla Text",sans-serif;letter-spacing:-.02em}header,main,section,footer{padding-inline:max(6.94vw,(100vw - 1440px)/2)}header,footer,nav,.intro,.label{display:flex;align-items:center;justify-content:space-between;gap:18px}header,footer,nav,.label,small{font:500 16px/24px "Mozilla Text",sans-serif;letter-spacing:.02em;text-transform:uppercase}header{height:72px}header,main{background:#0c0c0e;color:white}header b{font:600 26px "Mozilla Headline",sans-serif;letter-spacing:-.05em}i,small{color:#3f33ff;font-style:normal}a{color:inherit;text-underline-offset:5px}header a,footer a{text-decoration:none}a:hover{text-decoration:underline}nav{font-weight:400;gap:30px}.cta{background:white;color:#0e0e10;padding:10px 19px;border-radius:32px}.cta:hover{background:#3f33ff;color:white;text-decoration:none}main{padding-top:clamp(72px,9vw,155px);padding-bottom:72px}h1,h2{font:600 min(11.57vw,192px)/.8 "Mozilla Headline",sans-serif;letter-spacing:-.07em;margin:0 0 0 -.044em}h2{font-size:clamp(40px,5.7vw,82px);letter-spacing:-.05em;line-height:1.12;margin-top:32px}.intro{margin-top:76px;align-items:end}.intro p{max-width:470px;margin:0}.intro a{white-space:nowrap}section{padding-block:96px}.label{justify-content:flex-start;gap:20px}article,ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin:56px 0 0;padding:0;list-style:none}article{grid-template-columns:1fr .8fr 1fr;align-items:center}article p{margin:0}article p:first-child{font:600 clamp(26px,2.4vw,40px)/1.12 "Mozilla Headline",sans-serif;letter-spacing:-.04em}svg{width:100%}section+section,footer{border-top:1px solid #c9c8c3}li small{display:block;margin-bottom:16px}code{font: .9em monospace;overflow-wrap:anywhere}footer{padding-block:32px;flex-wrap:wrap;font-size:13px}
-@media(max-width:800px){header,main,section,footer{padding-inline:18px}nav{gap:14px;font-size:12px}.cta{padding:7px 12px}body{font-size:16px;line-height:1.45;letter-spacing:-.01em}main{padding-block:88px 48px}h1{font-size:13vw}.intro,article,ol{display:grid;grid-template-columns:1fr;gap:32px}section{padding-block:56px}article,ol{margin-top:32px}svg{max-width:320px}h2{margin-top:24px}}
+*{box-sizing:border-box}body{margin:0;background:#edece7;color:#0e0e10;font:400 18px/1.42 "Mozilla Text",sans-serif;letter-spacing:-.02em}header,main,section,footer{padding-inline:max(6.94vw,(100vw - 1440px)/2)}header,footer,nav,.intro,.label{display:flex;align-items:center;justify-content:space-between;gap:18px}header,footer,nav,.label,small{font:500 16px/24px "Mozilla Text",sans-serif;letter-spacing:.02em;text-transform:uppercase}header{height:72px}header,main{background:#0c0c0e;color:white}header b{font:600 26px "Mozilla Headline",sans-serif;letter-spacing:-.05em}i,small{color:#3f33ff;font-style:normal}a{color:inherit;text-underline-offset:5px}header a,footer a{text-decoration:none}a:hover{text-decoration:underline}nav{font-weight:400;gap:30px}.cta{background:white;color:#0e0e10;padding:10px 19px;border-radius:32px}.cta:hover{background:#3f33ff;color:white;text-decoration:none}main{padding-top:clamp(72px,9vw,155px);padding-bottom:72px}h1,h2{font:600 min(11.57vw,192px)/.8 "Mozilla Headline",sans-serif;letter-spacing:-.07em;margin:0 0 0 -.044em}h2{font-size:clamp(40px,5.7vw,82px);letter-spacing:-.05em;line-height:1.12;margin-top:32px}.intro{margin-top:76px;align-items:end}.intro p{max-width:470px;margin:0}.intro a{white-space:nowrap}section{padding-block:96px}.label{justify-content:flex-start;gap:20px}ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin:56px 0 0;padding:0;list-style:none}section+section,footer{border-top:1px solid #c9c8c3}li small{display:block;margin-bottom:16px}code{font: .9em monospace;overflow-wrap:anywhere}footer{padding-block:32px;flex-wrap:wrap;font-size:13px}
+@media(max-width:800px){header,main,section,footer{padding-inline:18px}nav{gap:14px;font-size:12px}.cta{padding:7px 12px}body{font-size:16px;line-height:1.45;letter-spacing:-.01em}main{padding-block:88px 48px}h1{font-size:13vw}.intro,ol{display:grid;grid-template-columns:1fr;gap:32px}section{padding-block:56px}ol{margin-top:32px}svg{max-width:320px}h2{margin-top:24px}}
 
-.showcase{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.examples{display:flex;gap:28px}
-.examples button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;min-height:44px;font:500 17px "Mozilla Text",sans-serif;color:#55544f;cursor:pointer}
-.examples button:hover,.examples button[aria-pressed=true]{color:#3f33ff;border-color:currentColor}
-button:focus-visible{outline:2px solid #3f33ff;outline-offset:4px}
-.demo{grid-template-columns:1fr 1.04fr;gap:6vw;align-items:start;margin-top:36px}
-.cap{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;font-size:15px}
-.cap button{background:#0e0e10;color:white;border:0;border-radius:28px;padding:12px 19px;font:500 14px "Mozilla Text",sans-serif;cursor:pointer}
-.cap button:hover{background:#3f33ff}
-.paper{background:#3f33ff;color:white;padding:clamp(22px,2.6vw,48px);overflow:hidden}
-.paper .note{font:600 clamp(25px,2.45vw,44px)/1.1 "Mozilla Headline",sans-serif;letter-spacing:-.04em;margin:16px 0 0;text-wrap:pretty}
+#demo{max-width:820px;margin:auto}
+.showcase .label{font:500 16px/1.5 "Mozilla Text",sans-serif;letter-spacing:.02em;margin:0}
+.examples{display:flex;gap:clamp(12px,4vw,36px);border-bottom:1px solid #aaa9a4;margin:22px 0 28px}
+.examples button,#back{font:500 clamp(14px,3.8vw,18px) "Mozilla Text",sans-serif;background:none;border:0;border-bottom:3px solid transparent;min-height:48px;color:#494845;padding:0;cursor:pointer}
+.examples button[aria-pressed=true],.examples button:hover,#back{color:#3f33ff;border-color:currentColor}
+button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.demo{display:block;margin:0}
+.paper{background:#3f33ff;color:white;padding:clamp(20px,4vw,42px)}
+.paper .note{font:600 clamp(26px,4vw,42px)/1.12 "Mozilla Headline",sans-serif;letter-spacing:-.04em;margin:16px 0 0;text-wrap:pretty}
 .paper i{color:#d4fc86}
-.demo #brief .lead{font:600 clamp(34px,3.55vw,64px)/1.06 "Mozilla Headline",sans-serif;letter-spacing:-.05em;text-wrap:balance;margin:22px 0 28px}
-#brief p+p{margin-top:16px;max-width:54ch;text-wrap:pretty}
-.paper svg{width:100%;margin:24px auto 0;max-width:580px}
-.paper svg g[data-art]{display:none}
-.paper[data-example="0"] [data-art="0"],.paper[data-example="1"] [data-art="1"],.paper[data-example="2"] [data-art="2"]{display:block}
-@media(prefers-reduced-motion:no-preference){.paper g[data-art]{animation:arrive .4s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(12px)}}}
-@media(max-width:800px){.demo{grid-template-columns:1fr;gap:24px;margin-top:20px}.examples{width:100%;justify-content:space-between;gap:6px}.examples button{font-size:clamp(14px,4vw,17px)}.showcase{gap:16px}.cap{min-height:24px}.paper svg{max-width:340px;margin-top:12px}.demo #brief .lead{margin:18px 0}.paper .note{font-size:clamp(23px,6.6vw,34px)}}
-#expand{margin-top:22px;border:0;background:none;color:#3f33ff;cursor:pointer;padding:10px 0;font:500 17px "Mozilla Text",sans-serif}#brief p{white-space:pre-line}#brief strong{display:block;margin-bottom:4px}#brief p[hidden]{display:none}
-@media(min-width:801px){.paper{position:sticky;top:24px}}
-@media(max-width:420px){.cap button{font-size:13px;padding:12px}.cap{font-size:13px}}
+.cap,h3{font:500 15px/1.5 "Mozilla Text",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #bab9b4;margin:32px 0 24px;padding-bottom:18px}
+#copy{border:0;border-radius:28px;background:#0e0e10;color:white;padding:14px 20px;cursor:pointer;font:500 15px "Mozilla Text",sans-serif}
+#copy:hover{background:#3f33ff}#copy:focus-visible{outline-color:#3f33ff}
+#brief{line-height:1.6;overflow-wrap:anywhere}
+#brief .lead{font:600 clamp(32px,5vw,56px)/1.04 "Mozilla Headline",sans-serif;letter-spacing:-.05em;margin:0 0 24px;text-wrap:balance}
+#brief h4{font:600 clamp(23px,3vw,30px)/1.16 "Mozilla Headline",sans-serif;letter-spacing:-.035em;margin:36px 0 12px}
+#brief h4 span,#count{color:#3f33ff}
+#brief ul{padding-left:1.25em}#brief li{margin:8px 0}
+#brief p{margin:0;max-width:68ch}
+#back{margin-top:28px}
+@media(max-width:400px){.examples{justify-content:space-between;gap:4px}.tools{align-items:flex-start;flex-direction:column}}
 </style></head>
 <body><header><a href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a><nav><a href="https://github.com/riccardofala/forma">GitHub ↗</a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma">Gumroad ↗</a></nav></header>
 <main><h1>Think messy.<br>Prompt clearly.</h1>
 <div class="intro"><p>Forma is a free Codex skill. Give it your rough design notes and get a clear prompt to use in Codex, Claude or ChatGPT.</p><a href="#install">How to install ↓</a></div></main>
-<section><div class="showcase"><div class="label"><small>(01)</small>From note to prompt</div>
+<section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><h2 class="label" id="demo-title"><small>(01)</small>From note to prompt</h2>
 <div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Photo wall</button><button type="button" aria-pressed="false">Kinetic type</button><button type="button" aria-pressed="false">Night radio</button></div>
 </div><article class="demo">
-<div class="paper" data-example="0"><div class="cap">Your note</div>
-<p class="note"><i>$forma</i> photos scattered on a big table. drag around, tap one to zoom, then back to the same spot.</p>
-<svg viewBox="0 0 500 290" aria-hidden="true">
-<g data-art="0" fill="#edece7">
-<g transform="translate(40 73) rotate(-14 84 90)"><rect width="157" height="184"/><path fill="#13131a" d="M9 9H148V159H9Z"/><circle fill="#ff7756" cx="73" cy="66" r="44"/><path fill="#edece7" d="M9 129L48 86L80 112L128 64L148 85V159H9Z"/></g>
-<g transform="translate(298 54) rotate(13 75 90)"><rect width="160" height="188"/><path fill="#c6ef82" d="M9 9H151V163H9Z"/><path fill="#121213" d="M9 163V142Q44 95 92 87T151 38V163Z"/><circle cx="55" cy="48" r="21" fill="#3f33ff"/></g>
-<g transform="translate(150 28) rotate(-5 96 114)"><rect width="198" height="228" stroke="#151515" stroke-width="1"/><path fill="#a5baff" d="M10 10H188V200H10Z"/><circle cx="100" cy="89" r="56" fill="#fff6da"/><path fill="#3f33ff" d="M10 153L49 105L67 125L113 69L188 152V200H10Z"/><path fill="#111124" d="M10 184L77 140L98 150L157 103L188 127V200H10Z"/></g></g>
-<g data-art="1" fill="#d4fc86" text-anchor="middle" font-family="Mozilla Headline,sans-serif" font-weight="600" letter-spacing="-8"><text x="246" y="46" font-size="44" textLength="440" lengthAdjust="spacingAndGlyphs">PULSE</text><text x="246" y="104" font-size="74" textLength="440" lengthAdjust="spacingAndGlyphs">PULSE</text><text x="246" y="211" font-size="140" textLength="440" lengthAdjust="spacingAndGlyphs">PULSE</text><text x="246" y="262" font-size="64" textLength="440" lengthAdjust="spacingAndGlyphs">PULSE</text></g>
-<g data-art="2" fill="none" stroke="#edece7"><path d="M250 14v22" transform="rotate(-120 250 148)"/><path d="M250 14v10" transform="rotate(-116 250 148)"/><path d="M250 14v10" transform="rotate(-112 250 148)"/><path d="M250 14v10" transform="rotate(-108 250 148)"/><path d="M250 14v10" transform="rotate(-104 250 148)"/><path d="M250 14v22" transform="rotate(-100 250 148)"/><path d="M250 14v10" transform="rotate(-96 250 148)"/><path d="M250 14v10" transform="rotate(-92 250 148)"/><path d="M250 14v10" transform="rotate(-88 250 148)"/><path d="M250 14v10" transform="rotate(-84 250 148)"/><path d="M250 14v22" transform="rotate(-80 250 148)"/><path d="M250 14v10" transform="rotate(-76 250 148)"/><path d="M250 14v10" transform="rotate(-72 250 148)"/><path d="M250 14v10" transform="rotate(-68 250 148)"/><path d="M250 14v10" transform="rotate(-64 250 148)"/><path d="M250 14v22" transform="rotate(-60 250 148)"/><path d="M250 14v10" transform="rotate(-56 250 148)"/><path d="M250 14v10" transform="rotate(-52 250 148)"/><path d="M250 14v10" transform="rotate(-48 250 148)"/><path d="M250 14v10" transform="rotate(-44 250 148)"/><path d="M250 14v22" transform="rotate(-40 250 148)"/><path d="M250 14v10" transform="rotate(-36 250 148)"/><path d="M250 14v10" transform="rotate(-32 250 148)"/><path d="M250 14v10" transform="rotate(-28 250 148)"/><path d="M250 14v10" transform="rotate(-24 250 148)"/><path d="M250 14v22" transform="rotate(-20 250 148)"/><path d="M250 14v10" transform="rotate(-16 250 148)"/><path d="M250 14v10" transform="rotate(-12 250 148)"/><path d="M250 14v10" transform="rotate(-8 250 148)"/><path d="M250 14v10" transform="rotate(-4 250 148)"/><path d="M250 14v22" transform="rotate(0 250 148)"/><path d="M250 14v10" transform="rotate(4 250 148)"/><path d="M250 14v10" transform="rotate(8 250 148)"/><path d="M250 14v10" transform="rotate(12 250 148)"/><path d="M250 14v10" transform="rotate(16 250 148)"/><path d="M250 14v22" transform="rotate(20 250 148)"/><path d="M250 14v10" transform="rotate(24 250 148)"/><path d="M250 14v10" transform="rotate(28 250 148)"/><path d="M250 14v10" transform="rotate(32 250 148)"/><path d="M250 14v10" transform="rotate(36 250 148)"/><path d="M250 14v22" transform="rotate(40 250 148)"/><path d="M250 14v10" transform="rotate(44 250 148)"/><path d="M250 14v10" transform="rotate(48 250 148)"/><path d="M250 14v10" transform="rotate(52 250 148)"/><path d="M250 14v10" transform="rotate(56 250 148)"/><path d="M250 14v22" transform="rotate(60 250 148)"/><path d="M250 14v10" transform="rotate(64 250 148)"/><path d="M250 14v10" transform="rotate(68 250 148)"/><path d="M250 14v10" transform="rotate(72 250 148)"/><path d="M250 14v10" transform="rotate(76 250 148)"/><path d="M250 14v22" transform="rotate(80 250 148)"/><path d="M250 14v10" transform="rotate(84 250 148)"/><path d="M250 14v10" transform="rotate(88 250 148)"/><path d="M250 14v10" transform="rotate(92 250 148)"/><path d="M250 14v10" transform="rotate(96 250 148)"/><path d="M250 14v22" transform="rotate(100 250 148)"/><path d="M250 14v10" transform="rotate(104 250 148)"/><path d="M250 14v10" transform="rotate(108 250 148)"/><path d="M250 14v10" transform="rotate(112 250 148)"/><path d="M250 14v10" transform="rotate(116 250 148)"/><path d="M250 14v22" transform="rotate(120 250 148)"/><circle cx="250" cy="148" r="95" fill="#101012" stroke="none"/><g transform="translate(125 74) scale(.5)" stroke="#d4fc86" stroke-width="1.5"><ellipse cx="250" cy="148" rx="70" ry="104" transform="rotate(0 250 148)"/><ellipse cx="250" cy="148" rx="75" ry="104" transform="rotate(7 250 148)"/><ellipse cx="250" cy="148" rx="80" ry="104" transform="rotate(14 250 148)"/><ellipse cx="250" cy="148" rx="85" ry="104" transform="rotate(21 250 148)"/><ellipse cx="250" cy="148" rx="90" ry="104" transform="rotate(28 250 148)"/><ellipse cx="250" cy="148" rx="95" ry="104" transform="rotate(35 250 148)"/><ellipse cx="250" cy="148" rx="100" ry="104" transform="rotate(42 250 148)"/><ellipse cx="250" cy="148" rx="105" ry="104" transform="rotate(49 250 148)"/><ellipse cx="250" cy="148" rx="110" ry="104" transform="rotate(56 250 148)"/><ellipse cx="250" cy="148" rx="115" ry="104" transform="rotate(63 250 148)"/><ellipse cx="250" cy="148" rx="120" ry="104" transform="rotate(70 250 148)"/><ellipse cx="250" cy="148" rx="125" ry="104" transform="rotate(77 250 148)"/><ellipse cx="250" cy="148" rx="130" ry="104" transform="rotate(84 250 148)"/><ellipse cx="250" cy="148" rx="135" ry="104" transform="rotate(91 250 148)"/><ellipse cx="250" cy="148" rx="140" ry="104" transform="rotate(98 250 148)"/><ellipse cx="250" cy="148" rx="145" ry="104" transform="rotate(105 250 148)"/><ellipse cx="250" cy="148" rx="150" ry="104" transform="rotate(112 250 148)"/><ellipse cx="250" cy="148" rx="155" ry="104" transform="rotate(119 250 148)"/><ellipse cx="250" cy="148" rx="160" ry="104" transform="rotate(126 250 148)"/><ellipse cx="250" cy="148" rx="165" ry="104" transform="rotate(133 250 148)"/><ellipse cx="250" cy="148" rx="170" ry="104" transform="rotate(140 250 148)"/><ellipse cx="250" cy="148" rx="175" ry="104" transform="rotate(147 250 148)"/><ellipse cx="250" cy="148" rx="180" ry="104" transform="rotate(154 250 148)"/><ellipse cx="250" cy="148" rx="185" ry="104" transform="rotate(161 250 148)"/><ellipse cx="250" cy="148" rx="190" ry="104" transform="rotate(168 250 148)"/></g><path stroke-width="5" stroke="#d4fc86" d="M321 76l29 -29"/><text x="250" y="278" text-anchor="middle" stroke="none" fill="white" font-size="17" letter-spacing="4">TOKYO  02:14</text></g></svg></div>
-<div><div class="cap">Forma’s prompt<button type="button" id="copy" aria-live="polite">Copy full prompt</button></div>
-<div id="brief" aria-live="polite"></div><button id="expand" aria-controls="brief" aria-expanded="false">View full prompt</button></div></article>
+<div class="paper"><h3>Your note</h3><p class="note"><i>$forma</i> <span id="note"></span></p></div>
+<div class="tools"><h3>Forma’s prompt <span id="count" role="status"></span></h3><button type="button" id="copy" aria-live="polite">Copy full prompt</button></div>
+<div id="brief"></div><button id="back" type="button">Back to examples ↑</button></article></div>
 <script>
 const examples=[
   [
     "Photo wall",
-    "photo wall in framer. prints scattered on a big table. drag around, tap to zoom, close and land exactly where i was.",
-    "Build a Framer gallery that feels like a table covered in photographic prints.",
-    "Give visitors a way to explore the whole table, pick up a single print and put it back without losing their place. Make that return journey the defining interaction.",
-    "Art direction\nUse a warm paper background, thin white borders and shallow shadows. Keep each photograph’s original proportions. As a starting point, rotate prints by up to six degrees. Vary their size and allow slight overlaps, leaving enough of every image visible to select it.",
-    "Layout and state\nGenerate a repeatable arrangement from stable image IDs. Store the table position separately from the selected photo. Opening a print must never reshuffle the others. On resize, keep the same part of the table in view and clamp the offset so the visitor cannot get stranded in empty space.",
-    "Gestures\nStart with a six-pixel movement threshold to distinguish taps from drags. Once a drag starts, suppress the click on release. Handle pointer cancellation and release outside the frame. On phones, allow normal page scrolling until the visitor activates the gallery. Provide an obvious way to leave exploration mode.",
-    "Focus view\nBring the selected print forward from its current screen position, straighten it and fit the whole image within the viewport. Place its caption below. Close with Escape or a visible button, reverse the movement and return keyboard focus to the original print. With reduced motion enabled, switch states immediately.",
-    "Framer controls\nExpose an editable array of images with alt text and optional captions. Group print size, spacing, rotation and background colour separately. Provide a useful Canvas preview and a clear empty state. Keep keyboard navigation in collection order and pan focused prints into view.",
-    "Delivery and checks\nReturn one complete React and TypeScript TSX file with typed props, Framer sizing annotations, a named default function and placement instructions. Verify with a single image, mixed orientations and a missing image. Drag, open, close and repeat on touch and desktop. Confirm no accidental opens and no visible shift on return. Report anything you could not test."
+    "i want my photography portfolio in framer to feel like prints on a table. drag around, tap to zoom, close and land exactly where i was. need a grid too, easy to update, works on phones.",
+    "Build a Framer photography gallery that remembers where you left each print.",
+    "A visitor should be able to explore a loose arrangement of photographs, open one edge to edge, study it and return to exactly the same spot. Give visitors a second way to browse the same collection in a simple grid. Make both views editable from one set of Framer controls.",
+    "01. First impression\nOpen on a warm, paper-coloured surface. Place one prominent photograph close to the centre and let parts of the neighbouring prints extend beyond the frame. Those partial edges should suggest that there is more to explore. Keep the view switch and reset button visible against any photograph.",
+    "02. Arrange the prints\nPreserve the proportions of each image. Give prints a narrow off-white border and a soft contact shadow. Start with rotations between minus six and plus six degrees. Vary scale and spacing enough to break up obvious rows while keeping every print easy to select.\n- Give each photograph a stable identifier and derive its position from that identifier.\n- Keep existing prints in place when another photograph loads or a caption changes.\n- Centre a single photograph and disable unnecessary panning when the collection fits.",
+    "03. Dragging and tapping\nUse pointer events for mouse, touch and pen. Treat a movement of six CSS pixels as the proposed threshold between selecting a photo and dragging the table. Once a drag starts, suppress the click that follows release. Handle lost pointer capture so a cancelled gesture cannot leave the table attached to the pointer.\n- Keep at least one reachable photograph on screen at the edges.\n- Give visitors a Reset view control that restores the opening composition.\n- Leave browser zoom available. On a phone, allow ordinary page scrolling until the visitor chooses Explore. Provide a visible Done button to leave that mode.",
+    "04. Opening a photograph\nRecord the active print, the table offset and the page scroll position. Bring the print forward from its actual position, straighten it and fit the whole image within the available space. Reserve room for the caption, image count and close control. Keep the image visible if the caption runs to several lines.",
+    "05. Returning to the table\nClose with the visible button or Escape. Reverse the transition to the print’s position and return focus without scrolling the page. If the screen has rotated, calculate the nearest valid offset that keeps the selected print visible. If the image was removed while open, return to the nearest remaining item and announce the change.",
+    "06. Grid view\nUse a regular grid in collection order with consistent gutters and captions underneath. Start with three columns on desktop, two on tablet and one on narrow phones. When switching to Grid, bring the last selected print into view. When switching back to Table, restore the previous arrangement and offset. Avoid duplicate keyboard stops by making only the active view interactive.",
+    "07. Motion and accessibility\nStart with a 320 ms ease-out transition for opening and closing. Allow a second input to interrupt the motion cleanly. With reduced motion enabled, change views immediately. Use buttons with accessible names for the prints. Keep focus inside the open viewer, restore it on close and provide visible focus indicators. Ensure every image is reachable without dragging.",
+    "08. Editing in Framer\nExpose a single image array with a stable key, responsive image, alt text and optional caption. Group controls for the initial view, background, print scale, rotation range and grid gap. Use sensible defaults and hide controls that do not apply. Provide a static Canvas preview. Show an editing hint for an empty collection in Canvas and avoid an empty interactive surface on the published site.",
+    "09. Performance and recovery\nReserve image dimensions before loading. Use appropriately sized previews on the table and load the larger asset when a visitor opens it. If that request fails, retain the preview and offer Retry. Update dragging with transforms and avoid rebuilding the collection on every pointer movement. Clean up observers and event listeners when the component unmounts.",
+    "10. Checks before delivery\n- Open a print near the edge, close it and compare its position before and after. At the same viewport size, the difference should be no more than one CSS pixel.\n- Drag quickly, release outside the frame and confirm no image opens.\n- Test keyboard-only browsing, a narrow phone, a tablet in both orientations and a wide desktop.\n- Try mixed image sizes, a long caption, a missing image and two gallery instances on the same page.",
+    "11. Deliverables\nReturn one complete React and TypeScript TSX file with typed props, Framer sizing annotations, a named default function and native property controls. Include placement instructions, a short guide to adding photographs and a checklist distinguishing verified behaviour from anything still untested."
   ],
   [
     "Kinetic type",
     "framer gig poster where the letters stretch as i move. like sound waves. no audio.",
     "Make a Framer gig poster that looks like it’s playing music.",
     "Use the artist’s name as the instrument. A wave should travel through the letters as the visitor moves across the poster, while the date, venue and ticket link stay perfectly still.",
-    "Composition\nSet the name edge to edge in a heavy variable typeface with a width axis. Use a single vivid ink colour against a near-black background. Reserve enough space for the widest letterforms. For long names, allow an intentional line break and scale each line to fit.",
-    "Motion\nMap the pointer position to the closest letter. Expand that letter first, then its neighbours with decreasing intensity. Start with a 40 ms delay between letters and a 350 ms ease back to rest. On direction changes, continue from the current widths. Cancel pending waves on exit. Keep all audio disabled.",
-    "Touch and accessibility\nSupport a horizontal swipe without blocking vertical scrolling. Keep the artist name available to screen readers as a single phrase. Make the ticket link keyboard accessible with a visible focus state. For reduced motion, show a static wave composition.",
-    "Delivery\nProvide one editable Framer TSX component with controls for artist, venue, date, ticket URL, colours and wave intensity. Include a static Canvas preview and a fallback for fonts without a width axis. Check short and long names, rapid pointer reversals, mobile scrolling and ticket link activation. Confirm the event details never move."
+    "01. Composition\nSet the name edge to edge in a heavy variable typeface with a width axis. Use a single vivid ink colour against a near-black background. Reserve enough space for the widest letterforms. For long names, allow an intentional line break and scale each line to fit.",
+    "02. Motion\nMap the pointer position to the closest letter. Expand that letter first, then its neighbours with decreasing intensity. Start with a 40 ms delay between letters and a 350 ms ease back to rest. On direction changes, continue from the current widths. Cancel pending waves on exit. Keep all audio disabled.",
+    "03. Touch and accessibility\nSupport a horizontal swipe without blocking vertical scrolling. Keep the artist name available to screen readers as a single phrase. Make the ticket link keyboard accessible with a visible focus state. For reduced motion, show a static wave composition.",
+    "04. Delivery\nProvide one editable Framer TSX component with controls for artist, venue, date, ticket URL, colours and wave intensity. Include a static Canvas preview and a fallback for fonts without a width axis. Check short and long names, rapid pointer reversals, mobile scrolling and ticket link activation. Confirm the event details never move."
   ],
   [
     "Night radio",
     "tiny radio for late nights. turn a dial to find a city and hear what it sounds like.",
     "Build a tiny radio that tunes into cities after dark.",
     "Let someone turn a dial and hear a place change around them. Pair each city with one field recording and a local clock. Start silent and make the first sound a deliberate choice.",
-    "Interface\nCentre a large tactile tuning dial on a charcoal background. Use fine ivory tick marks, one luminous pointer and tabular digits for local time. Below the dial, show the city, a plain-language description of the sound and the recording credit.",
-    "Tuning\nSnap the dial to one station at a time. Offer previous and next buttons and arrow-key controls. Wrap from the last station to the first. Keep Play and Pause in the same position throughout. Changing stations while paused should update the display without starting audio.",
-    "Playback\nAfter Play, load the selected recording and crossfade over 600 ms once it is ready. During rapid changes, discard stale requests so only the latest selection plays. Pause must stop both sides of a transition. On a failed load, offer Retry and Next. Never leave a previous recording playing under the wrong city name.",
-    "Content and access\nUse an editable list of city names, IANA time zones, audio URLs, descriptions and credits. Use only supplied or appropriately licensed recordings. Flag missing assets. Make the dial operable without dragging, announce station changes once and respect reduced motion.",
-    "Delivery\nProvide a working responsive web prototype and a short guide to adding stations. Test silent startup, interrupted fades, a broken audio URL, daylight saving changes and keyboard-only operation. Report which checks passed and which require real audio assets."
+    "01. Interface\nCentre a large tactile tuning dial on a charcoal background. Use fine ivory tick marks, one luminous pointer and tabular digits for local time. Below the dial, show the city, a plain-language description of the sound and the recording credit.",
+    "02. Tuning\nSnap the dial to one station at a time. Offer previous and next buttons and arrow-key controls. Wrap from the last station to the first. Keep Play and Pause in the same position throughout. Changing stations while paused should update the display without starting audio.",
+    "03. Playback\nAfter Play, load the selected recording and crossfade over 600 ms once it is ready. During rapid changes, discard stale requests so only the latest selection plays. Pause must stop both sides of a transition. On a failed load, offer Retry and Next. Never leave a previous recording playing under the wrong city name.",
+    "04. Content and access\nUse an editable list of city names, IANA time zones, audio URLs, descriptions and credits. Use only supplied or appropriately licensed recordings. Flag missing assets. Make the dial operable without dragging, announce station changes once and respect reduced motion.",
+    "05. Delivery\nProvide a working responsive web prototype and a short guide to adding stations. Test silent startup, interrupted fades, a broken audio URL, daylight saving changes and keyboard-only operation. Report which checks passed and which require real audio assets."
   ]
 ]
 const choices=document.querySelectorAll('.examples button')
-choices.forEach((button,index)=>button.onclick=()=>{
- document.querySelector(".paper").dataset.example=index
- const [,note,...paragraphs]=examples[index]
- choices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
- document.querySelector('.note').lastChild.textContent=' '+note
- fullPrompt=paragraphs.join('\n\n')
- brief.replaceChildren(...paragraphs.map((text,i)=>{
- const p=document.createElement('p')
- if(i===0)p.className='lead'
- if(text.includes('\n')){
- const [title,body]=text.split('\n')
- const strong=document.createElement('strong')
- strong.textContent=title
- p.append(strong,body)
- }else p.textContent=text
- return p
- }))
- toggleBrief(false)
- clearTimeout(reset)
- copyButton.textContent='Copy full prompt'
-})
 const copyButton=document.querySelector('#copy'), brief=document.querySelector('#brief')
 let reset,fullPrompt
-const expand=document.querySelector('#expand')
-function toggleBrief(open){
- brief.querySelectorAll('p').forEach((p,i)=>p.hidden=!open&&i>2)
- expand.setAttribute('aria-expanded',String(open))
- expand.textContent=open?'Show less ↑':'View full prompt · '+fullPrompt.split(/\s+/).length+' words ↓'
+function render(index){
+ const [name,note,...paragraphs]=examples[index]
+ choices.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)))
+ document.querySelector('#note').textContent=note
+ fullPrompt=paragraphs.join('\n\n')
+ document.querySelector('#count').textContent=' · '+fullPrompt.split(/\s+/).length+' words'
+ brief.replaceChildren()
+ function add(tag,text,parent=brief){
+  const node=document.createElement(tag)
+  node.textContent=text
+  parent.append(node)
+  return node
+ }
+ paragraphs.forEach((text,i)=>{
+  if(i===0){add('p',text).className='lead';return}
+  if(i===1){add('p',text);return}
+  const [heading,...body]=text.split('\n')
+  const h=add('h4','')
+  add('span',heading.slice(0,4),h)
+  h.append(heading.slice(4))
+  let list
+  for(const line of body){
+   if(line.startsWith('- ')){list ||= add('ul','');add('li',line.slice(2),list)}
+   else add('p',line)
+  }
+ })
+ clearTimeout(reset)
+ copyButton.textContent='Copy full prompt'
 }
-expand.onclick=()=>{
- const opening=expand.getAttribute('aria-expanded')==='false'
- toggleBrief(opening)
- if(!opening)brief.scrollIntoView({block:'start'})
+choices.forEach((button,index)=>button.onclick=()=>render(index))
+document.querySelector('#back').onclick=()=>{
+ document.querySelector('.examples [aria-pressed=true]').focus({preventScroll:true})
+ document.querySelector('#demo').scrollIntoView()
 }
-choices[0].click()
+render(0)
 copyButton.onclick=async()=>{
  clearTimeout(reset)
  try{await navigator.clipboard.writeText(fullPrompt);copyButton.textContent='Copied ✓'}
- catch{toggleBrief(true);const range=document.createRange();range.selectNodeContents(brief);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);copyButton.textContent='Text selected'}
+ catch{const range=document.createRange();range.selectNodeContents(brief);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);copyButton.textContent='Text selected'}
  reset=setTimeout(()=>copyButton.textContent='Copy full prompt',2400)
 }
 </script></section>
