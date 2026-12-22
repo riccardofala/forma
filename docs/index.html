@@ -198,7 +198,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 }
 </script>
 <section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><div class="spread"><div><div class="label"><small>(01)</small>Examples</div><h2 id="demo-title">From note<br>to prompt</h2><p>Choose a note to see the prompt Forma generated. These are saved examples. Your results may vary.</p></div><img src="note.jpg" alt="" loading="lazy"></div>
-<div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Kinetic type</button><button type="button" aria-pressed="false">Photo wall</button><button type="button" aria-pressed="false">Night radio</button></div>
+<div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Portfolio</button><button type="button" aria-pressed="false">Photo wall</button><button type="button" aria-pressed="false">Night radio</button></div>
 </div><article class="demo">
 <div class="paper"><h3>Your note</h3><p class="note"><i>$forma</i> <span id="note"></span></p><div class="reveal"><button id="open" aria-haspopup="dialog" aria-controls="prompt">View full prompt <span aria-hidden="true">↗</span></button><span id="stats" role="status"></span></div></div>
 <dialog id="prompt" aria-labelledby="modalName">
@@ -224,17 +224,17 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 <script>
 const examples=[
   [
-    "Kinetic type",
-    "what if the band’s name stretched as i moved my mouse? like a sound wave across the gig poster. in framer, no actual sound.",
-    "Create a reusable Framer code component for an interactive gig poster where the band’s name stretches like a sound wave as the mouse moves across the poster.",
-    "The typography itself is the waveform. Keep the effect entirely visual, with no audio, microphone access or sound analysis.",
-    "Interaction\n- At rest, display the band’s name as a bold, tightly spaced typographic composition.\n- Track the cursor’s horizontal position across the entire poster.\n- Vertically stretch the letters closest to the cursor, with progressively less distortion towards neighbouring letters.\n- Anchor each letter to its vertical centre so it expands in both directions, like the amplitude of a waveform.\n- Introduce a subtle travelling ripple behind the cursor. Faster movements should produce a more energetic response.\n- Use smooth spring physics with controlled elasticity. Allow the wave to settle naturally when movement stops.\n- On pointer leave, smoothly return every letter to its original proportions.\n- Keep horizontal spacing stable and prevent layout shifts.",
-    "Art direction\nAim for an experimental, print-inspired music poster with oversized, heavy condensed typography. The interaction should feel physical, expressive and responsive. Preserve legibility even at maximum distortion. Avoid additional waveform graphics, glow effects or decorative animations.",
-    "Framer controls\nExpose editable band name, font, colour, letter spacing, stretch intensity, wave width, ripple strength, damping and animation speed. Provide well-balanced defaults.",
-    "Implementation\nDeliver one paste-ready React/TypeScript TSX file with typed props, Framer sizing annotations, property controls and a static Canvas preview. Use performant transforms and requestAnimationFrame, with proper cleanup.",
-    "Support responsive sizing, touch interaction without blocking page scrolling, and a static reduced-motion fallback.",
-    "Test the rendered component with short and long band names, rapid cursor reversals and different viewport widths. Check for clipping, jitter and overlapping letters.",
-    "Include brief instructions for placing the component inside an existing Framer poster and configuring the interaction area."
+    "Portfolio",
+    "can you build me a minimal photography website with Swiss typography and the colours of an old magazine?",
+    "Build a minimal photography portfolio that pairs Swiss typography with the warm, faded colours of a vintage print magazine. Make the photographs the first thing visitors see and the projects easy to browse, revisit and share.",
+    "Art direction\nTreat the homepage like the opening spread of a photography journal. Start with a warm paper background (#F2EDE1), near-black ink (#191916) and a single vermilion accent (#AD3826) for the current project number and active links. Sample the palette against the actual photographs before finalising it. Keep the original colour and grain of every image intact.",
+    "Typography and grid\nUse a Swiss-style grotesk such as Helvetica Neue with a system sans-serif fallback. Set the photographer’s name in a tightly spaced medium weight. Use regular-weight captions with tabular numerals for dates and frame counts. Align names, captions and image edges to a twelve-column desktop grid. Let the rhythm of large photographs and small, precise labels carry the magazine reference.",
+    "Homepage\n- Place the photographer’s name at the upper left and Work, Index and Info at the upper right.\n- Open with a landscape photograph spanning eight columns. Place the series title, location, year and a small portrait from the same series in the remaining four.\n- Let the next series begin just inside the first viewport. Alternate full-width photographs with asymmetric pairs as the visitor scrolls. Leave generous space between series and keep captions close to their images.\n- Give every series its own URL. Make the title and cover a single accessible link.",
+    "Browsing the work\nOffer a compact Index listing the same projects by number, title and year. On each project page, open with the series title and a short introduction, then sequence the images in their intended order. Preserve portrait and landscape proportions. Finish with the next project and a return link that restores the visitor’s previous view and scroll position.",
+    "Keep Info brief. Include a short biography, location and a prominent email link. Use supplied copy and photographs where available. Clearly identify any sample content.",
+    "Responsive behaviour\nOn tablets, reduce the grid to six columns. On phones, stack the lead photograph, caption and supporting image in that order. Keep navigation visible and give the photographs as much width as possible. Let long titles wrap without covering the work.",
+    "Implementation\nUse the existing project stack and content tools. Keep the homepage, index and project pages connected to one editable collection. Include fields for title, slug, year, location, cover, introduction and an ordered gallery with captions and alt text. Reserve space for each image, prioritise the lead photograph and lazy-load images below the fold.",
+    "Verification and delivery\nInspect the rendered site at 360, 768 and 1440 pixels. Test a portrait-only series, a long title and a project with one photograph. Check keyboard navigation, visible focus, contrast, direct project links and browser Back. Refine the layout after reviewing the first render. Deliver a working preview and brief instructions for adding a series."
   ],
   [
     "Photo wall",
