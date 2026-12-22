@@ -94,12 +94,13 @@ aside{padding-top:48px;margin-top:54px}
 header nav{gap:10px;font-size:11px}
 header .cta{padding-inline:10px}
 }
+#brief p+p{margin-top:16px}#brief .lead.long{font-size:clamp(25px,3vw,36px);line-height:1.16;letter-spacing:-.035em}
 </style></head>
 <body><header><a href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a><nav><a href="https://github.com/riccardofala/forma">View source ↗</a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma">Get on Gumroad ↗</a></nav></header>
 <main><div class="hero"><h1>Think messy.<br>Prompt clearly.</h1><img src="hero.jpg" alt="" fetchpriority="high"></div>
 <div class="intro"><p>Forma is a free Codex skill. Give it your rough design notes and get a clear prompt to use in Codex, Claude or ChatGPT.</p><a href="#install">How to install ↓</a></div></main>
 <section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><div class="spread"><div><div class="label"><small>(01)</small>Examples</div><h2 id="demo-title">From note<br>to prompt</h2><p>Choose an idea and see how Forma turns a few lines into a brief you can build from.</p></div><img src="note.jpg" alt="" loading="lazy"></div>
-<div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Photo wall</button><button type="button" aria-pressed="false">Kinetic type</button><button type="button" aria-pressed="false">Night radio</button></div>
+<div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Kinetic type</button><button type="button" aria-pressed="false">Photo wall</button><button type="button" aria-pressed="false">Night radio</button></div>
 </div><article class="demo">
 <div class="paper"><h3>Your note</h3><p class="note"><i>$forma</i> <span id="note"></span></p><div class="reveal"><button id="open" aria-haspopup="dialog" aria-controls="prompt">View full prompt <span aria-hidden="true">↗</span></button><span id="stats" role="status"></span></div></div>
 <dialog id="prompt" aria-labelledby="modalName">
@@ -122,6 +123,19 @@ header .cta{padding-inline:10px}
 <script>
 const examples=[
   [
+    "Kinetic type",
+    "what if the band’s name stretched as i moved my mouse? like a sound wave across the gig poster. in framer, no actual sound.",
+    "Create a reusable Framer code component for an interactive gig poster where the band’s name stretches like a sound wave as the mouse moves across the poster.",
+    "The typography itself is the waveform. Keep the effect entirely visual, with no audio, microphone access or sound analysis.",
+    "Interaction\n- At rest, display the band’s name as a bold, tightly spaced typographic composition.\n- Track the cursor’s horizontal position across the entire poster.\n- Vertically stretch the letters closest to the cursor, with progressively less distortion towards neighbouring letters.\n- Anchor each letter to its vertical centre so it expands in both directions, like the amplitude of a waveform.\n- Introduce a subtle travelling ripple behind the cursor. Faster movements should produce a more energetic response.\n- Use smooth spring physics with controlled elasticity. Allow the wave to settle naturally when movement stops.\n- On pointer leave, smoothly return every letter to its original proportions.\n- Keep horizontal spacing stable and prevent layout shifts.",
+    "Art direction\nAim for an experimental, print-inspired music poster with oversized, heavy condensed typography. The interaction should feel physical, expressive and responsive. Preserve legibility even at maximum distortion. Avoid additional waveform graphics, glow effects or decorative animations.",
+    "Framer controls\nExpose editable band name, font, colour, letter spacing, stretch intensity, wave width, ripple strength, damping and animation speed. Provide well-balanced defaults.",
+    "Implementation\nDeliver one paste-ready React/TypeScript TSX file with typed props, Framer sizing annotations, property controls and a static Canvas preview. Use performant transforms and requestAnimationFrame, with proper cleanup.",
+    "Support responsive sizing, touch interaction without blocking page scrolling, and a static reduced-motion fallback.",
+    "Test the rendered component with short and long band names, rapid cursor reversals and different viewport widths. Check for clipping, jitter and overlapping letters.",
+    "Include brief instructions for placing the component inside an existing Framer poster and configuring the interaction area."
+  ],
+  [
     "Photo wall",
     "can we make my framer portfolio feel like prints scattered on a table? i wanna drag around, tap a photo and go right back to where i was. need a grid too. easy to update and works on mobile.",
     "Build a Framer photography gallery that remembers where you left each print.",
@@ -137,16 +151,6 @@ const examples=[
     "09. Performance and recovery\nReserve image dimensions before loading. Use appropriately sized previews on the table and load the larger asset when a visitor opens it. If that request fails, retain the preview and offer Retry. Update dragging with transforms and avoid rebuilding the collection on every pointer movement. Clean up observers and event listeners when the component unmounts.",
     "10. Checks before delivery\n- Open a print near the edge, close it and compare its position before and after. At the same viewport size, the difference should be no more than one CSS pixel.\n- Drag quickly, release outside the frame and confirm no image opens.\n- Test keyboard-only browsing, a narrow phone, a tablet in both orientations and a wide desktop.\n- Try mixed image sizes, a long caption, a missing image and two gallery instances on the same page.",
     "11. Deliverables\nReturn one complete React and TypeScript TSX file with typed props, Framer sizing annotations, a named default function and native property controls. Include placement instructions, a short guide to adding photographs and a checklist distinguishing verified behaviour from anything still untested."
-  ],
-  [
-    "Kinetic type",
-    "what if the band’s name stretched as i moved my mouse? like a sound wave across the gig poster. in framer, no actual sound.",
-    "Make a Framer gig poster that looks like it’s playing music.",
-    "Use the artist’s name as the instrument. A wave should travel through the letters as the visitor moves across the poster, while the date, venue and ticket link stay perfectly still.",
-    "01. Composition\nSet the name edge to edge in a heavy variable typeface with a width axis. Use a single vivid ink colour against a near-black background. Reserve enough space for the widest letterforms. For long names, allow an intentional line break and scale each line to fit.",
-    "02. Motion\nMap the pointer position to the closest letter. Expand that letter first, then its neighbours with decreasing intensity. Start with a 40 ms delay between letters and a 350 ms ease back to rest. On direction changes, continue from the current widths. Cancel pending waves on exit. Keep all audio disabled.",
-    "03. Touch and accessibility\nSupport a horizontal swipe without blocking vertical scrolling. Keep the artist name available to screen readers as a single phrase. Make the ticket link keyboard accessible with a visible focus state. For reduced motion, show a static wave composition.",
-    "04. Delivery\nProvide one editable Framer TSX component with controls for artist, venue, date, ticket URL, colours and wave intensity. Include a static Canvas preview and a fallback for fonts without a width axis. Check short and long names, rapid pointer reversals, mobile scrolling and ticket link activation. Confirm the event details never move."
   ],
   [
     "Night radio",
@@ -171,7 +175,7 @@ function render(index){
  noteText.textContent=note
  document.querySelector('#note').replaceWith(noteText)
  fullPrompt=paragraphs.join('\n\n')
- document.querySelector('#stats').textContent=fullPrompt.split(/\s+/).length+' words · '+(paragraphs.length-2)+' sections'
+ document.querySelector('#stats').textContent=fullPrompt.split(/\s+/).length+' words · '+(index===0?'Forma output':'Illustrative example')
  document.querySelector('#modalName').textContent=name+' prompt'
  brief.replaceChildren()
  function add(tag,text,parent=brief){
@@ -181,12 +185,14 @@ function render(index){
   return node
  }
  paragraphs.forEach((text,i)=>{
-  if(i===0){add('p',text).className='lead';return}
-  if(i===1){add('p',text);return}
+  if(i===0){add('p',text).className=text.length>100?'lead long':'lead';return}
+  if(!text.includes('\n')){add('p',text);return}
   const [heading,...body]=text.split('\n')
   const h=add('h4','')
-  add('span',heading.slice(0,4),h)
-  h.append(heading.slice(4))
+  if(/^\d{2}\./.test(heading)){
+   add('span',heading.slice(0,4),h)
+   h.append(heading.slice(4))
+  }else h.textContent=heading
   let list
   for(const line of body){
    if(line.startsWith('- ')){list ||= add('ul','');add('li',line.slice(2),list)}
