@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="forma-mark.svg" type="image/svg+xml"><title>Forma | A free prompt writing skill for Codex by Riccardo Fala</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20stroke%3D%22%23f8f4eb%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23101012%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M35%205%20C29%205%2021%205%2016%205%20C10%205%209%2010%209%2016%20C9%2021%209%2028%209%2031%20C9%2038%203%2037%204%2031%20C5%2023%2014%2018%2021%2018%20C24%2018%2026%2018%2029%2018%22/%3E%3Cpath%20stroke%3D%22%23897bff%22%20d%3D%22M21%2018C24%2018%2026%2018%2029%2018%22/%3E%3C/svg%3E" type="image/svg+xml"><title>Forma | A free prompt writing skill for Codex by Riccardo Fala</title>
 <meta name="description" content="Turn rough design notes into clear prompts for Codex, Claude and ChatGPT. Download Forma and try a Framer example.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Mozilla+Headline:wght@600&amp;family=Mozilla+Text:wght@400;500;600&amp;display=swap">
 <style>
@@ -95,13 +95,13 @@ header{height:92px;gap:12px}
 @media(max-width:680px){
 header{height:74px;gap:6px}
 .forma{font-size:32px;gap:5px}
-.forma img{width:26px;height:26px}
+.forma svg{width:26px;height:26px}
 .rf{margin-left:10px}
 .rf:before{height:19px;margin-right:10px}
 .rf b{font-size:15px}
 .wide{display:none}.compact{display:inline}
 }
-@media(max-width:380px){header{padding-inline:12px}.forma{font-size:27px}.forma img{width:22px;height:22px}.rf{margin-left:7px}.rf:before{margin-right:7px}header nav{gap:7px;font-size:10px}}
+@media(max-width:380px){header{padding-inline:12px}.forma{font-size:27px}.forma svg{width:22px;height:22px}.rf{margin-left:7px}.rf:before{margin-right:7px}header nav{gap:7px;font-size:10px}}
 
 .platforms{background:#0c0c0e;color:#edece7;border-top:1px solid #ffffff30;display:flex;align-items:center;gap:3vw;padding:26px max(6.94vw,(100vw - 1440px)/2)}
 .platforms small{white-space:nowrap;color:#c3c2bf;font-size:13px;letter-spacing:.06em}
@@ -168,38 +168,38 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 }
 
 .story{display:flex;align-items:center;max-width:1320px;margin:auto}
-.story .thought{width:64%;margin:0}
 
-.tablet{width:36%;position:relative;aspect-ratio:500/382;container-type:inline-size}
-.tablet .outline{position:absolute;inset:0;width:100%;max-width:none;overflow:visible;pointer-events:none}
-.mobileWire,.tablet .vertical{display:none}
-.display{position:absolute;inset:3.1% 3.2% 3.1% 11%;border-radius:5cqw;background:#201f23;color:#f4ead8;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0 6cqw}
-.display pre{margin:0;font:400 3.85cqw/1.27 Menlo,Consolas,monospace;letter-spacing:-.03em;white-space:pre-wrap}
-.display pre span{display:block;width:max-content}
-.display button{position:absolute;display:grid;place-items:center;cursor:pointer;background:transparent;color:inherit;padding:0;border:0;width:max(44px,11cqw);height:max(44px,11cqw)}
-.display button svg{width:clamp(16px,5cqw,24px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.display button:hover,.display button:focus-visible{color:#b6acff}
-#screenCopy{top:0;right:1%}
-#screenRead{bottom:0;left:50%;transform:translateX(-50%)}
-#screenRead svg{box-sizing:content-box;padding:1cqw;border:1px solid #736f76;background:#131216;border-radius:50%}
-.display small{position:absolute;top:7%;font:500 3.2cqw/1 Menlo,monospace;color:#b9afff;letter-spacing:.07em}
+.story .thought{width:78%;margin:0}
+.processor{width:22%;position:relative;display:grid;justify-items:center;gap:12px}
+.processor .cable{position:absolute;right:50%;top:0;width:59%;height:100%;overflow:visible}
+.processor .rack{width:clamp(72px,8.5vw,116px);position:relative}
+#screenRead{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:none;border:0;color:#f8f4eb;font:500 clamp(14px,1.3vw,18px) "Mozilla Text",sans-serif;letter-spacing:-.025em;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:5px}
+#screenRead:hover{color:#b4aaff}
+#screenRead:focus-visible{outline:2px solid #b4aaff}
+.mobileWire{display:none}
 @media(max-width:740px){
 .story{flex-direction:column}
 .story .thought{width:calc(100% + 24px)}
-.tablet{width:min(100%,390px);left:-3.9%;margin-top:32px}
-.tablet .horizontal{display:none}
-.tablet .vertical{display:block}
-.mobileWire{display:block;position:absolute;left:50%;top:89%;width:26%;height:calc(11% + 36px);max-width:none;overflow:visible}
+.processor{display:flex;width:auto;gap:14px;margin-top:32px}
+.processor .rack{width:60px}
+.processor .cable{display:none}
+.mobileWire{display:block;position:absolute;left:calc(50% - 68px);top:89%;width:calc(17% + 68px);height:calc(11% + 36px)}
 }
 @media(max-width:600px){.mobileWire{top:91%;height:calc(9% + 36px)}}
 @media(prefers-reduced-motion:no-preference){
-.tablet .outline path,.mobileWire path{stroke-dasharray:1;animation:drawThread 1.15s ease-in-out 3.93s backwards}
-.mobileWire path{animation-duration:.42s;animation-delay:3.6s}
-.display{animation:lightScreen .38s ease-out 4.85s backwards}
-.display pre span{animation:writeNote .33s steps(24,end) calc(5.1s + var(--row)*.34s) backwards}
-@keyframes lightScreen{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+@supports (d:path("M0 0L1 1")){
+.forma path:first-child{animation:resolveF 1.65s cubic-bezier(.45,0,.2,1) .18s backwards}
+.forma path+path{animation:signal .36s ease 1.46s backwards}
+@keyframes resolveF{from{d:path("M33 8 C-6 28 13 43 29 27 C43 13 9 0 5 12 C-2 34 31 39 34 20 C37 3 16 1 11 15 C4 37 36 31 27 16 C18 1 1 21 9 33");stroke-width:1.55;stroke:#9b8cff}to{d:path("M35 5 C29 5 21 5 16 5 C10 5 9 10 9 16 C9 21 9 28 9 31 C9 38 3 37 4 31 C5 23 14 18 21 18 C24 18 26 18 29 18");stroke-width:4.6;stroke:#f8f4eb}}
 }
-
+@keyframes signal{from{opacity:0}to{opacity:1}}
+.processor .cable path,.mobileWire path{stroke-dasharray:1;animation:drawThread .62s ease-in-out 3.85s backwards}
+.rack{animation:signal .35s ease 4.24s backwards}
+.rack .lights{animation:compute .58s steps(4) 4.48s 3;transform-box:fill-box;transform-origin:left}
+@keyframes compute{from{transform:scaleX(.12);opacity:.4}to{transform:scaleX(1);opacity:1}}
+#screenRead{animation:revealPrompt .42s ease 5.84s backwards}
+@keyframes revealPrompt{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+}
 #prompt{width:min(920px,94vw);background:#292929;color:#fafafa;border:1px solid #404040;border-radius:20px;color-scheme:dark}
 #prompt .tools{padding:10px clamp(14px,3vw,26px);border:0;gap:8px;flex-wrap:nowrap}
 #modalName{font:500 15px/1.3 "Mozilla Text",sans-serif;letter-spacing:0;text-transform:none;flex-basis:auto}
@@ -216,7 +216,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 #prompt #back{padding:12px 0;color:#d4ceff}
 @media(max-width:540px){#copy{margin-right:0}#modalName:before{display:none}#copy{font-size:0;gap:0;justify-content:center}#copy.done{font-size:12px}#copy.done:before{display:none}}
 </style></head>
-<body id="top"><header><div class="identity"><a class="forma" href="#top"><img src="forma-mark.svg" alt="" width="36" height="36">Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
+<body id="top"><header><div class="identity"><a class="forma" href="#top"><svg aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#f8f4eb" stroke-width="4.6" stroke-linecap="round"><path d="M35 5 C29 5 21 5 16 5 C10 5 9 10 9 16 C9 21 9 28 9 31 C9 38 3 37 4 31 C5 23 14 18 21 18 C24 18 26 18 29 18"/><path stroke="#897bff" d="M21 18C24 18 26 18 29 18"/></svg>Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
 <svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
 <defs>
@@ -246,18 +246,11 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 <text class="word" style="--start:2.52s;--time:0.38s" x="1740" y="510" font-size="155" fill="#17151a" textLength="1090" lengthAdjust="spacingAndGlyphs">in Framer. serif type,</text>
 <text class="word" style="--start:3.04s;--time:0.5s" x="1740" y="698" font-size="155" fill="#17151a" textLength="1170" lengthAdjust="spacingAndGlyphs">old magazine colours.</text>
 <text class="word" style="--start:3.65s;--time:0.4s" x="1740" y="897" font-size="155" fill="#17151a" textLength="890" lengthAdjust="spacingAndGlyphs">keep it minimal.</text>
-</g></svg><div class="mobileWire"><svg style="height:100%;overflow:visible" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M66 0C63 28 0 12 0 50" stroke="#ecdfcb" stroke-width="2" fill="none"/></svg></div></div>
-<div class="tablet">
-<svg class="outline" aria-hidden="true" viewBox="0 0 500 382" fill="none" stroke="#ecdfcb" stroke-width="3.7" stroke-linecap="round">
-<path class="horizontal" pathLength="1" d="M-25 168 C9 168 47 240 47 190 V39 Q47 4 82 4 H457 Q492 4 492 39 V343 Q492 378 457 378 H82 Q47 378 47 343 V190"/>
-<path class="vertical" pathLength="1" d="M269 4 H457 Q492 4 492 39 V343 Q492 378 457 378 H82 Q47 378 47 343 V39 Q47 4 82 4 H269"/>
-</svg>
-<div class="display">
-<small id="screenStatus" aria-live="polite">Forma / Prompt</small>
-<button id="screenCopy" aria-label="Copy full portfolio prompt" title="Copy full prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4Q15 2 13 2H4Q2 2 2 4V13Q2 15 4 15H5"/></svg></button>
-<pre id="screenText">Build a complete, responsive photography portfolio website in Framer. Create a minimal, image-led experience that feels like leafing through a beautifully art-directed photography magazine from the 1970s.</pre>
-<button id="screenRead" aria-label="Read full portfolio prompt" aria-haspopup="dialog" aria-controls="prompt" title="Read full prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
-</div></div></div><h1>Think messy. Prompt clearly.</h1></div>
+</g></svg><div class="mobileWire"><svg style="height:100%;overflow:visible" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M100 0C100 31 0 13 0 50" stroke="#ecdfcb" stroke-width="2" fill="none"/></svg></div></div>
+<div class="processor">
+<svg class="cable" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 45C26 45 38 25 72 25H100" fill="none" stroke="#ecdfcb" stroke-width="2"/></svg>
+<svg class="rack" viewBox="0 0 120 86" aria-hidden="true"><g transform="translate(0 0)"><rect x="3" y="3" width="114" height="24" rx="4" fill="#ede5d7"/><path stroke="#151419" stroke-width="3" d="M13 10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10"/><rect x="70" y="8" width="39" height="14" rx="3" fill="#151419"/><path class="lights" style="animation-delay:4.4s" stroke="#a99aff" stroke-width="5" stroke-dasharray="4 3" d="M76 15h28"/></g><g transform="translate(0 28)"><rect x="3" y="3" width="114" height="24" rx="4" fill="#ede5d7"/><path stroke="#151419" stroke-width="3" d="M13 10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10"/><rect x="70" y="8" width="39" height="14" rx="3" fill="#151419"/><path class="lights" style="animation-delay:4.5200000000000005s" stroke="#a99aff" stroke-width="5" stroke-dasharray="4 3" d="M76 15h28"/></g><g transform="translate(0 56)"><rect x="3" y="3" width="114" height="24" rx="4" fill="#ede5d7"/><path stroke="#151419" stroke-width="3" d="M13 10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10m6-10v10"/><rect x="70" y="8" width="39" height="14" rx="3" fill="#151419"/><path class="lights" style="animation-delay:4.640000000000001s" stroke="#a99aff" stroke-width="5" stroke-dasharray="4 3" d="M76 15h28"/></g></svg>
+<button id="screenRead" aria-haspopup="dialog" aria-controls="prompt">View full prompt <span aria-hidden="true">↗</span></button></div></div><h1>Think messy. Prompt clearly.</h1></div>
 <div class="intro"><p>Give Forma your rough design notes and get a clear prompt to use in Codex, Claude or ChatGPT.</p><a href="#install">How to install ↓</a></div></main>
 <div class="platforms"><small>Write prompts for</small><!-- Marks via Simple Icons v14 and SVGL --><div class="ribbon"><div class="brands"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg>Framer</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z"/></svg>Webflow</span><span><svg aria-hidden="true" viewBox="0 0 121 122"><path fill-rule="evenodd" d="M36.069 0c19.92 0 36.068 16.155 36.068 36.084v13.713h12.004c19.92 0 36.069 16.156 36.069 36.084 0 19.928-16.149 36.083-36.069 36.083H0v-85.88C0 16.155 16.148 0 36.069 0Z"/></svg>Lovable</span><span><svg role="img" aria-label="v0" style="width:calc(var(--mark,27px)*1.8);height:auto" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M9.50321 5.5H13.2532C13.3123 5.5 13.3704 5.5041 13.4273 5.51203L9.51242 9.42692C9.50424 9.36912 9.5 9.31006 9.5 9.25L9.5 5.5L8 5.5L8 9.25C8 10.7688 9.23122 12 10.75 12H14.5V10.5L10.75 10.5C10.6899 10.5 10.6309 10.4958 10.5731 10.4876L14.4904 6.57028C14.4988 6.62897 14.5032 6.68897 14.5032 6.75V10.5H16.0032V6.75C16.0032 5.23122 14.772 4 13.2532 4H9.50321V5.5ZM0 5V5.00405L5.12525 11.5307C5.74119 12.3151 7.00106 11.8795 7.00106 10.8822V5H5.50106V9.58056L1.90404 5H0Z"/></svg></span><span><svg aria-hidden="true" viewBox="0 0 466.73 532.09"><path fill-rule="evenodd" d="M457.43,125.94L244.42,2.96c-6.84-3.95-15.28-3.95-22.12,0L9.3,125.94c-5.75,3.32-9.3,9.46-9.3,16.11v247.99c0,6.65,3.55,12.79,9.3,16.11l213.01,122.98c6.84,3.95,15.28,3.95,22.12,0l213.01-122.98c5.75-3.32,9.3-9.46,9.3-16.11v-247.99c0-6.65-3.55-12.79-9.3-16.11h-.01ZM444.05,151.99l-205.63,356.16c-1.39,2.4-5.06,1.42-5.06-1.36v-233.21c0-4.66-2.49-8.97-6.53-11.31L24.87,145.67c-2.4-1.39-1.42-5.06,1.36-5.06h411.26c5.84,0,9.49,6.33,6.57,11.39h-.01Z"/></svg>Cursor</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</span></div></div></div>
 <script>
@@ -476,15 +469,6 @@ copyButton.onclick=async()=>{
  catch{const range=document.createRange();range.selectNodeContents(brief);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);copyButton.textContent='Text selected'}
  reset=setTimeout(()=>{copyButton.classList.remove('done');copyButton.textContent='Copy full prompt'},2400)
 }
-const portfolio=examples[0].slice(2)
-const screenText=document.querySelector('#screenText')
-const rows=portfolio[0].match(/.{1,31}(?: |$)/g)
-screenText.replaceChildren(...rows.map((line,i)=>{
- const row=document.createElement('span')
- row.style.setProperty('--row',i)
- row.textContent=line
- return row
-}))
 function showPortfolio(){
  const previous=Array.from(choices).findIndex(button=>button.getAttribute('aria-pressed')==='true')
  render(0)
@@ -492,16 +476,6 @@ function showPortfolio(){
  modal.addEventListener('close',()=>render(previous),{once:true})
 }
 document.querySelector('#screenRead').onclick=showPortfolio
-let screenReset
-document.querySelector('#screenCopy').onclick=async()=>{
- try{
-  await navigator.clipboard.writeText(portfolio.join('\n\n'))
-  const status=document.querySelector('#screenStatus')
-  status.textContent='Copied ✓'
-  clearTimeout(screenReset)
-  screenReset=setTimeout(()=>status.textContent='Forma / Prompt',2200)
- }catch{showPortfolio();copyButton.click()}
-}
 const study=[
 ['1A','Orlo','Stitch Enhance Prompt',643,'Captions sit above each image. You can scan the catalogue by title before looking at the photographs.'],
 ['1B','Orlo','Forma',523,'Round 1 pick. The small project number and oversized wordmark balance the photograph across the opening spread.'],
