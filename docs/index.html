@@ -15,14 +15,22 @@
 #brief p+p{margin-top:18px;max-width:54ch;text-wrap:pretty}
 .demo svg{margin-top:44px;overflow:visible}
 @media(max-width:800px){.demo{grid-template-columns:1fr;gap:28px;margin-top:24px}.cap{height:64px;font-size:14px}.demo svg{margin-top:24px}.demo .note,.demo #brief .lead{font-size:clamp(30px,8vw,40px)}}
+.examples{display:flex;gap:6px;margin-top:32px}
+.examples button{flex:0 1 auto;padding:10px 20px;min-height:44px;background:transparent;border:1px solid #aaa9a4;border-radius:28px;color:inherit;font:500 16px "Mozilla Text",sans-serif;cursor:pointer}
+.examples button:hover{border-color:#3f33ff;color:#3f33ff}
+.examples button[aria-pressed=true]{color:white;background:#3f33ff;border-color:#3f33ff}
+button:focus-visible{outline:2px solid #3f33ff;outline-offset:4px}
+.examples+.demo{margin-top:24px}
+@media(max-width:520px){.examples{gap:4px;margin-top:22px}.examples button{flex:1;padding:6px 2px;font-size:clamp(12px,3.55vw,16px)}.demo svg{max-width:210px;margin-top:14px}.examples+.demo{margin-top:16px}}
 </style></head>
 <body><header><a href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a><nav><a href="https://github.com/riccardofala/forma">GitHub ↗</a><a class="cta" href="forma.zip" download>Get Forma ↓</a></nav></header>
 <main><h1>Think messy.<br>Prompt clearly.</h1>
 <div class="intro"><p>Forma is a free Codex skill. Give it your rough design notes and get a clear prompt to use in Codex, Claude or ChatGPT.</p><a href="#install">How to install ↓</a></div></main>
 <section><div class="label"><small>(01)</small>From note to prompt</div>
+<div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Photo wall</button><button type="button" aria-pressed="false">Kinetic type</button><button type="button" aria-pressed="false">Night radio</button></div>
 <article class="demo">
 <div><div class="cap">Your note</div>
-<p class="note"><i>$forma</i> hide nav on scroll down, bring it back on scroll up. no blur. keep mobile menu open.</p>
+<p class="note"><i>$forma</i> photos scattered on a big table. drag around, tap one to zoom, then back to the same spot.</p>
 <svg viewBox="0 -24 480 144" aria-hidden="true" fill="none" stroke="#3f33ff" stroke-width="1.45">
 <path d="M1 48 C65 0 58 115 118 88 S160 0 236 48 S320 12 394 12 H479"/>
 <path d="M1 81 C65 6 58 106 118 69 S160 6 236 48 S320 18 394 18 H479"/>
@@ -39,11 +47,43 @@
 <path d="M1 23 C65 72 58 7 118 81 S160 72 236 48 S320 84 394 84 H479"/>
 </svg></div>
 <div><div class="cap">Forma’s prompt<button type="button" id="copy" aria-live="polite">Copy prompt ⧉</button></div>
-<div id="brief"><p class="lead">Build a Framer nav that gets out of the way as you read.</p>
-<p>Slide it away as the reader scrolls down and bring it back when they scroll up. Ignore tiny changes in direction so it never flickers.</p>
-<p>Keep it visible at the top and while the mobile menu is open. Scrolling should never close the menu. Use a solid background without blur.</p>
-<p>Make the links and colours editable in Framer. Test on touch and desktop, including with reduced motion enabled.</p></div></div></article>
+<div id="brief" aria-live="polite" aria-atomic="true"><p class="lead">Build a photo gallery you can explore like a table of prints.</p><p>Scatter editable photos across a canvas with small rotations and enough overlap to suggest a collection. Let visitors drag the surface to explore, with gentle resistance at the edges.</p><p>Tap a print to bring it forward and straighten it. Keep its caption just below the image. Closing it should return the print to the exact spot it came from.</p><p>Distinguish a tap from a drag. Support arrow keys, Enter and Escape, and offer a grid view for visitors who prefer scrolling.</p></div></div></article>
 <script>
+const examples=[
+  [
+    "Photo wall",
+    "photos scattered on a big table. drag around, tap one to zoom, then back to the same spot.",
+    "Build a photo gallery you can explore like a table of prints.",
+    "Scatter editable photos across a canvas with small rotations and enough overlap to suggest a collection. Let visitors drag the surface to explore, with gentle resistance at the edges.",
+    "Tap a print to bring it forward and straighten it. Keep its caption just below the image. Closing it should return the print to the exact spot it came from.",
+    "Distinguish a tap from a drag. Support arrow keys, Enter and Escape, and offer a grid view for visitors who prefer scrolling."
+  ],
+  [
+    "Kinetic type",
+    "gig poster where the letters stretch as i move. like sound waves. no audio.",
+    "Make a gig poster that looks like it’s playing music.",
+    "Set the artist’s name in oversized variable type. Widen the letters nearest the pointer and let the effect ripple outwards, then ease back to the original width.",
+    "Keep the date, venue and ticket link still. Reserve enough space for the widest letters so the layout never jumps. Use a horizontal swipe on touchscreens and keep vertical scrolling free.",
+    "Expose the artist, event details and wave strength in Framer. With reduced motion enabled, show a static poster at the peak of the wave."
+  ],
+  [
+    "Night radio",
+    "tiny radio for late nights. turn a dial to find a city and hear what it sounds like.",
+    "Build a radio that tunes into cities after dark.",
+    "Put a single tuning dial beneath a city name and its local time. Each stop pairs a place with a field recording, from rain in Tokyo to a night tram in Lisbon.",
+    "Start silent. After the listener presses Play, crossfade between recordings as the dial moves. Show the current sound and credit the recordist. Use supplied or openly licensed audio.",
+    "Support dragging, arrow keys and previous or next buttons. Keep pause within reach and let listeners skip a recording if it fails to load."
+  ]
+]
+const choices=document.querySelectorAll('.examples button')
+choices.forEach((button,index)=>button.onclick=()=>{
+ const [,note,...paragraphs]=examples[index]
+ choices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+ document.querySelector('.note').lastChild.textContent=' '+note
+ brief.querySelectorAll('p').forEach((p,i)=>p.textContent=paragraphs[i])
+ clearTimeout(reset)
+ copyButton.textContent='Copy prompt ⧉'
+})
 const copyButton=document.querySelector('#copy'), brief=document.querySelector('#brief')
 let reset
 copyButton.onclick=async()=>{
