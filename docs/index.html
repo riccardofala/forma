@@ -233,13 +233,20 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 #copy:before{content:"";width:13px;height:13px;border:1.5px solid currentColor;border-radius:4px;box-shadow:-4px 4px #292929,-4px 4px 0 1px currentColor;transform:translate(2px,-2px)}
 #prompt #back{padding:12px 0;color:#d4ceff}
 @media(max-width:540px){#copy{margin-right:0}#modalName:before{display:none}#copy{font-size:0;gap:0;justify-content:center}#copy.done{font-size:12px}#copy.done:before{display:none}}
+
+.examples{flex-wrap:wrap;justify-content:flex-start;column-gap:clamp(14px,3vw,34px);row-gap:0}
+.heroSwitch:not([hidden]){gap:2px;top:73%}
+.heroSwitch button{padding:0 6px}
+.heroSwitch button span{display:none}
+@media(min-width:950px){.heroSwitch button{width:auto;min-width:34px}.heroSwitch button[aria-pressed=true] span{display:inline}}
+@media(max-width:600px){.heroSwitch:not([hidden]){top:74%;gap:0}.heroSwitch button{width:clamp(25px,7.8vw,38px);padding:0}.heroSwitch button[aria-pressed=true]:after{left:6px;right:6px}}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top"><svg aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#f3eddf" fill-rule="evenodd" d="M20 2C8 2 1 9 1 18.5C1 24 3.8 28 8 31L5 38L16 34.6C30 36 39 28.9 39 18.5C39 8.5 31.5 2 20 2ZM9 13L12 10L21 18.5L12 27L9 24L15 18.5Z"/><path fill="#513aff" d="M20 22H31V26H20Z"/></svg>Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
 <svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
 <defs>
 <filter id="grain1000" x="0" y="0" width="100%" height="100%" filterRes="480"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<mask id="cut1000" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1000"><path fill="white" d="M1160 345 C1285 109 1495 148 1775 76 C1973 25 2184 70 2318 157 Q2407 212 2445 253 Q2550 362 2540 475 Q2535 620 2400 729 Q2317 798 2166 855 C1930 961 1770 889 1570 875 C1210 849 1035 581 1160 345Z" fill-rule="nonzero"/></mask>
+<mask id="cut1000" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1000"><path fill="white" d="M1160 345 C1185 216 1335 149 1468 151 C1550 150 1577 56 1770 70 C1940 84 2011 4 2165 70 C2233 101 2240 148 2335 166 C2511 199 2561 324 2522 442 C2495 521 2585 605 2441 706 C2375 754 2321 727 2265 806 C2180 929 1983 871 1859 912 C1695 963 1608 881 1482 892 C1310 904 1252 816 1231 749 C1212 688 1077 675 1094 523 Q1099 423 1160 345Z" fill-rule="nonzero"/></mask>
 </defs>
 <g transform="translate(0 0)"><path fill="#0c0c0e" d="M475 135H1004V278H475Z"/><path stroke="#ecdfcb" stroke-width="5" d="M474 135Q529 153 474 215Q496 236 474 251"/><g fill="none" stroke="#f4e3c9" stroke-linecap="round" stroke-width="5">
 <path class="scribble" pathLength="1" d="M296 366C-51 138 245 -56 402 113S73 362 83 180S522 41 435 226S172 19 245 45S485 218 283 312"/>
@@ -253,7 +260,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 </g></svg><svg class="compactArt" viewBox="0 0 2600 1300" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
 <defs>
 <filter id="grain1300" x="0" y="0" width="100%" height="100%" filterRes="480"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<mask id="cut1300" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1300"><path fill="white" d="M1030 428 C1120 175 1360 65 1690 63 S2270 82 2450 325 Q2560 472 2540 635 Q2535 800 2440 930 C2220 1204 1961 1238 1540 1204 C1119 1170 883 807 1030 428Z" fill-rule="nonzero"/></mask>
+<mask id="cut1300" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1300"><path fill="white" d="M1030 428 C1043 280 1161 211 1288 182 C1389 159 1377 33 1630 65 C1750 82 1920 0 2055 86 C2161 156 2393 84 2472 301 C2524 447 2478 473 2531 578 C2625 779 2455 838 2423 969 C2403 1171 2213 1121 2120 1184 C2007 1261 1814 1170 1661 1206 C1450 1260 1208 1193 1148 1085 C1090 983 1011 1032 995 797 C988 681 935 560 1030 428Z" fill-rule="nonzero"/></mask>
 </defs>
 <g transform="translate(0 245)"><path fill="#0c0c0e" d="M475 135H1004V278H475Z"/><path stroke="#ecdfcb" stroke-width="5" d="M474 135Q529 153 474 215Q496 236 474 251"/><g fill="none" stroke="#f4e3c9" stroke-linecap="round" stroke-width="5">
 <path class="scribble" pathLength="1" d="M296 366C-51 138 245 -56 402 113S73 362 83 180S522 41 435 226S172 19 245 45S485 218 283 312"/>
@@ -278,8 +285,8 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
  row.after(duplicate)
 }
 </script>
-<section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><div class="spread"><div><div class="label"><small>(01)</small>Examples</div><h2 id="demo-title">From note<br>to prompt</h2><p>Read the full prompts generated with Forma. Try a Framer portfolio, a Figma design system or a live booking app for Next.js and Vercel. Results may vary by model and session.</p></div><img src="note.jpg" alt="" loading="lazy"></div>
-<div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Framer</button><button type="button" aria-pressed="false">Figma</button><button type="button" aria-pressed="false">Next.js + Vercel</button></div>
+<section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><div class="spread"><div><div class="label"><small>(01)</small>Examples</div><h2 id="demo-title">From note<br>to prompt</h2><p>Read the full prompts generated with Forma. Choose a platform to compare the original note with the full prompt. Results may vary by model and session.</p></div><img src="note.jpg" alt="" loading="lazy"></div>
+<div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Framer</button><button type="button" aria-pressed="false">Figma</button><button type="button" aria-pressed="false">Next.js + Vercel</button><button type="button" aria-pressed="false">Webflow</button><button type="button" aria-pressed="false">Lovable</button></div>
 </div><article class="demo">
 <div class="paper"><h3>Your note</h3><p class="note"><i>$forma</i> <span id="note"></span></p><div class="reveal"><button id="open" aria-haspopup="dialog" aria-controls="prompt">View full prompt <span aria-hidden="true">↗</span></button><span id="stats" role="status"></span></div></div>
 <dialog id="prompt" aria-labelledby="modalName">
@@ -429,6 +436,72 @@ const examples=[
     "Provide the complete implementation, database migrations, sample data, automated tests, deployment configuration and a working Vercel preview where authorised.",
     "Include a concise explanation of how concurrency, reservation expiry, refresh recovery and payment reconciliation work. Report which checks passed, which remain unverified and any credentials or external configuration still required.",
     "Keep the initial scope focused on a complete, reliable seat booking experience. Exclude unrelated features such as loyalty programmes, concessions and administrative dashboards."
+  ],
+  [
+    "Webflow",
+    "can you make a restaurant website in webflow? a little neighbourhood trattoria in rome... like a handwritten menu on cream paper, tomato red. menu changes every day so the chef needs to edit it. book a table, directions, opening hours. mostly people on phones.",
+    "Design and build a mobile-first website in Webflow for a small neighbourhood trattoria in Rome. The restaurant changes its menu every day, so the chef must be able to update it independently through Webflow CMS.",
+    "Create a working, responsive, single-page website with an editable daily menu, table reservations, directions and opening hours.",
+    "ART DIRECTION",
+    "Imagine a handwritten menu on warm cream paper, freshly written before lunch and placed on a wooden table. Capture the personality of a familiar Roman trattoria where regulars know the owner.",
+    "Use a restrained palette of warm cream (#F6F0DF), tomato red (#C83224) and dark espresso ink (#30251F). Introduce a subtle paper grain, irregular red pen strokes, hand-drawn underlines and occasional small illustrations of tomatoes, a wine carafe or a fork.",
+    "Pair expressive, legible handwriting with a traditional printed serif. Use handwriting for the restaurant name, menu headings and selected annotations. Keep descriptions, prices and practical information easy to read.",
+    "Give the page the proportions and rhythm of a physical menu. Allow slight imperfections in decorative elements while keeping functional content precisely aligned. Avoid generic restaurant templates, oversized photographic heroes, floating cards, gradients and excessive animation.",
+    "CONTENT AND PAGE STRUCTURE",
+    "Use Italian for the customer-facing copy. As a proposed working identity, use “Da Nella” with the subtitle “Trattoria di quartiere · Roma”.",
+    "1. Opening\nA distinctive handwritten wordmark, a small original red ink illustration, a short welcoming line and a prominent “Prenota un tavolo” action. Let visitors see the beginning of today's menu within the first mobile viewport.",
+    "2. Menù del giorno\nMake this the centrepiece of the website. Display the service date prominently, followed by Antipasti, Primi, Secondi, Contorni and Dolci.",
+    "Use realistic Roman dishes as editable sample content, such as carciofi alla romana, rigatoni all’amatriciana and saltimbocca alla romana. Align euro prices consistently along the right edge. Allow dish names and descriptions to wrap naturally.",
+    "3. Prenotazioni\nProvide a clear reservation action. Default to click-to-call unless an existing booking service is supplied. Make the reservation method explicit and avoid suggesting a booking has been confirmed automatically.",
+    "4. Dove siamo e orari\nShow the address, neighbourhood, lunch and dinner hours, weekly closing days and a direct “Come arrivare” link to Google Maps. Keep this information immediately readable without requiring interaction with a map.",
+    "WEBFLOW CMS",
+    "Build a native CMS collection called “Menù del giorno” with one entry per service date. Include a date field, an optional chef’s note and editable rich-text fields for each course, with a consistent dish and price formatting convention.",
+    "Make it easy for the chef to duplicate a previous menu, change dishes and prices, update the date and publish.",
+    "Automatically display the appropriate menu using Rome local time. Hide empty course sections. If today's menu has not been published, show a friendly message such as “Stiamo preparando il menù di oggi” alongside the reservation action. Never present yesterday’s menu as today's.",
+    "Prefer native Webflow functionality. Use minimal documented custom code only where necessary for reliable date handling or formatting.",
+    "MOBILE EXPERIENCE",
+    "Prioritise phones between 320px and 430px wide. Use a single-column layout, comfortable reading sizes and generous tap targets. Add a compact, persistent tomato-red reservation button that respects mobile safe areas and never obscures content.",
+    "On desktop, retain the intimacy of a printed menu with a centred, restrained content width and generous cream margins.",
+    "DELIVERY AND VERIFICATION",
+    "Build directly in Webflow using reusable components, consistent classes and editable styles. Provide a working preview and a brief Italian guide explaining how the chef can update the daily menu.",
+    "Inspect the rendered website on mobile and desktop, refine the layout in two visual passes, and test long dish names, empty categories, date changes, missing menus, reservation links and directions.",
+    "Clearly identify sample business details that require confirmation before launch. Do not invent real contact information, publish the site or introduce paid integrations without approval."
+  ],
+  [
+    "Lovable",
+    "build me a client proofing app in lovable... i’m a photographer. send a private gallery, clients pick favourites and leave notes on photos. i need to see their final picks and export the filenames for lightroom. make it feel like a contact sheet.",
+    "Build a working client proofing app in Lovable for an independent photographer. I need to upload a shoot, share a private gallery with a client, receive their favourite photos and individual feedback, then export the selected filenames for Lightroom.",
+    "Make the experience feel like a digital photographic contact sheet. The photography should dominate the interface.",
+    "ART DIRECTION",
+    "Take inspiration from analogue contact sheets, photography archives and the marking conventions photographers use when reviewing prints.",
+    "- Warm off-white background, near-black typography and a single vermilion red accent for selections and annotations.\n- Use a restrained grotesk typeface for navigation and headings, paired with a compact monospace for filenames, frame numbers, dates and counts.\n- Build a precise, dense grid with narrow gutters, generous outer margins and understated dividing lines.\n- Give selected photographs a distinctive red marking inspired by a photographer’s grease pencil. Keep it subtle, consistent and clear without obscuring the image.\n- Place frame numbers and filenames beneath photographs.\n- Avoid rounded cards, decorative gradients, heavy shadows, oversized headings and conventional SaaS dashboard styling.\n- Use a cohesive editorial photography series for the demo gallery, with believable variations from the same shoot, including alternate poses and consecutive frames.",
+    "The interface should feel quiet, tactile and professional.",
+    "PHOTOGRAPHER WORKSPACE",
+    "Create a simple authenticated workspace where I can:",
+    "- Create a gallery with a title, client name and shoot date.\n- Upload multiple photographs with drag and drop, progress indicators and retry handling.\n- Preserve the exact original filename of every uploaded photograph.\n- Generate, copy and revoke a private sharing link.\n- See all galleries with a cover photograph, photo count, selection count and status.\n- Open a gallery to review client favourites and notes.\n- Filter photographs by All, Favourites and With notes.\n- Clearly distinguish a selection in progress from a submitted final selection.",
+    "CLIENT EXPERIENCE",
+    "Clients should be able to open their private link without creating an account.",
+    "Design the gallery around a compact header containing the shoot title, photographer name and selection count. Below it, show an uninterrupted contact sheet.",
+    "- Display approximately six columns on desktop, four on tablet and two on mobile, adapting naturally to available space.\n- Preserve image proportions and provide an uncropped full-image view.\n- Let clients mark or unmark favourites directly from the grid.\n- Clicking a photograph opens a distraction-free full-screen viewer with previous and next navigation, filename, favourite control and a dedicated notes field.\n- Support arrow keys, Escape, a favourite keyboard shortcut and mobile swipe navigation.\n- Show a discreet indicator on photographs with notes.\n- Save favourites and notes automatically so clients can leave and return without losing their work.\n- Provide a persistent selection count and a “Review selection” action.",
+    "The review screen should display only selected photographs, allow last-minute changes and include a clear “Submit final selection” button with confirmation.",
+    "Proposed default: submitted selections become read-only until the photographer reopens them. Show a clear confirmation after submission.",
+    "LIGHTROOM EXPORT",
+    "Make this a first-class part of the photographer workflow.",
+    "Once a client submits their selection, show the selected photographs, original filenames, associated notes, total count and submission date.",
+    "Include an “Export for Lightroom” action with:",
+    "- Copy comma-separated filenames.\n- Download a plain-text file with one filename per line.\n- A toggle to include or remove file extensions.\n- A preview of the exported filenames.",
+    "For example, selecting three photographs should produce:",
+    "DSC_0421, DSC_0437, DSC_0452",
+    "Export only the selected photographs. Preserve original spelling, numbering and leading zeros. Never substitute storage-generated filenames. Handle duplicate filenames explicitly.",
+    "TECHNICAL REQUIREMENTS",
+    "Use Lovable’s supported backend capabilities, such as Lovable Cloud or Supabase, for authentication, persistent data and private image storage.",
+    "- Keep galleries isolated by photographer.\n- Use secure, unguessable and revocable gallery access links.\n- Enforce access permissions server-side, including access to image files.\n- Generate optimised thumbnails and larger preview images for efficient browsing.\n- Persist selections, notes and submission status across devices.\n- Include loading, empty, upload failure, saving error, expired link and submitted states.\n- Ensure keyboard accessibility, visible focus states and touch-friendly controls.",
+    "Do not rely on local storage alone or simulate the core workflow with static data.",
+    "SCOPE AND DELIVERY",
+    "Prioritise the complete proofing workflow. Leave out payments, print sales, contracts, appointment scheduling, AI editing and marketing pages.",
+    "Build reusable components and a working responsive preview. Seed an example gallery called “Studio Session — Elena” with approximately 30 photographs, several favourites and realistic client notes so the experience can be evaluated immediately.",
+    "Test the complete journey from gallery creation through private sharing, client selection, note persistence, final submission and filename export. Verify that revoked links cannot access photographs and that exported filenames match the submitted selection exactly.",
+    "Inspect the rendered desktop and mobile layouts, refine the grid density, typography and selection interactions, then perform a second visual pass before delivery. Report any remaining backend setup or unverified functionality clearly."
   ]
 ]
 const choices=document.querySelectorAll('.examples button')
@@ -492,7 +565,9 @@ const heroRead=document.querySelector('#screenRead')
 const thoughts=[
  ['photo site...', 'in Framer. serif type,', 'old magazine colours.', 'keep it minimal.'],
  ['film festival...', 'a Figma design system.', 'big type, yellow paper.', 'posters + mobile.'],
- ['cinema seats...', 'Next.js on Vercel.', 'hold for 5 minutes...', 'pay with Stripe.']
+ ['cinema seats...', 'Next.js on Vercel.', 'hold for 5 minutes...', 'pay with Stripe.'],
+ ['trattoria...', 'in Rome. Webflow site,', 'daily menu, red ink...', 'book a table.'],
+ ['in Lovable...', 'private photo galleries.', 'clients pick favourites,', 'I export the list.']
 ]
 let heroIndex=0
 function chooseHero(index){
@@ -505,7 +580,7 @@ function chooseHero(index){
    word.textContent=text
    if(i===0) word.setAttribute('x',svg.classList.contains('compactArt')?1968:2044)
    if(!word.dataset.original) word.dataset.original=word.getAttribute('textLength')
-   const widths=[[0,0,0,0],[568,1070,1120,825],[566,910,1030,810]]
+   const widths=[[0,0,0,0],[568,1070,1120,825],[566,910,1030,810],[520,1080,1050,700],[554,1090,1120,830]]
    word.setAttribute('textLength',index?widths[index][i]:word.dataset.original)
   })
   svg.setAttribute('aria-label','$forma '+thoughts[index].join(' '))
@@ -522,7 +597,7 @@ examples.forEach(([label],index)=>{
  button.type='button'
  button.title=label
  button.setAttribute('aria-label',label)
- const marks=["<path d=\"M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z\"/>", "<path d=\"M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z\"/>", "<path d=\"M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z\"/>"]
+ const marks=["<path d=\"M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z\"/>", "<path d=\"M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z\"/>", "<path d=\"M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z\"/>", "<path transform=\"scale(1)\" d=\"m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z\"/>", "<path transform=\"scale(0.195)\" d=\"M36.069 0c19.92 0 36.068 16.155 36.068 36.084v13.713h12.004c19.92 0 36.069 16.156 36.069 36.084 0 19.928-16.149 36.083-36.069 36.083H0v-85.88C0 16.155 16.148 0 36.069 0Z\"/>"]
  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+marks[index]+'</svg>'
  const caption=document.createElement('span')
  caption.textContent=label
