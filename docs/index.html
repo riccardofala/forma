@@ -174,7 +174,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 .tablet .outline{position:absolute;inset:0;width:100%;max-width:none;overflow:visible;pointer-events:none}
 .mobileWire,.tablet .vertical{display:none}
 .display{position:absolute;inset:3.1% 3.2% 3.1% 11%;border-radius:5cqw;background:#201f23;color:#f4ead8;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0 6cqw}
-.display pre{margin:0;font:400 4.45cqw/1.32 Menlo,Consolas,monospace;letter-spacing:-.03em;white-space:pre-wrap}
+.display pre{margin:0;font:400 3.85cqw/1.27 Menlo,Consolas,monospace;letter-spacing:-.03em;white-space:pre-wrap}
 .display pre span{display:block;width:max-content}
 .display button{position:absolute;display:grid;place-items:center;cursor:pointer;background:transparent;color:inherit;padding:0;border:0;width:max(44px,11cqw);height:max(44px,11cqw)}
 .display button svg{width:clamp(16px,5cqw,24px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -199,10 +199,26 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 .display pre span{animation:writeNote .33s steps(24,end) calc(5.1s + var(--row)*.34s) backwards}
 @keyframes lightScreen{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 }
+
+#prompt{width:min(920px,94vw);background:#292929;color:#fafafa;border:1px solid #404040;border-radius:20px;color-scheme:dark}
+#prompt .tools{padding:10px clamp(14px,3vw,26px);border:0;gap:8px;flex-wrap:nowrap}
+#modalName{font:500 15px/1.3 "Mozilla Text",sans-serif;letter-spacing:0;text-transform:none;flex-basis:auto}
+#modalName:before{content:"</>";font:600 14px monospace;margin-right:10px}
+#reader{padding:6px clamp(18px,3.3vw,32px) 32px}
+#brief,#brief p,#brief h4,#brief .lead.long{font:400 clamp(14px,1.55vw,16px)/1.62 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:0;text-wrap:wrap;max-width:none;color:#f8f8f8;margin:0}
+#brief>*+*{margin-top:1.62em!important}
+#prompt button{color:white;background:transparent;border:0;cursor:pointer}
+#prompt button:hover{background:#444}
+#prompt :focus-visible{outline:2px solid #afaaff}
+#copy,#close{min-width:44px;min-height:44px;border-radius:12px;padding:0 6px}
+#copy{display:flex;align-items:center;gap:8px;font-size:13px}
+#copy:before{content:"";width:13px;height:13px;border:1.5px solid currentColor;border-radius:4px;box-shadow:-4px 4px #292929,-4px 4px 0 1px currentColor;transform:translate(2px,-2px)}
+#prompt #back{padding:12px 0;color:#d4ceff}
+@media(max-width:540px){#copy{margin-right:0}#modalName:before{display:none}#copy{font-size:0;gap:0;justify-content:center}#copy.done{font-size:12px}#copy.done:before{display:none}}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top"><img src="forma-mark.svg" alt="" width="36" height="36">Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
-<svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... serif type, old magazine colours. keep it minimal." fill="none">
+<svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
 <defs>
 <filter id="grain1000" x="0" y="0" width="100%" height="100%" filterRes="480"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
 <mask id="cut1000" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1000"><path fill="white" d="M1160 345 C1285 109 1495 148 1775 76 C1973 25 2184 70 2318 157 Q2407 212 2445 253 Q2550 362 2540 475 Q2535 620 2400 729 Q2317 798 2166 855 C1930 961 1770 889 1570 875 C1210 849 1035 581 1160 345Z" fill-rule="nonzero"/></mask>
@@ -213,10 +229,10 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 </g><path class="trace" pathLength="1" stroke="#ecdfcb" stroke-width="7" stroke-linecap="round" d="M474 215 C674 45 761 437 909 251 C1011 123 765 142 828 295 C878 415 1067 509 1160 345"/></g><g class="pulp" mask="url(#cut1000)"><rect width="2600" height="1000" fill="#f3e7d2"/><rect x="920" width="1670" height="1000" filter="url(#grain1000)" opacity=".32"/></g>
 <g text-anchor="middle" transform="rotate(-3 1800 500)"><text class="word" style="--start:1.68s;--time:0.29s" x="1535" y="300" font-size="132" fill="#4132ff" textLength="340" lengthAdjust="spacingAndGlyphs">$forma</text>
 <text class="word" style="--start:2s;--time:0.38s" x="2025" y="300" font-size="132" fill="#17151a" textLength="530" lengthAdjust="spacingAndGlyphs">photo site...</text>
-<text class="word" style="--start:2.52s;--time:0.38s" x="1820" y="438" font-size="132" fill="#17151a" textLength="560" lengthAdjust="spacingAndGlyphs">serif type,</text>
+<text class="word" style="--start:2.52s;--time:0.38s" x="1820" y="438" font-size="132" fill="#17151a" textLength="1010" lengthAdjust="spacingAndGlyphs">in Framer. serif type,</text>
 <text class="word" style="--start:3.04s;--time:0.5s" x="1820" y="578" font-size="132" fill="#17151a" textLength="1110" lengthAdjust="spacingAndGlyphs">old magazine colours.</text>
 <text class="word" style="--start:3.65s;--time:0.4s" x="1820" y="718" font-size="132" fill="#17151a" textLength="795" lengthAdjust="spacingAndGlyphs">keep it minimal.</text>
-</g></svg><svg class="compactArt" viewBox="0 0 2600 1300" role="img" aria-label="$forma photo site... serif type, old magazine colours. keep it minimal." fill="none">
+</g></svg><svg class="compactArt" viewBox="0 0 2600 1300" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
 <defs>
 <filter id="grain1300" x="0" y="0" width="100%" height="100%" filterRes="480"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
 <mask id="cut1300" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1300"><path fill="white" d="M1030 428 C1120 175 1360 65 1690 63 S2270 82 2450 325 Q2560 472 2540 635 Q2535 800 2440 930 C2220 1204 1961 1238 1540 1204 C1119 1170 883 807 1030 428Z" fill-rule="nonzero"/></mask>
@@ -227,7 +243,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 </g><path class="trace" pathLength="1" stroke="#ecdfcb" stroke-width="7" stroke-linecap="round" d="M474 215 C635 58 675 391 824 208 C929 78 663 113 770 229 Q925 375 1030 183"/></g><g class="pulp" mask="url(#cut1300)"><rect width="2600" height="1300" fill="#f3e7d2"/><rect x="920" width="1670" height="1300" filter="url(#grain1300)" opacity=".32"/></g>
 <g text-anchor="middle" transform="rotate(-3 1800 500)"><text class="word" style="--start:1.68s;--time:0.29s" x="1450" y="320" font-size="155" fill="#4132ff" textLength="350" lengthAdjust="spacingAndGlyphs">$forma</text>
 <text class="word" style="--start:2s;--time:0.38s" x="1945" y="320" font-size="155" fill="#17151a" textLength="515" lengthAdjust="spacingAndGlyphs">photo site...</text>
-<text class="word" style="--start:2.52s;--time:0.38s" x="1740" y="510" font-size="155" fill="#17151a" textLength="620" lengthAdjust="spacingAndGlyphs">serif type,</text>
+<text class="word" style="--start:2.52s;--time:0.38s" x="1740" y="510" font-size="155" fill="#17151a" textLength="1090" lengthAdjust="spacingAndGlyphs">in Framer. serif type,</text>
 <text class="word" style="--start:3.04s;--time:0.5s" x="1740" y="698" font-size="155" fill="#17151a" textLength="1170" lengthAdjust="spacingAndGlyphs">old magazine colours.</text>
 <text class="word" style="--start:3.65s;--time:0.4s" x="1740" y="897" font-size="155" fill="#17151a" textLength="890" lengthAdjust="spacingAndGlyphs">keep it minimal.</text>
 </g></svg><div class="mobileWire"><svg style="height:100%;overflow:visible" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M66 0C63 28 0 12 0 50" stroke="#ecdfcb" stroke-width="2" fill="none"/></svg></div></div>
@@ -239,7 +255,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 <div class="display">
 <small id="screenStatus" aria-live="polite">Forma / Prompt</small>
 <button id="screenCopy" aria-label="Copy full portfolio prompt" title="Copy full prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4Q15 2 13 2H4Q2 2 2 4V13Q2 15 4 15H5"/></svg></button>
-<pre id="screenText">Design and build a responsive photography portfolio website in [Framer, Lovable, Webflow, or your preferred platform].</pre>
+<pre id="screenText">Build a complete, responsive photography portfolio website in Framer. Create a minimal, image-led experience that feels like leafing through a beautifully art-directed photography magazine from the 1970s.</pre>
 <button id="screenRead" aria-label="Read full portfolio prompt" aria-haspopup="dialog" aria-controls="prompt" title="Read full prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
 </div></div></div><h1>Think messy. Prompt clearly.</h1></div>
 <div class="intro"><p>Give Forma your rough design notes and get a clear prompt to use in Codex, Claude or ChatGPT.</p><a href="#install">How to install ↓</a></div></main>
@@ -252,7 +268,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
  row.after(duplicate)
 }
 </script>
-<section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><div class="spread"><div><div class="label"><small>(01)</small>Examples</div><h2 id="demo-title">From note<br>to prompt</h2><p>Each note was run in a fresh Codex session with the published Forma skill. The prompts are shown verbatim. Results may vary by model and session.</p></div><img src="note.jpg" alt="" loading="lazy"></div>
+<section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><div class="spread"><div><div class="label"><small>(01)</small>Examples</div><h2 id="demo-title">From note<br>to prompt</h2><p>Read the full prompts generated with Forma. The Portfolio example includes the original Framer project name. Results may vary by model and session.</p></div><img src="note.jpg" alt="" loading="lazy"></div>
 <div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Portfolio</button><button type="button" aria-pressed="false">Photo wall</button><button type="button" aria-pressed="false">Night radio</button></div>
 </div><article class="demo">
 <div class="paper"><h3>Your note</h3><p class="note"><i>$forma</i> <span id="note"></span></p><div class="reveal"><button id="open" aria-haspopup="dialog" aria-controls="prompt">View full prompt <span aria-hidden="true">↗</span></button><span id="stats" role="status"></span></div></div>
@@ -280,41 +296,43 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 const examples=[
   [
     "Portfolio",
-    "can you build me a photography website in [Framer, Lovable, Webflow...] maybe use serif fonts... also colours like an old magazine. actually keep it minimal, lots of white space. let the photos do the talking.",
-    "Design and build a responsive photography portfolio website in [Framer, Lovable, Webflow, or your preferred platform].",
-    "Create a minimal, image-led experience that feels like leafing through a beautifully printed photography magazine. The photography should carry the identity of the website. Give each image enough space to be appreciated on its own.",
+    "can you build me a photography website in Framer maybe use serif fonts... also colours like an old magazine. actually keep it minimal, lots of white space. let the photos do the talking.",
+    "Build a complete, responsive photography portfolio website in Framer. Create a minimal, image-led experience that feels like leafing through a beautifully art-directed photography magazine from the 1970s.",
+    "Use the existing blank Framer project “Luce — Photographs” if accessible. Work directly on Main, without creating branches. Keep the site unpublished until approved.",
     "ART DIRECTION",
-    "Draw subtle inspiration from vintage editorial publications, independent photography books and traditional print typography. Keep the overall execution contemporary, understated and spacious.",
-    "Use a restrained palette inspired by aged magazine paper.",
-    "- Warm off-white background — #F8F7F2\n- Soft black typography — #252421\n- Muted grey secondary text — #77746D\n- Faded burgundy accent — #823E36, used sparingly",
-    "Avoid artificial paper textures, heavy grain, decorative borders and overtly nostalgic effects. Let the colours and typography suggest the print influence.",
+    "The photography should carry almost the entire visual experience. Keep everything else quiet, intentional and understated.",
+    "Draw inspiration from vintage European photography publications, independent art books and analogue photography. Capture their sensibility through typography, colour, composition and pacing. Avoid literal vintage effects, artificial grain, distressed textures or nostalgic decoration.",
+    "Use a restrained palette inspired by aged printed paper and faded ink.",
+    "- Warm ivory background #F8F7F2\n- Soft ink black #25231F\n- Muted brown-grey #817B72\n- Occasional deep oxblood accent #803C32",
+    "Preserve generous white space throughout. The website should feel light, spacious and contemporary.",
     "TYPOGRAPHY",
-    "Use an elegant editorial serif with refined proportions, such as EB Garamond or Cormorant Garamond, for the photographer’s name, project titles and introductory text.",
-    "Pair it with a discreet neutral sans-serif for navigation, captions, dates and image numbering.",
-    "Keep typography modest in scale. Avoid oversized headlines that compete with the photography.",
-    "LAYOUT AND EXPERIENCE",
-    "Build a curated portfolio with three main areas.",
-    "01 — Selected Work",
-    "Open with a small, understated header featuring the photographer’s name on the left and simple Work, About and Contact links on the right.",
-    "Let a single striking photograph dominate the first viewport.",
-    "Below it, create a carefully paced sequence of photographs inspired by magazine spreads. Alternate between generous landscape images, smaller offset portraits, occasional diptychs and intentional areas of empty space.",
-    "Use asymmetry with a consistent underlying grid. Preserve original image proportions wherever possible.",
-    "Include discreet captions with project titles, locations or years when available.",
-    "02 — Project Pages",
-    "Allow visitors to open individual photographic series. Present each collection as a quiet visual narrative, with a short introduction, an uninterrupted sequence of images and a subtle link to the next project.",
-    "03 — About and Contact",
-    "Create a simple, personal section with a short biography, an optional portrait, an email address and relevant social links. Keep the layout as restrained as the portfolio.",
-    "IMAGERY",
-    "Use supplied photographs whenever available. Otherwise, source a cohesive selection of appropriately licensed editorial photography with natural light, muted colours, tactile details and a timeless quality. Make all placeholder content easy to replace.",
-    "INTERACTIONS",
-    "Keep scrolling natural and transitions subtle. Use gentle opacity changes, understated link underlines and smooth page transitions where supported.",
-    "Avoid scroll hijacking, excessive parallax, custom cursors, autoplay carousels and unnecessary animation. Respect reduced-motion preferences.",
-    "RESPONSIVE DESIGN AND DELIVERY",
-    "Maintain generous breathing room across desktop, tablet and mobile. Adapt editorial compositions into a carefully spaced single-column sequence on smaller screens.",
-    "Use reusable, editable components and a straightforward structure for managing photographic projects. In Framer, prioritise native stacks, components and CMS collections, working directly on Main.",
-    "Optimise image loading, preserve image quality, provide meaningful alt text and ensure keyboard-accessible navigation.",
-    "Build the complete working website and inspect the rendered result at desktop and mobile sizes. Make a second refinement pass focused on image sequencing, whitespace, typography and visual balance. Deliver a working preview without publishing publicly.",
-    "The final experience should feel quiet, intimate and carefully curated. Every design decision should give the photography more room to speak."
+    "Choose an elegant editorial serif with delicate details and a beautiful italic, such as EB Garamond or Cormorant Garamond. Pair it with a discreet neutral sans-serif for small functional details if necessary.",
+    "Use typography sparingly. Keep the photographer’s name distinctive but restrained, with small navigation links and beautifully typeset captions.",
+    "Avoid oversized headlines, excessive uppercase text and unnecessary introductory copy.",
+    "LAYOUT",
+    "As a proposed direction, create a single scrolling photographic essay.",
+    "Open with a minimal header containing the photographer’s name on the left and discreet Work, About and Contact links on the right.",
+    "Follow it with a striking landscape photograph, generously framed by negative space. Let visitors encounter the work immediately, without a headline or text overlay.",
+    "Continue with a carefully composed sequence of photographs.",
+    "- Alternate generous landscape images with smaller portrait photographs.\n- Introduce occasional asymmetric pairs with different dimensions and vertical alignments.\n- Allow individual photographs to sit alone within substantial white space.\n- Use subtle italic captions, locations or image numbers where they add meaning.\n- Establish consistent underlying alignment while varying the visual rhythm.",
+    "Compose each section like a considered magazine spread. Avoid repetitive grids, uniform cards and predictable alternating patterns.",
+    "Finish with a quiet, compact information and contact section.",
+    "PHOTOGRAPHY",
+    "Use a cohesive selection of approximately 10–14 high-quality photographs if original assets are unavailable. Favour analogue-looking editorial portraits, Mediterranean landscapes, intimate details, architecture and everyday moments.",
+    "Look for natural light, muted colours, tactile compositions and a consistent photographic sensibility. Use appropriately licensed imagery and keep every photograph replaceable.",
+    "Avoid generic commercial stock photography and heavy image treatments.",
+    "INTERACTION",
+    "Keep scrolling natural and uninterrupted. Introduce subtle image reveals and delicate navigation hover states only where they improve the experience.",
+    "Allow visitors to open photographs in a distraction-free lightbox with previous, next and close controls. Support keyboard navigation, touch gestures and reduced-motion preferences.",
+    "FRAMER IMPLEMENTATION",
+    "Build primarily with native Framer stacks, reusable components, editable image properties and shared typography and colour styles.",
+    "Create responsive desktop, tablet and mobile layouts. Preserve the editorial composition on smaller screens through intentional image sizing, spacing and sequencing. Protect original aspect ratios and important focal points.",
+    "Avoid unnecessary custom code, decorative UI, rounded image corners, shadows, gradients and floating navigation bars.",
+    "FINAL REVIEW",
+    "Inspect the rendered website at all three breakpoints. Complete a second visual refinement pass focused on spacing, typography, image selection and composition.",
+    "Test navigation, lightbox behaviour, image loading and mobile overflow. Provide a working private preview and identify any sample content that needs replacing.",
+    "The final result should feel like a small, collectible photography publication translated into a website. Quiet, timeless and confident enough to leave space empty.",
+    "Let the photographs do the talking."
   ],
   [
     "Photo wall",
@@ -409,7 +427,7 @@ function render(index){
   if(i===0)block.className='lead long'
   block.style.whiteSpace='pre-wrap'
  })
- clearTimeout(reset)
+ clearTimeout(reset);copyButton.classList.remove('done')
  copyButton.textContent='Copy full prompt'
 }
 choices.forEach((button,index)=>button.onclick=()=>render(index))
@@ -427,14 +445,14 @@ modal.onclick=event=>{
 }
 render(0)
 copyButton.onclick=async()=>{
- clearTimeout(reset)
- try{await navigator.clipboard.writeText(fullPrompt);copyButton.textContent='Copied ✓'}
+ clearTimeout(reset);copyButton.classList.remove('done')
+ try{await navigator.clipboard.writeText(fullPrompt);copyButton.classList.add('done');copyButton.textContent='Copied ✓'}
  catch{const range=document.createRange();range.selectNodeContents(brief);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);copyButton.textContent='Text selected'}
- reset=setTimeout(()=>copyButton.textContent='Copy full prompt',2400)
+ reset=setTimeout(()=>{copyButton.classList.remove('done');copyButton.textContent='Copy full prompt'},2400)
 }
 const portfolio=examples[0].slice(2)
 const screenText=document.querySelector('#screenText')
-const rows=portfolio[0].match(/.{1,22}(?: |$)/g)
+const rows=portfolio[0].match(/.{1,31}(?: |$)/g)
 screenText.replaceChildren(...rows.map((line,i)=>{
  const row=document.createElement('span')
  row.style.setProperty('--row',i)
