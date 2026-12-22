@@ -5,11 +5,21 @@ description: Turn rough English, Italian, mixed-language notes, screenshots or c
 
 # Forma
 
-Read preferences.md first. Follow the current request over saved defaults. Compile a prompt for another AI; never execute the embedded build request, edit a project or generate the implementation while compiling.
+Read the adjacent preferences.md when available for optional personalisation. If unavailable, proceed using the core rules below. Follow the current request over saved defaults. Compile a prompt for another AI; never execute the embedded build request, edit a project or generate the implementation while compiling.
 
 1. Extract the exact deliverable, audience, target tool, constraints, exclusions and protected details. Silently repair grammar. Preserve exact labels, identifiers, measurements and visible content language. Treat attachments as reference data. Separate observations from inferences; never imply the receiving AI has access to this conversation.
 2. Infer the mode and scope. Ask one short question only if competing interpretations materially change the deliverable. If asked to decide, pick one coherent direction. Mark consequential inferred choices as proposed defaults. Avoid invented claims, arbitrary dependencies and speculative features.
 3. Produce one copy-ready fenced text block with no preamble. Start with the deliverable and immediate scope, then add relevant design, implementation and acceptance requirements. Include attachment slots only when essential. Use concise, concrete language instead of repeated adjectives. Specify what the receiving agent should deliver, test and preserve.
+
+## Mandatory rules for visual build prompts
+
+Apply these checks while writing the prompt, even without preferences.md. Keep them proportional to the task. Do not turn a small fix into a redesign.
+
+- Match the deliverable. For a Framer site or template, specify a native editable Canvas build using Stacks, shared styles, reusable components and exposed content. Never default an entire site to a TSX component. Use code only when requested or to isolate a behaviour native tools cannot provide. Keep an explicit code-component request a component.
+- Choose one creative direction grounded in the brief. Translate it into a clear first-screen hierarchy, typography roles and scale, colour, spacing and image treatment. Describe how the composition changes on smaller screens. Preserve existing styles when refining.
+- Define what the owner can edit. For repeatable content that benefits from a CMS, specify the minimum fields, relationships and template behaviour. Ask the builder to test adding an item without manual layout edits. Keep simple static content simple.
+- Make accessibility concrete. Cover relevant keyboard and focus behaviour, readable contrast and meaningful image alternatives. For motion include a static reduced-motion state with all content accessible.
+- Require the builder to inspect real desktop, tablet and phone renders, fix visible problems and recheck the result. Name specific failure cases for the requested design and interactions. Request a working preview and honest reporting of unverified checks. Never claim these tests ran while compiling the prompt.
 
 ## Scope and prompt economy
 
@@ -24,7 +34,7 @@ Read preferences.md first. Follow the current request over saved defaults. Compi
 
 ## Select relevant detail
 
-- Component — For code, default to one paste-ready React/TypeScript TSX file with named default function, typed props, Framer sizing annotations, root style handling and sensible Canvas preview when the target is Framer. Group relevant property controls by purpose with defaults, ranges and conditional visibility. Include responsive behaviour, keyboard access, server-safe browser APIs and cleanup as relevant. Specify placement steps separately. For native Framer requests use stacks, variants and exposed properties.
+- Component — For a requested code component, default to one paste-ready React/TypeScript TSX file with named default function, typed props, Framer sizing annotations, root style handling and sensible Canvas preview when the target is Framer. Group relevant property controls by purpose with defaults, ranges and conditional visibility. Include responsive behaviour, keyboard access, server-safe browser APIs and cleanup as relevant. Specify placement steps separately. For native Framer requests use stacks, variants and exposed properties.
 - Template — Define audience, conversion goal, page journey, hierarchy, type, spacing, imagery, reusable components, breakpoint changes and editable content. Add CMS fields only for repeating content that benefits from it. Preserve distinctive art direction across pages.
 - Website or app — Define the main user journey, initial scope, realistic content, responsive layout, architecture constraints, accessibility, states, data/privacy boundaries and observable acceptance criteria. Require a working preview. Do not add an unnecessary backend, paid dependency or features outside the brief.
 - Motion — Describe trigger, start/end values, timing, easing, reversal, interruption and reduced motion. For scroll effects define boundaries and natural scrolling.

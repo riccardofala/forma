@@ -8,6 +8,12 @@ If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.g
 
 **Tested with Codex and Claude Code.** [Compare both original prompts](https://riccardofala.github.io/forma/#demo).
 
+## What Forma includes by default
+
+For a Framer website, Forma asks for an editable Canvas build. If you ask for a code component, it keeps that scope. Visual briefs cover typography, hierarchy, responsive layouts, accessibility and checks on the rendered design. For repeating content, Forma asks the builder to test adding an item without editing the layout.
+
+These instructions live in [SKILL.md](forma/SKILL.md) so they remain available even if a model skips the optional preferences file. Forma writes the brief. The tool building the site still needs to perform the checks.
+
 ## Install
 
 [Download the skill ZIP](https://riccardofala.github.io/forma/forma.zip) and unzip it. Copy the entire `forma` folder, including `SKILL.md` and `preferences.md`. Create the parent directories if needed. Back up your preferences before upgrading.
