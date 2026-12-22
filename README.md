@@ -4,7 +4,7 @@
 
 Forma is a free Codex skill by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes the brief and leaves implementation to you.
 
-[Get Forma on Gumroad](https://rfstudio7.gumroad.com/l/forma) · Pay what you want, including $0. The direct ZIP below contains the same skill.
+If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.gumroad.com/l/forma). A $5 contribution means a lot to me and helps me keep improving Forma.
 
 ## Install
 
