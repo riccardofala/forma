@@ -30,7 +30,7 @@ These instructions live in [SKILL.md](forma/SKILL.md) so they remain available e
 
 ## Same note, two prompts
 
-We ran the same note in fresh sessions with identical Forma instructions and preferences. Codex (GPT-6.3 Astra) proposed a single-page photographic essay. Claude Code (Claude Sonnet 5.5) proposed five pages with a CMS for photo series. These are individual runs. The comparison covers generated prompts, not finished websites.
+We gave both tools the same note in fresh sessions with the updated Forma skill. Codex (GPT-6.3 Astra) proposed a photographic sequence with a typographic project index. Claude Code (Claude Sonnet 5.5) proposed a series gallery with a combined About and Contact page. Codex also read local preferences. These examples show individual prompts, not completed websites.
 
 **Codex**
 
