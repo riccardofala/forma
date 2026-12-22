@@ -238,15 +238,15 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 .heroSwitch:not([hidden]){gap:2px;top:73%}
 .heroSwitch button{padding:0 6px}
 .heroSwitch button span{display:none}
-@media(min-width:950px){.heroSwitch button{width:auto;min-width:34px}.heroSwitch button[aria-pressed=true] span{display:inline}}
+@media(min-width:950px){.heroSwitch button{width:clamp(39px,3.8vw,54px);min-height:44px}.heroSwitch button svg{width:21px;height:21px}.heroSwitch button[aria-pressed=true]:after{left:25%;right:25%}}
 @media(max-width:600px){.heroSwitch:not([hidden]){top:74%;gap:0}.heroSwitch button{width:clamp(25px,7.8vw,38px);padding:0}.heroSwitch button[aria-pressed=true]:after{left:6px;right:6px}}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top"><svg aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#f3eddf" fill-rule="evenodd" d="M20 2C8 2 1 9 1 18.5C1 24 3.8 28 8 31L5 38L16 34.6C30 36 39 28.9 39 18.5C39 8.5 31.5 2 20 2ZM9 13L12 10L21 18.5L12 27L9 24L15 18.5Z"/><path fill="#513aff" d="M20 22H31V26H20Z"/></svg>Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
-<svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
+<svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... Framer scroll effects, serif type, vintage ink. keep it minimal." fill="none">
 <defs>
 <filter id="grain1000" x="0" y="0" width="100%" height="100%" filterRes="480"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<mask id="cut1000" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1000"><path fill="white" d="M1160 345 C1185 216 1335 149 1468 151 C1550 150 1577 56 1770 70 C1940 84 2011 4 2165 70 C2233 101 2240 148 2335 166 C2511 199 2561 324 2522 442 C2495 521 2585 605 2441 706 C2375 754 2321 727 2265 806 C2180 929 1983 871 1859 912 C1695 963 1608 881 1482 892 C1310 904 1252 816 1231 749 C1212 688 1077 675 1094 523 Q1099 423 1160 345Z" fill-rule="nonzero"/></mask>
+<mask id="cut1000" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1000"><path fill="white" d="M1160 345 C1285 109 1495 148 1775 76 C1973 25 2184 70 2318 157 Q2407 212 2445 253 Q2550 362 2540 475 Q2535 620 2400 729 Q2317 798 2166 855 C1930 961 1770 889 1570 875 C1210 849 1035 581 1160 345Z" fill-rule="nonzero"/></mask>
 </defs>
 <g transform="translate(0 0)"><path fill="#0c0c0e" d="M475 135H1004V278H475Z"/><path stroke="#ecdfcb" stroke-width="5" d="M474 135Q529 153 474 215Q496 236 474 251"/><g fill="none" stroke="#f4e3c9" stroke-linecap="round" stroke-width="5">
 <path class="scribble" pathLength="1" d="M296 366C-51 138 245 -56 402 113S73 362 83 180S522 41 435 226S172 19 245 45S485 218 283 312"/>
@@ -254,13 +254,13 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 </g><path class="trace" pathLength="1" stroke="#ecdfcb" stroke-width="7" stroke-linecap="round" d="M474 215 C674 45 761 437 909 251 C1011 123 765 142 828 295 C878 415 1067 509 1160 345"/></g><g class="pulp" mask="url(#cut1000)"><rect width="2600" height="1000" fill="#f3e7d2"/><rect x="920" width="1670" height="1000" filter="url(#grain1000)" opacity=".32"/></g>
 <g text-anchor="middle" transform="rotate(-3 1800 500)"><text class="word" style="--start:1.68s;--time:0.29s" x="1535" y="245" font-size="115" fill="#4132ff" textLength="340" lengthAdjust="spacingAndGlyphs">$forma</text>
 <text class="word" style="--start:2s;--time:0.38s" x="2025" y="245" font-size="115" fill="#17151a" textLength="530" lengthAdjust="spacingAndGlyphs">photo site...</text>
-<text class="word" style="--start:2.52s;--time:0.38s" x="1820" y="362" font-size="115" fill="#17151a" textLength="1010" lengthAdjust="spacingAndGlyphs">in Framer. serif type,</text>
-<text class="word" style="--start:3.04s;--time:0.5s" x="1820" y="476" font-size="115" fill="#17151a" textLength="1110" lengthAdjust="spacingAndGlyphs">old magazine colours.</text>
+<text class="word" style="--start:2.52s;--time:0.38s" x="1820" y="362" font-size="115" fill="#17151a" textLength="1010" lengthAdjust="spacingAndGlyphs">Framer scroll effects,</text>
+<text class="word" style="--start:3.04s;--time:0.5s" x="1820" y="476" font-size="115" fill="#17151a" textLength="1110" lengthAdjust="spacingAndGlyphs">serif type, vintage ink.</text>
 <text class="word" style="--start:3.65s;--time:0.4s" x="1820" y="591" font-size="115" fill="#17151a" textLength="795" lengthAdjust="spacingAndGlyphs">keep it minimal.</text>
-</g></svg><svg class="compactArt" viewBox="0 0 2600 1300" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
+</g></svg><svg class="compactArt" viewBox="0 0 2600 1300" role="img" aria-label="$forma photo site... Framer scroll effects, serif type, vintage ink. keep it minimal." fill="none">
 <defs>
 <filter id="grain1300" x="0" y="0" width="100%" height="100%" filterRes="480"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<mask id="cut1300" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1300"><path fill="white" d="M1030 428 C1043 280 1161 211 1288 182 C1389 159 1377 33 1630 65 C1750 82 1920 0 2055 86 C2161 156 2393 84 2472 301 C2524 447 2478 473 2531 578 C2625 779 2455 838 2423 969 C2403 1171 2213 1121 2120 1184 C2007 1261 1814 1170 1661 1206 C1450 1260 1208 1193 1148 1085 C1090 983 1011 1032 995 797 C988 681 935 560 1030 428Z" fill-rule="nonzero"/></mask>
+<mask id="cut1300" maskUnits="userSpaceOnUse" x="0" y="0" width="2600" height="1300"><path fill="white" d="M1030 428 C1120 175 1360 65 1690 63 S2270 82 2450 325 Q2560 472 2540 635 Q2535 800 2440 930 C2220 1204 1961 1238 1540 1204 C1119 1170 883 807 1030 428Z" fill-rule="nonzero"/></mask>
 </defs>
 <g transform="translate(0 245)"><path fill="#0c0c0e" d="M475 135H1004V278H475Z"/><path stroke="#ecdfcb" stroke-width="5" d="M474 135Q529 153 474 215Q496 236 474 251"/><g fill="none" stroke="#f4e3c9" stroke-linecap="round" stroke-width="5">
 <path class="scribble" pathLength="1" d="M296 366C-51 138 245 -56 402 113S73 362 83 180S522 41 435 226S172 19 245 45S485 218 283 312"/>
@@ -268,8 +268,8 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 </g><path class="trace" pathLength="1" stroke="#ecdfcb" stroke-width="7" stroke-linecap="round" d="M474 215 C635 58 675 391 824 208 C929 78 663 113 770 229 Q925 375 1030 183"/></g><g class="pulp" mask="url(#cut1300)"><rect width="2600" height="1300" fill="#f3e7d2"/><rect x="920" width="1670" height="1300" filter="url(#grain1300)" opacity=".32"/></g>
 <g text-anchor="middle" transform="rotate(-3 1800 500)"><text class="word" style="--start:1.68s;--time:0.29s" x="1450" y="265" font-size="142" fill="#4132ff" textLength="350" lengthAdjust="spacingAndGlyphs">$forma</text>
 <text class="word" style="--start:2s;--time:0.38s" x="1945" y="265" font-size="142" fill="#17151a" textLength="515" lengthAdjust="spacingAndGlyphs">photo site...</text>
-<text class="word" style="--start:2.52s;--time:0.38s" x="1740" y="425" font-size="142" fill="#17151a" textLength="1090" lengthAdjust="spacingAndGlyphs">in Framer. serif type,</text>
-<text class="word" style="--start:3.04s;--time:0.5s" x="1740" y="585" font-size="142" fill="#17151a" textLength="1170" lengthAdjust="spacingAndGlyphs">old magazine colours.</text>
+<text class="word" style="--start:2.52s;--time:0.38s" x="1740" y="425" font-size="142" fill="#17151a" textLength="1090" lengthAdjust="spacingAndGlyphs">Framer scroll effects,</text>
+<text class="word" style="--start:3.04s;--time:0.5s" x="1740" y="585" font-size="142" fill="#17151a" textLength="1170" lengthAdjust="spacingAndGlyphs">serif type, vintage ink.</text>
 <text class="word" style="--start:3.65s;--time:0.4s" x="1740" y="746" font-size="142" fill="#17151a" textLength="890" lengthAdjust="spacingAndGlyphs">keep it minimal.</text>
 </g></svg><div class="heroSwitch" role="group" aria-label="Choose a hero example" hidden></div><div class="mobileWire"><svg style="height:100%;overflow:visible" viewBox="0 0 50 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" style="stroke-width:1.8" d="M25 0V21Q25 24 22 24H3Q0 24 0 27V49L-5 44L0 49L5 44" stroke="#ecdfcb" stroke-width="2" fill="none"/></svg></div></div>
 <svg class="cable" viewBox="0 0 170 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 200H89Q94 200 94 195V5Q94 0 99 0H165Q170 0 170 5V88L164 81L170 88L176 81"/></svg><div class="processor">
@@ -313,7 +313,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 const examples=[
   [
     "Framer",
-    "can you build me a photography website in Framer maybe use serif fonts... also colours like an old magazine. actually keep it minimal, lots of white space. let the photos do the talking.",
+    "can you build me a photography website in Framer maybe use serif fonts... also colours like an old magazine. actually keep it minimal, lots of white space. let the photos do the talking. subtle Framer scroll effects too... can the photos open smoothly?",
     "Build a complete, responsive photography portfolio website in Framer. Create a minimal, image-led experience that feels like leafing through a beautifully art-directed photography magazine from the 1970s.",
     "Use the existing blank Framer project “Luce — Photographs” if accessible. Work directly on Main, without creating branches. Keep the site unpublished until approved.",
     "ART DIRECTION",
@@ -349,7 +349,10 @@ const examples=[
     "Inspect the rendered website at all three breakpoints. Complete a second visual refinement pass focused on spacing, typography, image selection and composition.",
     "Test navigation, lightbox behaviour, image loading and mobile overflow. Provide a working private preview and identify any sample content that needs replacing.",
     "The final result should feel like a small, collectible photography publication translated into a website. Quiet, timeless and confident enough to leave space empty.",
-    "Let the photographs do the talking."
+    "Let the photographs do the talking.",
+    "ADDITIONAL FRAMER EFFECTS",
+    "Keep the opening photograph visible from the first frame. Use a native Framer appear effect on later photographs as they enter the viewport. Fade each image in while moving it up 8px over 400ms with ease-out. Play once per image and keep captions still.",
+    "When a photograph opens, transition from its position on the page into the lightbox over 300ms. Reverse the transition on close and restore focus to the selected photograph. With reduced motion enabled, show photographs immediately and skip the zoom."
   ],
   [
     "Figma",
@@ -439,7 +442,7 @@ const examples=[
   ],
   [
     "Webflow",
-    "can you make a restaurant website in webflow? a little neighbourhood trattoria in rome... like a handwritten menu on cream paper, tomato red. menu changes every day so the chef needs to edit it. book a table, directions, opening hours. mostly people on phones.",
+    "can you make a restaurant website in webflow? a little neighbourhood trattoria in rome... like a handwritten menu on cream paper, tomato red. menu changes every day so the chef needs to edit it. book a table, directions, opening hours. mostly people on phones. add some transitions and animation... maybe the red ink draws itself?",
     "Design and build a mobile-first website in Webflow for a small neighbourhood trattoria in Rome. The restaurant changes its menu every day, so the chef must be able to update it independently through Webflow CMS.",
     "Create a working, responsive, single-page website with an editable daily menu, table reservations, directions and opening hours.",
     "ART DIRECTION",
@@ -465,7 +468,11 @@ const examples=[
     "DELIVERY AND VERIFICATION",
     "Build directly in Webflow using reusable components, consistent classes and editable styles. Provide a working preview and a brief Italian guide explaining how the chef can update the daily menu.",
     "Inspect the rendered website on mobile and desktop, refine the layout in two visual passes, and test long dish names, empty categories, date changes, missing menus, reservation links and directions.",
-    "Clearly identify sample business details that require confirmation before launch. Do not invent real contact information, publish the site or introduce paid integrations without approval."
+    "Clearly identify sample business details that require confirmation before launch. Do not invent real contact information, publish the site or introduce paid integrations without approval.",
+    "ADDITIONAL WEBFLOW TRANSITIONS AND ANIMATION",
+    "Animate the tomato-red illustration as a single pen stroke over 650ms on the first visit. Keep the name, booking action and today’s menu visible from the start.",
+    "Use Webflow interactions to draw a fine red rule beneath each course heading as it enters view. Reveal each rule from left to right over 280ms, once per page load. Keep dishes and prices stationary. If photographs are included, fade them in gently over 350ms. Give the reservation button a 150ms colour transition on hover and keyboard focus.",
+    "Respect reduced motion by showing the finished illustration and rules immediately. Check on a phone that visitors can read the menu and book before any animation finishes."
   ],
   [
     "Lovable",
@@ -521,7 +528,7 @@ function render(index){
  }
  document.querySelector('#note').replaceWith(noteText)
  fullPrompt=paragraphs.join('\n\n')
- document.querySelector('#stats').textContent=fullPrompt.split(/\s+/).length+' words · '+'Actual Forma output'
+ document.querySelector('#stats').textContent=fullPrompt.split(/\s+/).length+' words · '+(index===0||index===3?'Forma output + motion notes':'Actual Forma output')
  document.querySelector('#modalName').textContent=name+' prompt'
  brief.replaceChildren()
  function add(tag,text,parent=brief){
@@ -563,10 +570,10 @@ const heroPicker=document.querySelector('.heroSwitch')
 const story=document.querySelector('.story')
 const heroRead=document.querySelector('#screenRead')
 const thoughts=[
- ['photo site...', 'in Framer. serif type,', 'old magazine colours.', 'keep it minimal.'],
+ ['photo site...', 'Framer scroll effects,', 'serif type, vintage ink.', 'keep it minimal.'],
  ['film festival...', 'a Figma design system.', 'big type, yellow paper.', 'posters + mobile.'],
  ['cinema seats...', 'Next.js on Vercel.', 'hold for 5 minutes...', 'pay with Stripe.'],
- ['trattoria...', 'in Rome. Webflow site,', 'daily menu, red ink...', 'book a table.'],
+ ['trattoria...', 'in Rome. Webflow site,', 'daily menu, red ink...', 'animate the menu.'],
  ['in Lovable...', 'private photo galleries.', 'clients pick favourites,', 'I export the list.']
 ]
 let heroIndex=0
@@ -580,7 +587,7 @@ function chooseHero(index){
    word.textContent=text
    if(i===0) word.setAttribute('x',svg.classList.contains('compactArt')?1968:2044)
    if(!word.dataset.original) word.dataset.original=word.getAttribute('textLength')
-   const widths=[[0,0,0,0],[568,1070,1120,825],[566,910,1030,810],[520,1080,1050,700],[554,1090,1120,830]]
+   const widths=[[0,0,0,0],[568,1070,1120,825],[566,910,1030,810],[520,1080,1050,885],[554,1090,1120,830]]
    word.setAttribute('textLength',index?widths[index][i]:word.dataset.original)
   })
   svg.setAttribute('aria-label','$forma '+thoughts[index].join(' '))
@@ -599,9 +606,6 @@ examples.forEach(([label],index)=>{
  button.setAttribute('aria-label',label)
  const marks=["<path d=\"M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z\"/>", "<path d=\"M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z\"/>", "<path d=\"M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z\"/>", "<path transform=\"scale(1)\" d=\"m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z\"/>", "<path transform=\"scale(0.195)\" d=\"M36.069 0c19.92 0 36.068 16.155 36.068 36.084v13.713h12.004c19.92 0 36.069 16.156 36.069 36.084 0 19.928-16.149 36.083-36.069 36.083H0v-85.88C0 16.155 16.148 0 36.069 0Z\"/>"]
  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+marks[index]+'</svg>'
- const caption=document.createElement('span')
- caption.textContent=label
- button.append(caption)
  button.setAttribute('aria-pressed',String(index===0))
  button.onclick=()=>chooseHero(index)
  heroPicker.append(button)
