@@ -167,6 +167,14 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 @keyframes writeNote{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
 
+.processor .cable path,.mobileWire path{stroke-linecap:round;stroke-dasharray:.1 7;stroke-width:2.6;vector-effect:non-scaling-stroke}
+.story.restarting *{animation:none!important}
+.heroSwitch:not([hidden]){display:inline-flex;align-items:center;margin:0 auto clamp(16px,2vw,30px);padding:3px;background:#1a1a1d;border:1px solid #38383c;border-radius:32px}
+.heroSwitch button{font:500 clamp(12px,1.1vw,14px)/1 "Mozilla Text",sans-serif;letter-spacing:-.02em;color:#d5d4ce;background:transparent;cursor:pointer;min-height:36px;border:none;padding:0 clamp(10px,1.35vw,22px);border-radius:24px}
+.heroSwitch button:hover{color:white;background:#323236}
+.heroSwitch button[aria-pressed=true]{background:#edece7;color:#101012}
+.heroSwitch button:focus-visible{outline:2px solid #ac9fff;outline-offset:3px}
+@media(max-width:740px){.heroSwitch button{min-height:40px}}
 .story{display:flex;align-items:center;max-width:1320px;margin:auto}
 
 .story .thought{width:78%;margin:0}
@@ -193,7 +201,10 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 @keyframes resolveF{from{d:path("M33 8 C-6 28 13 43 29 27 C43 13 9 0 5 12 C-2 34 31 39 34 20 C37 3 16 1 11 15 C4 37 36 31 27 16 C18 1 1 21 9 33");stroke-width:1.55;stroke:#9b8cff}to{d:path("M35 5 C29 5 21 5 16 5 C10 5 9 10 9 16 C9 21 9 28 9 31 C9 38 3 37 4 31 C5 23 14 18 21 18 C24 18 26 18 29 18");stroke-width:4.6;stroke:#f8f4eb}}
 }
 @keyframes signal{from{opacity:0}to{opacity:1}}
-.processor .cable path,.mobileWire path{stroke-dasharray:1;animation:drawThread .62s ease-in-out 3.85s backwards}
+.processor .cable{animation:sendDots .62s linear 3.85s backwards}
+.mobileWire{animation:sendDown .62s linear 3.85s backwards}
+@keyframes sendDots{from{clip-path:inset(-5px 100% -5px -5px)}to{clip-path:inset(-5px)}}
+@keyframes sendDown{from{clip-path:inset(-5px -5px 100% -5px)}to{clip-path:inset(-5px)}}
 .rack{animation:signal .35s ease 4.24s backwards}
 .rack .led{animation:lightUp .2s ease-out var(--on) backwards}
 @keyframes lightUp{from{fill:#4a4946}to{fill:#53ff80}}
@@ -217,7 +228,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 @media(max-width:540px){#copy{margin-right:0}#modalName:before{display:none}#copy{font-size:0;gap:0;justify-content:center}#copy.done{font-size:12px}#copy.done:before{display:none}}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top"><svg aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#f8f4eb" stroke-width="4.6" stroke-linecap="round"><path d="M35 5 C29 5 21 5 16 5 C10 5 9 10 9 16 C9 21 9 28 9 31 C9 38 3 37 4 31 C5 23 14 18 21 18 C24 18 26 18 29 18"/><path stroke="#897bff" d="M21 18C24 18 26 18 29 18"/></svg>Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
-<main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
+<main><div class="hero"><div class="heroSwitch" role="group" aria-label="Choose a hero example" hidden></div><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
 <svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
 <defs>
 <filter id="grain1000" x="0" y="0" width="100%" height="100%" filterRes="480"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
@@ -246,9 +257,9 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 <text class="word" style="--start:2.52s;--time:0.38s" x="1740" y="510" font-size="155" fill="#17151a" textLength="1090" lengthAdjust="spacingAndGlyphs">in Framer. serif type,</text>
 <text class="word" style="--start:3.04s;--time:0.5s" x="1740" y="698" font-size="155" fill="#17151a" textLength="1170" lengthAdjust="spacingAndGlyphs">old magazine colours.</text>
 <text class="word" style="--start:3.65s;--time:0.4s" x="1740" y="897" font-size="155" fill="#17151a" textLength="890" lengthAdjust="spacingAndGlyphs">keep it minimal.</text>
-</g></svg><div class="mobileWire"><svg style="height:100%;overflow:visible" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M100 0C100 31 0 13 0 50" stroke="#ecdfcb" stroke-width="2" fill="none"/></svg></div></div>
+</g></svg><div class="mobileWire"><svg style="height:100%;overflow:visible" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M100 0C100 31 0 13 0 50" stroke="#ecdfcb" stroke-width="2" fill="none"/></svg></div></div>
 <div class="processor">
-<svg class="cable" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 45C26 45 38 25 72 25H100" fill="none" stroke="#ecdfcb" stroke-width="2"/></svg>
+<svg class="cable" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45C26 45 38 25 72 25H100" fill="none" stroke="#ecdfcb" stroke-width="2"/></svg>
 <svg class="rack" viewBox="0 0 120 86" aria-hidden="true"><g transform="translate(0 0)"><rect x="3" y="1" width="114" height="26" rx="5" fill="#ede5d7"/><path stroke="#151419" stroke-width="4" d="M14 8v12m8-12v12m8-12v12m8-12v12m8-12v12m8-12v12"/><circle cx="99" cy="14" r="11" fill="#151419"/><circle class="led" cx="99" cy="14" r="7" fill="#53ff80" style="--on:4.56s"/></g><g transform="translate(0 29)"><rect x="3" y="1" width="114" height="26" rx="5" fill="#ede5d7"/><path stroke="#151419" stroke-width="4" d="M14 8v12m8-12v12m8-12v12m8-12v12m8-12v12m8-12v12"/><circle cx="99" cy="14" r="11" fill="#151419"/><circle class="led" cx="99" cy="14" r="7" fill="#53ff80" style="--on:5.02s"/></g><g transform="translate(0 58)"><rect x="3" y="1" width="114" height="26" rx="5" fill="#ede5d7"/><path stroke="#151419" stroke-width="4" d="M14 8v12m8-12v12m8-12v12m8-12v12m8-12v12m8-12v12"/><circle cx="99" cy="14" r="11" fill="#151419"/><circle class="led" cx="99" cy="14" r="7" fill="#53ff80" style="--on:5.48s"/></g></svg>
 <button id="screenRead" aria-haspopup="dialog" aria-controls="prompt">View full prompt <span aria-hidden="true">↗</span></button></div></div><h1>Think messy. Prompt clearly.</h1></div>
 <div class="intro"><p>Give Forma your rough design notes and get a clear prompt to use in Codex, Claude or ChatGPT.</p><a href="#install">How to install ↓</a></div></main>
@@ -469,13 +480,52 @@ copyButton.onclick=async()=>{
  catch{const range=document.createRange();range.selectNodeContents(brief);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);copyButton.textContent='Text selected'}
  reset=setTimeout(()=>{copyButton.classList.remove('done');copyButton.textContent='Copy full prompt'},2400)
 }
-function showPortfolio(){
+const heroPicker=document.querySelector('.heroSwitch')
+const story=document.querySelector('.story')
+const heroRead=document.querySelector('#screenRead')
+const thoughts=[
+ ['photo site...', 'in Framer. serif type,', 'old magazine colours.', 'keep it minimal.'],
+ ['film festival...', 'a Figma design system.', 'big type, yellow paper.', 'posters + mobile.'],
+ ['cinema seats...', 'Next.js on Vercel.', 'hold for 5 minutes...', 'pay with Stripe.']
+]
+let heroIndex=0
+function chooseHero(index){
+ heroIndex=index
+ Array.from(heroPicker.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)))
+ story.querySelectorAll('.thought > svg').forEach(svg=>{
+  const words=svg.querySelectorAll('.word')
+  thoughts[index].forEach((text,i)=>{
+   const word=words[i+1]
+   word.textContent=text
+   if(i===0) word.setAttribute('x',svg.classList.contains('compactArt')?1968:2044)
+   if(!word.dataset.original) word.dataset.original=word.getAttribute('textLength')
+   const widths=[[0,0,0,0],[568,1070,1120,825],[566,910,1030,810]]
+   word.setAttribute('textLength',index?widths[index][i]:word.dataset.original)
+  })
+  svg.setAttribute('aria-label','$forma '+thoughts[index].join(' '))
+ })
+ heroRead.setAttribute('aria-label','View full prompt for '+examples[index][0])
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  story.classList.add('restarting')
+  void story.offsetWidth
+  story.classList.remove('restarting')
+ }
+}
+examples.forEach(([label],index)=>{
+ const button=document.createElement('button')
+ button.type='button'
+ button.textContent=label
+ button.setAttribute('aria-pressed',String(index===0))
+ button.onclick=()=>chooseHero(index)
+ heroPicker.append(button)
+})
+heroPicker.hidden=false
+heroRead.onclick=()=>{
  const previous=Array.from(choices).findIndex(button=>button.getAttribute('aria-pressed')==='true')
- render(0)
+ render(heroIndex)
  document.querySelector('#open').click()
  modal.addEventListener('close',()=>render(previous),{once:true})
 }
-document.querySelector('#screenRead').onclick=showPortfolio
 const study=[
 ['1A','Orlo','Stitch Enhance Prompt',643,'Captions sit above each image. You can scan the catalogue by title before looking at the photographs.'],
 ['1B','Orlo','Forma',523,'Round 1 pick. The small project number and oversized wordmark balance the photograph across the opening spread.'],
