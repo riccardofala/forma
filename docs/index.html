@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20stroke%3D%22%23f8f4eb%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23101012%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M35%205%20C29%205%2021%205%2016%205%20C10%205%209%2010%209%2016%20C9%2021%209%2028%209%2031%20C9%2038%203%2037%204%2031%20C5%2023%2014%2018%2021%2018%20C24%2018%2026%2018%2029%2018%22/%3E%3Cpath%20stroke%3D%22%23897bff%22%20d%3D%22M21%2018C24%2018%2026%2018%2029%2018%22/%3E%3C/svg%3E" type="image/svg+xml"><title>Forma | A free prompt writing skill for Codex by Riccardo Fala</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%230c0c0e%22/%3E%3Cpath%20fill%3D%22%23f3eddf%22%20fill-rule%3D%22evenodd%22%20d%3D%22M20%202C8%202%201%209%201%2018.5C1%2024%203.8%2028%208%2031L5%2038L16%2034.6C30%2036%2039%2028.9%2039%2018.5C39%208.5%2031.5%202%2020%202ZM9%2013L12%2010L21%2018.5L12%2027L9%2024L15%2018.5Z%22/%3E%3Cpath%20fill%3D%22%23513aff%22%20d%3D%22M20%2022H31V26H20Z%22/%3E%3C/svg%3E" type="image/svg+xml"><title>Forma | A free prompt writing skill for Codex by Riccardo Fala</title>
 <meta name="description" content="Turn rough design notes into clear prompts with Forma in Codex. Use them in your favourite AI tool. Download Forma and try a Framer example.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Mozilla+Headline:wght@600&amp;family=Mozilla+Text:wght@400;500;600&amp;display=swap">
 <style>
@@ -85,23 +85,23 @@ header{height:92px;gap:12px}
 .identity,.identity a{display:flex;align-items:center}
 .identity a{height:48px;text-transform:none}
 .identity a:hover{text-decoration:none}
-.forma{gap:8px;font:600 44px/1 "Mozilla Headline",sans-serif;letter-spacing:-.07em}
+.forma{gap:9px;font:600 32px/1 "Mozilla Headline",sans-serif;letter-spacing:-.07em}
 .rf{margin-left:22px;color:#c5c4c0}
 .rf:before{content:"";height:26px;width:1px;background:#515154;margin-right:22px}
-.rf b{font-size:19px}
+.rf b{font-size:16px}
 .rf i{color:#817aff}
 .rf:hover{color:white}
 .compact{display:none}
 @media(max-width:680px){
 header{height:74px;gap:6px}
-.forma{font-size:32px;gap:5px}
+.forma{font-size:25px;gap:6px}
 .forma svg{width:26px;height:26px}
 .rf{margin-left:10px}
 .rf:before{height:19px;margin-right:10px}
-.rf b{font-size:15px}
+.rf b{font-size:13px}
 .wide{display:none}.compact{display:inline}
 }
-@media(max-width:380px){header{padding-inline:12px}.forma{font-size:27px}.forma svg{width:22px;height:22px}.rf{margin-left:7px}.rf:before{margin-right:7px}header nav{gap:7px;font-size:10px}}
+@media(max-width:380px){header{padding-inline:12px}.forma{font-size:22px}.forma svg{width:22px;height:22px}.rf{margin-left:7px}.rf:before{margin-right:7px}header nav{gap:7px;font-size:10px}}
 
 .platforms{background:#0c0c0e;color:#edece7;border-top:1px solid #ffffff30;display:flex;align-items:center;gap:3vw;padding:26px max(6.94vw,(100vw - 1440px)/2)}
 .platforms small{white-space:nowrap;color:#c3c2bf;font-size:13px;letter-spacing:.06em}
@@ -209,11 +209,6 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 }
 @media(max-width:360px){.heroSwitch button{width:33px}.heroSwitch button svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:no-preference){
-@supports (d:path("M0 0L1 1")){
-.forma path:first-child{animation:resolveF 1.65s cubic-bezier(.45,0,.2,1) .18s backwards}
-.forma path+path{animation:signal .36s ease 1.46s backwards}
-@keyframes resolveF{from{d:path("M33 8 C-6 28 13 43 29 27 C43 13 9 0 5 12 C-2 34 31 39 34 20 C37 3 16 1 11 15 C4 37 36 31 27 16 C18 1 1 21 9 33");stroke-width:1.55;stroke:#9b8cff}to{d:path("M35 5 C29 5 21 5 16 5 C10 5 9 10 9 16 C9 21 9 28 9 31 C9 38 3 37 4 31 C5 23 14 18 21 18 C24 18 26 18 29 18");stroke-width:4.6;stroke:#f8f4eb}}
-}
 @keyframes signal{from{opacity:0}to{opacity:1}}
  .story .cable path,.mobileWire path{stroke-dasharray:1;animation:drawThread .82s ease 3.75s backwards}
 .heroSwitch{animation:revealPrompt .36s ease 1.94s backwards}
@@ -239,7 +234,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 #prompt #back{padding:12px 0;color:#d4ceff}
 @media(max-width:540px){#copy{margin-right:0}#modalName:before{display:none}#copy{font-size:0;gap:0;justify-content:center}#copy.done{font-size:12px}#copy.done:before{display:none}}
 </style></head>
-<body id="top"><header><div class="identity"><a class="forma" href="#top"><svg aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#f8f4eb" stroke-width="4.6" stroke-linecap="round"><path d="M35 5 C29 5 21 5 16 5 C10 5 9 10 9 16 C9 21 9 28 9 31 C9 38 3 37 4 31 C5 23 14 18 21 18 C24 18 26 18 29 18"/><path stroke="#897bff" d="M21 18C24 18 26 18 29 18"/></svg>Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
+<body id="top"><header><div class="identity"><a class="forma" href="#top"><svg aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#f3eddf" fill-rule="evenodd" d="M20 2C8 2 1 9 1 18.5C1 24 3.8 28 8 31L5 38L16 34.6C30 36 39 28.9 39 18.5C39 8.5 31.5 2 20 2ZM9 13L12 10L21 18.5L12 27L9 24L15 18.5Z"/><path fill="#513aff" d="M20 22H31V26H20Z"/></svg>Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
 <svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... in Framer. serif type, old magazine colours. keep it minimal." fill="none">
 <defs>
