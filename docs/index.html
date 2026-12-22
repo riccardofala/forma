@@ -29,6 +29,23 @@ button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offs
 #brief p{margin:0;max-width:68ch}
 #back{margin-top:28px}
 @media(max-width:400px){.examples{justify-content:space-between;gap:4px}.tools{align-items:flex-start;flex-direction:column}}
+
+.reveal{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:32px;font-size:16px}
+#open,#close{cursor:pointer;border:none;background:#fff;color:#101012;border-radius:32px;font:500 16px "Mozilla Text",sans-serif;padding:14px 22px}
+#open span{margin-left:10px}#open:hover{background:#d4fc86}#open:focus-visible{outline-color:white}
+html:has(dialog[open]){overflow:hidden}
+dialog{width:min(820px,94vw);max-width:none;max-height:88dvh;padding:0;border:0;background:#edece7;color:inherit;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(8 8 15/.66)}
+dialog .tools{padding:16px clamp(14px,3vw,32px);margin:0;flex-direction:row;align-items:center}
+#modalName{margin-right:auto}
+#close{padding:0;width:44px;height:44px;font-size:30px;line-height:1}
+#reader{padding:clamp(22px,4vw,48px);overflow:auto;overscroll-behavior:contain}
+#reader:focus-visible{outline:2px solid #3f33ff;outline-offset:-3px}
+aside{margin-top:52px}aside>p{font:600 clamp(28px,4vw,42px)/1.1 "Mozilla Headline",sans-serif;letter-spacing:-.04em;margin:16px 0}
+summary{cursor:pointer;color:#3f33ff;padding:12px 0}details p{max-width:65ch}
+@media(max-width:540px){#modalName{flex-basis:100%}#copy{margin-right:auto}dialog .tools{gap:7px}dialog{max-height:94dvh}.reveal{gap:12px}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:show .2s ease-out}@keyframes show{from{opacity:0;transform:translateY(12px)}}}
 </style></head>
 <body><header><a href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a><nav><a href="https://github.com/riccardofala/forma">GitHub ↗</a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma">Gumroad ↗</a></nav></header>
 <main><h1>Think messy.<br>Prompt clearly.</h1>
@@ -36,9 +53,17 @@ button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offs
 <section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><h2 class="label" id="demo-title"><small>(01)</small>From note to prompt</h2>
 <div class="examples" role="group" aria-label="Choose a prompt example"><button type="button" aria-pressed="true">Photo wall</button><button type="button" aria-pressed="false">Kinetic type</button><button type="button" aria-pressed="false">Night radio</button></div>
 </div><article class="demo">
-<div class="paper"><h3>Your note</h3><p class="note"><i>$forma</i> <span id="note"></span></p></div>
-<div class="tools"><h3>Forma’s prompt <span id="count" role="status"></span></h3><button type="button" id="copy" aria-live="polite">Copy full prompt</button></div>
-<div id="brief"></div><button id="back" type="button">Back to examples ↑</button></article></div>
+<div class="paper"><h3>Your note</h3><p class="note"><i>$forma</i> <span id="note"></span></p><div class="reveal"><button id="open" aria-haspopup="dialog" aria-controls="prompt">View full prompt <span aria-hidden="true">↗</span></button><span id="stats" role="status"></span></div></div>
+<dialog id="prompt" aria-labelledby="modalName">
+<div class="tools"><h3 id="modalName"></h3><button type="button" id="copy" aria-live="polite">Copy full prompt</button><button id="close" aria-label="Close prompt" autofocus>×</button></div>
+<div id="reader" tabindex="0" role="region" aria-label="Full example prompt"><div id="brief"></div><button id="back">Back to note ↑</button></div></dialog></article>
+<aside aria-labelledby="results"><h3 id="results">How Forma compared</h3>
+<p>In both rounds, the AI reviewer’s favourite website started with a Forma prompt.</p>
+<details><summary>See how we tested 12 websites</summary>
+<p>We compared three ways to refine a brief for an architecture studio website. We used Forma, Google Stitch’s Enhance Prompt skill and standard AI refinement without a skill. All 12 builds used the same underlying AI model. The AI reviewer knew which method produced each site.</p>
+<p><strong>Round 1 · Shared assets</strong><br>Three sites used the same studio, photography and content. The reviewer preferred Forma’s composition and picked Stitch for project browsing.</p>
+<p><strong>Round 2 · Creative freedom</strong><br>Each method had three attempts with room to invent its own identity. Forma took the first two places among nine designs.</p>
+<p>These results reflect one AI reviewer’s design preferences on a single type of brief. The comparison covered prompt writing only. Visitor experience and Google Stitch’s website builder were outside its scope.</p></details></aside></div>
 <script>
 const examples=[
   [
@@ -88,7 +113,8 @@ function render(index){
  choices.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)))
  document.querySelector('#note').textContent=note
  fullPrompt=paragraphs.join('\n\n')
- document.querySelector('#count').textContent=' · '+fullPrompt.split(/\s+/).length+' words'
+ document.querySelector('#stats').textContent=fullPrompt.split(/\s+/).length+' words · '+(paragraphs.length-2)+' sections'
+ document.querySelector('#modalName').textContent=name+' prompt'
  brief.replaceChildren()
  function add(tag,text,parent=brief){
   const node=document.createElement(tag)
@@ -113,9 +139,17 @@ function render(index){
  copyButton.textContent='Copy full prompt'
 }
 choices.forEach((button,index)=>button.onclick=()=>render(index))
-document.querySelector('#back').onclick=()=>{
- document.querySelector('.examples [aria-pressed=true]').focus({preventScroll:true})
- document.querySelector('#demo').scrollIntoView()
+const modal=document.querySelector('#prompt'), reader=document.querySelector('#reader')
+document.querySelector('#open').onclick=()=>{
+ copyButton.textContent='Copy full prompt'
+ modal.showModal()
+ reader.scrollTop=0
+}
+document.querySelector('#close').onclick=document.querySelector('#back').onclick=()=>modal.close()
+modal.onclick=event=>{
+ if(event.target!==modal)return
+ const r=modal.getBoundingClientRect()
+ if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)modal.close()
 }
 render(0)
 copyButton.onclick=async()=>{
