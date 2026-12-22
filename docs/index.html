@@ -15,8 +15,9 @@
 button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .demo{display:block;margin:0}
 .paper{background:#3f33ff;color:white;padding:clamp(20px,4vw,42px)}
-.paper .note{font:600 clamp(26px,4vw,42px)/1.12 "Mozilla Headline",sans-serif;letter-spacing:-.04em;margin:16px 0 0;text-wrap:pretty}
-.paper i{color:#d4fc86}
+.paper .note{font:400 clamp(26px,3.55vw,40px)/1.18 Georgia,"Times New Roman",serif;letter-spacing:-.032em;margin:22px 0 0;text-wrap:pretty;overflow-wrap:anywhere}
+.paper i{font:500 .72em/1 Menlo,Consolas,monospace;letter-spacing:-.045em;color:#d4fc86;vertical-align:.07em}
+@media(prefers-reduced-motion:no-preference){#note::after{content:"";display:inline-block;width:2px;height:.91em;background:#d4fc86;margin:0 -4px 0 2px;vertical-align:-.1em;animation:caret .9s steps(1,end) 4 forwards}@keyframes caret{0%{opacity:1}55%,100%{opacity:0}}}
 .cap,h3{font:500 15px/1.5 "Mozilla Text",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0}
 .tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #bab9b4;margin:32px 0 24px;padding-bottom:18px}
 #copy{border:0;border-radius:28px;background:#0e0e10;color:white;padding:14px 20px;cursor:pointer;font:500 15px "Mozilla Text",sans-serif}
@@ -68,7 +69,7 @@ summary{cursor:pointer;color:#3f33ff;padding:12px 0}details p{max-width:65ch}
 const examples=[
   [
     "Photo wall",
-    "i want my photography portfolio in framer to feel like prints on a table. drag around, tap to zoom, close and land exactly where i was. need a grid too, easy to update, works on phones.",
+    "can we make my framer portfolio feel like prints scattered on a table? i wanna drag around, tap a photo and go right back to where i was. need a grid too. easy to update and works on mobile.",
     "Build a Framer photography gallery that remembers where you left each print.",
     "A visitor should be able to explore a loose arrangement of photographs, open one edge to edge, study it and return to exactly the same spot. Give visitors a second way to browse the same collection in a simple grid. Make both views editable from one set of Framer controls.",
     "01. First impression\nOpen on a warm, paper-coloured surface. Place one prominent photograph close to the centre and let parts of the neighbouring prints extend beyond the frame. Those partial edges should suggest that there is more to explore. Keep the view switch and reset button visible against any photograph.",
@@ -85,7 +86,7 @@ const examples=[
   ],
   [
     "Kinetic type",
-    "framer gig poster where the letters stretch as i move. like sound waves. no audio.",
+    "what if the band’s name stretched as i moved my mouse? like a sound wave across the gig poster. in framer, no actual sound.",
     "Make a Framer gig poster that looks like it’s playing music.",
     "Use the artist’s name as the instrument. A wave should travel through the letters as the visitor moves across the poster, while the date, venue and ticket link stay perfectly still.",
     "01. Composition\nSet the name edge to edge in a heavy variable typeface with a width axis. Use a single vivid ink colour against a near-black background. Reserve enough space for the widest letterforms. For long names, allow an intentional line break and scale each line to fit.",
@@ -95,7 +96,7 @@ const examples=[
   ],
   [
     "Night radio",
-    "tiny radio for late nights. turn a dial to find a city and hear what it sounds like.",
+    "i want a little radio for late nights. turn the dial and you’re in tokyo listening to rain. turn it again and you hear a tram in lisbon.",
     "Build a tiny radio that tunes into cities after dark.",
     "Let someone turn a dial and hear a place change around them. Pair each city with one field recording and a local clock. Start silent and make the first sound a deliberate choice.",
     "01. Interface\nCentre a large tactile tuning dial on a charcoal background. Use fine ivory tick marks, one luminous pointer and tabular digits for local time. Below the dial, show the city, a plain-language description of the sound and the recording credit.",
@@ -111,7 +112,10 @@ let reset,fullPrompt
 function render(index){
  const [name,note,...paragraphs]=examples[index]
  choices.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)))
- document.querySelector('#note').textContent=note
+ const noteText=document.createElement('span')
+ noteText.id='note'
+ noteText.textContent=note
+ document.querySelector('#note').replaceWith(noteText)
  fullPrompt=paragraphs.join('\n\n')
  document.querySelector('#stats').textContent=fullPrompt.split(/\s+/).length+' words · '+(paragraphs.length-2)+' sections'
  document.querySelector('#modalName').textContent=name+' prompt'
