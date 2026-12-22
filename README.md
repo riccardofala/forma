@@ -12,7 +12,7 @@ Forma is a free Codex skill by [Riccardo Fala](https://riccardofala.com). Write 
 
 ## Try it
 
-> $forma nav sparisce scroll down, torna scroll up, no blur, mobile menu stays open
+> $forma nav disappears on scroll down, comes back up, no blur, mobile menu stays open
 
 Example output
 
