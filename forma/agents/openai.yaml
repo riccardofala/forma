@@ -1,0 +1,7 @@
+interface:
+  display_name: "Forma"
+  short_description: "Turn design ideas into concise, copy-ready AI prompts"
+  default_prompt: "Use $forma to turn my design or development idea into an efficient, copy-ready prompt."
+
+policy:
+  allow_implicit_invocation: false
