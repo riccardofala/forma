@@ -111,11 +111,11 @@ header{height:74px;gap:6px}
 .platforms small{white-space:nowrap;color:#c3c2bf;font-size:13px;letter-spacing:.06em}
 .ribbon{min-width:0;flex:1;display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .brands{display:flex;align-items:center;justify-content:space-around;flex:none;min-width:100%;animation:drift 46s linear infinite}
-.brands span{display:inline-flex;align-items:center;gap:9px;font:600 26px/1.1 "Mozilla Headline",sans-serif;letter-spacing:-.045em;padding:8px clamp(22px,2.7vw,50px)}
-.brands svg{width:1.04em;height:1.04em;fill:currentColor}
+.brands span{display:inline-flex;align-items:center;gap:9px;font:600 20px/1.1 "Mozilla Headline",sans-serif;letter-spacing:-.045em;padding:8px clamp(22px,2.7vw,50px)}
+.brands svg{width:var(--mark,27.04px);height:var(--mark,27.04px);fill:currentColor}
 @keyframes drift{to{transform:translateX(-100%)}}
-@media(max-width:800px){.platforms{padding:10px 18px 24px;flex-wrap:wrap;justify-content:space-between;gap:8px}.ribbon{order:3;flex:0 0 100%}.brands span{font-size:22px}}
-@media(prefers-reduced-motion:reduce){.platforms{flex-direction:column;gap:12px}.brands[aria-hidden]{display:none}.ribbon{mask-image:none;flex:auto;width:100%}.brands{animation:none;flex-wrap:wrap;justify-content:center;width:100%}.brands span{font-size:20px;padding:10px 14px}}
+@media(max-width:800px){.platforms{padding:10px 18px 24px;flex-wrap:wrap;justify-content:space-between;gap:8px}.ribbon{order:3;flex:0 0 100%}.brands span{font-size:17px;--mark:22.88px}}
+@media(prefers-reduced-motion:reduce){.platforms{flex-direction:column;gap:12px}.brands[aria-hidden]{display:none}.ribbon{mask-image:none;flex:auto;width:100%}.brands{animation:none;flex-wrap:wrap;justify-content:center;width:100%}.brands span{font-size:16px;--mark:20.8px;padding:10px 14px}}
 
 .reel{margin:40px 0 28px}
 .reel button,.bar button{cursor:pointer;border:0;color:inherit;font:inherit}
