@@ -61,14 +61,6 @@ main{padding-block:3vw 5vw}
 .examples{margin-top:44px}
 .paper .note{max-width:38ch}
 aside{margin-top:92px;padding-top:84px;border-top:1px solid #bbb}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0 24px}
-.shots button,.launch,.bar button{font:500 16px "Mozilla Text",sans-serif;border:none;cursor:pointer}
-.shots button{text-align:left;padding:0;background:none;color:inherit}
-.shots img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top;margin-bottom:12px}
-.shots button:hover{color:#3f33ff}
-.launch{background:#101012;color:white;border-radius:32px;padding:16px 24px}
-.launch:hover{background:#3f33ff}
-.launch:focus-visible{outline-color:#3f33ff}
 details{margin-top:12px}
 #gallery{width:min(1120px,96vw);max-height:94dvh}
 .bar,.caption{padding:14px 22px}
@@ -88,8 +80,6 @@ main{padding-block:44px}
 .spread img{width:100%;order:1;margin-top:16px}
 .examples{margin-top:20px}
 aside{padding-top:48px;margin-top:54px}
-.shots{gap:6px;margin-top:24px}
-.shots button{font-size:13px}
 .bar,.caption{padding:12px}
 header nav{gap:10px;font-size:11px}
 header .cta{padding-inline:10px}
@@ -124,25 +114,40 @@ header{height:74px;gap:6px}
 .brands span{display:inline-flex;align-items:center;gap:9px;font:600 26px/1.1 "Mozilla Headline",sans-serif;letter-spacing:-.045em;padding:8px clamp(22px,2.7vw,50px)}
 .brands svg{width:1.04em;height:1.04em;fill:currentColor}
 @keyframes drift{to{transform:translateX(-100%)}}
-.platforms button{background:none;color:inherit;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;padding:0}
-.platforms button:hover,.platforms button:focus-visible{border-color:white}
-.platforms button:before{content:"";width:5px;height:13px;border-inline:3px solid}
-.platforms.still button:before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0;margin-left:3px}
-.platforms.still .brands,.ribbon:hover .brands{animation-play-state:paused}
 @media(max-width:800px){.platforms{padding:10px 18px 24px;flex-wrap:wrap;justify-content:space-between;gap:8px}.ribbon{order:3;flex:0 0 100%}.brands span{font-size:22px}}
-@media(prefers-reduced-motion:reduce){.platforms{flex-direction:column;gap:12px}.platforms button,.brands[aria-hidden]{display:none}.ribbon{mask-image:none;flex:auto;width:100%}.brands{animation:none;flex-wrap:wrap;justify-content:center;width:100%}.brands span{font-size:20px;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.platforms{flex-direction:column;gap:12px}.brands[aria-hidden]{display:none}.ribbon{mask-image:none;flex:auto;width:100%}.brands{animation:none;flex-wrap:wrap;justify-content:center;width:100%}.brands span{font-size:20px;padding:10px 14px}}
+
+.reel{margin:40px 0 28px}
+.reel button,.bar button{cursor:pointer;border:0;color:inherit;font:inherit}
+.reelControls{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+#count{margin-right:auto;font-variant-numeric:tabular-nums;color:#3f33ff}
+.reelControls button{width:46px;height:46px;border:1px solid #aaa9a4;border-radius:50%;font-size:24px;background:transparent}
+.reelControls button:hover{background:#101012;color:white}
+.reel button:focus-visible{outline:3px solid #3f33ff;outline-offset:3px}
+#enlarge{display:block;width:100%;background:#dbdad4;padding:clamp(12px,4vw,54px);touch-action:pan-y pinch-zoom;cursor:zoom-in}
+.window{display:block;border-radius:7px;overflow:hidden;background:#fafafa;box-shadow:0 10px 24px #1513101c,0 0 0 1px #0001}
+.window:before{content:'';display:block;height:clamp(16px,2.4vw,30px);background:radial-gradient(circle,#aaa9a4 28%,transparent 32%) left center/12px 12px repeat-x;width:36px;margin-left:10px}
+#preview{display:block;width:100%;aspect-ratio:980/613;object-fit:cover;object-position:top}
+.reelInfo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:18px}
+#siteName{font:600 clamp(26px,3vw,40px)/1.1 'Mozilla Headline',sans-serif;letter-spacing:-.04em}
+#sourceName{font-size:15px}
+#observation{margin:12px 0;max-width:65ch}
+#expand{padding:10px 0;background:none;color:#3f33ff;font-weight:500}
+#gallery{overflow:auto;padding:0;background:#e6e5df}
+#frame{height:auto;max-height:62dvh;margin:0 clamp(8px,2vw,24px);box-shadow:0 2px 10px #0001}
+@media(max-width:600px){.reel{margin-top:24px}.reelInfo{display:grid}.reelControls small{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){#preview.arrive{animation:appear .24s ease-out}@keyframes appear{from{opacity:.6;transform:translateY(4px)}}}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top"><img src="forma-mark.svg" alt="" width="36" height="36">Forma</a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">View source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><h1>Think messy.<br>Prompt clearly.</h1><img src="hero.jpg" alt="" fetchpriority="high"></div>
 <div class="intro"><p>Forma is a free Codex skill. Give it your rough design notes and get a clear prompt to use in Codex, Claude or ChatGPT.</p><a href="#install">How to install ↓</a></div></main>
-<div class="platforms"><small>Write prompts for</small><!-- Marks via Simple Icons v14 --><div class="ribbon"><div class="brands"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg>Framer</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z"/></svg>Webflow</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1.608 12 20.784H0Z"/></svg>Vercel</span></div></div><button type="button" aria-label="Pause logo animation"></button></div>
+<div class="platforms"><small>Write prompts for</small><!-- Marks via Simple Icons v14 --><div class="ribbon"><div class="brands"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg>Framer</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z"/></svg>Webflow</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1.608 12 20.784H0Z"/></svg>Vercel</span></div></div></div>
 <script>
 {
- const strip=document.querySelector('.platforms'), row=strip.querySelector('.brands'), toggle=strip.querySelector('button')
+ const strip=document.querySelector('.platforms'), row=strip.querySelector('.brands')
  const duplicate=row.cloneNode(true)
  duplicate.setAttribute('aria-hidden','true')
  row.after(duplicate)
- toggle.onclick=()=>toggle.setAttribute('aria-label',strip.classList.toggle('still')?'Play logo animation':'Pause logo animation')
 }
 </script>
 <section aria-labelledby="demo-title"><div id="demo"><div class="showcase"><div class="spread"><div><div class="label"><small>(01)</small>Examples</div><h2 id="demo-title">From note<br>to prompt</h2><p>Choose a note to see the prompt Forma generated. These are saved examples. Your results may vary.</p></div><img src="note.jpg" alt="" loading="lazy"></div>
@@ -154,8 +159,11 @@ header{height:74px;gap:6px}
 <div id="reader" tabindex="0" role="region" aria-label="Full example prompt"><div id="brief"></div><button id="back">Back to note ↑</button></div></dialog></article>
 <aside aria-labelledby="results"><div class="spread"><img src="compare.jpg" loading="lazy" alt=""><div><div class="label"><small>(02)</small>Design study</div><h2 id="results">How Forma compared</h2>
 <p>In both rounds, the AI reviewer’s favourite website started with a Forma prompt.</p></div></div>
-<div class="shots"></div>
-<button class="launch" aria-haspopup="dialog">Browse all 12 websites ↗</button>
+<div class="reel" role="region" aria-roledescription="carousel" aria-label="12 architecture websites">
+<div class="reelControls"><small id="count"></small><button id="earlier" aria-label="Previous website">←</button><button id="later" aria-label="Next website">→</button></div>
+<button id="enlarge" aria-haspopup="dialog"><span class="window"><img id="preview" alt="" loading="lazy"></span></button>
+<div aria-live="polite" aria-atomic="true"><div class="reelInfo"><strong id="siteName"></strong><span id="sourceName"></span></div><p id="observation"></p></div>
+<button id="expand" aria-haspopup="dialog">View larger ↗</button></div>
 <dialog id="gallery" aria-label="Architecture website study">
 <div class="bar"><button id="prev" aria-label="Previous screenshot">←</button><span id="position"></span><button id="next" aria-label="Next screenshot">→</button><button id="dismiss" aria-label="Close study" autofocus>×</button></div>
 <div id="frame" tabindex="0" role="region" aria-label="Website screenshot"><img id="shot" alt=""></div>
@@ -286,6 +294,15 @@ let current=0
 function slide(i){
  current=(i+study.length)%study.length
  const [id,name,method,words,note]=study[current]
+ el('count').textContent='Website '+String(current+1).padStart(2,'0')+' / 12'
+ el('siteName').textContent=name
+ el('sourceName').textContent=method+' · '+words+' words'
+ el('observation').textContent=note
+ el('enlarge').setAttribute('aria-label','View '+name+' larger, website '+(current+1)+' of 12')
+ const preview=el('preview')
+ preview.classList.remove('arrive')
+ preview.onload=()=>preview.classList.add('arrive')
+ preview.src='study/'+id+'.jpg'
  el('position').textContent=(current+1)+' / 12'
  el('project').textContent='Round '+id[0]+' · '+id[1]+' · '+name+' · '+method+' · '+words+' words'
  el('verdict').textContent=note
@@ -293,34 +310,34 @@ function slide(i){
  el('shot').src='study/'+id+'.jpg'
  frame.scrollTop=0
 }
-function launch(i){slide(i);gallery.showModal()}
-for(const i of [0,1,2]){
- const btn=document.createElement('button'),img=document.createElement('img')
- img.src='study/'+study[i][0]+'.jpg';img.alt='';img.loading='lazy'
- btn.append(img,['Stitch','Forma','Standard'][i]+' ↗')
- btn.setAttribute('aria-haspopup','dialog')
- btn.onclick=()=>launch(i)
- document.querySelector('.shots').append(btn)
+el('shot').loading='lazy'
+slide(0)
+el('expand').onclick=el('enlarge').onclick=()=>gallery.showModal()
+el('earlier').onclick=()=>slide(current-1)
+el('later').onclick=()=>slide(current+1)
+document.querySelector('.reel').onkeydown=event=>{
+ if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();slide(current+(event.key==='ArrowLeft'?-1:1))}
 }
-document.querySelector('.launch').onclick=()=>launch(0)
 el('dismiss').onclick=()=>gallery.close()
 el('prev').onclick=()=>slide(current-1)
 el('next').onclick=()=>slide(current+1)
 gallery.onkeydown=event=>{
  if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();slide(current+(event.key==='ArrowLeft'?-1:1))}
 }
+for(const surface of [frame,el('enlarge')]){
 let start
-frame.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
-frame.ontouchcancel=()=>start=null
-frame.ontouchend=e=>{
+surface.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
+surface.ontouchcancel=()=>start=null
+surface.ontouchend=e=>{
  if(!start)return
  const dx=e.changedTouches[0].clientX-start.clientX, dy=e.changedTouches[0].clientY-start.clientY
  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)slide(current+(dx<0?1:-1))
  start=null
+}
 }
 </script></section>
 <section id="install"><div class="spread"><div><div class="label"><small>(03)</small>Installation</div><h2>Get started</h2><p>Forma is free. If it saves you time, consider supporting my work. A $5 contribution means a lot to me and helps me keep improving Forma.</p></div><img src="start.jpg" loading="lazy" alt=""></div><ol>
 <li><small>01 / Download</small><a href="https://rfstudio7.gumroad.com/l/forma">Get Forma on Gumroad ↗</a> and unzip the download. Inside the <code>forma</code> folder you’ll find the instructions and editable preferences.</li>
 <li><small>02 / Install</small>Place the folder in <code>~/.agents/skills/</code> on your computer. Check that the file path ends in <code>forma/SKILL.md</code>.</li>
 <li><small>03 / Write</small>Start a new chat in Codex, type <code>$forma</code> and select Forma. Write in English, Italian or a mix of both. Copy the resulting prompt into your preferred AI tool.</li>
-</ol></section><footer><a href="https://riccardofala.com">Riccardo Fala ↗</a><span>Free skill · Your usual model limits apply</span></footer></body></html>
+</ol></section><footer><a href="https://riccardofala.com/" style="text-transform:none;font-weight:600">RF Studio↗</a><span>Free skill · Your usual model limits apply</span></footer></body></html>
