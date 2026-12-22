@@ -6,6 +6,8 @@ Forma is a free, open-source AI skill for designers and developers, created by [
 
 If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.gumroad.com/l/forma). A $5 contribution means a lot to me and helps me keep improving Forma.
 
+**Tested with Codex and Claude Code.** [Compare both original prompts](https://riccardofala.github.io/forma/#demo).
+
 ## Install
 
 [Download the skill ZIP](https://riccardofala.github.io/forma/forma.zip) and unzip it. Copy the entire `forma` folder, including `SKILL.md` and `preferences.md`. Create the parent directories if needed. Back up your preferences before upgrading.
@@ -20,7 +22,9 @@ If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.g
 1. Copy `forma` to `~/.claude/skills/forma/` for all your local projects or `.claude/skills/forma/` inside one project.
 2. Start a new Claude Code session. For a project installation, start it in that project. Type `/forma` followed by your notes.
 
-## Try it
+## Same note, two prompts
+
+We ran the same note in fresh sessions with identical Forma instructions and preferences. Codex (GPT-6.3 Astra) proposed a single-page photographic essay. Claude Code (Claude Sonnet 5.5) proposed five pages with a CMS for photo series. These are individual runs. The comparison covers generated prompts, not finished websites.
 
 **Codex**
 
@@ -34,7 +38,7 @@ $forma photography site in Framer... serif type, old magazine colours, subtle sc
 /forma photography site in Framer... serif type, old magazine colours, subtle scroll effects. keep it minimal.
 ```
 
-[Explore the example prompts](https://riccardofala.github.io/forma/#demo). You can paste the result into your preferred AI tool. Include relevant screenshots or source files again when switching chats.
+[Switch between the two full prompts](https://riccardofala.github.io/forma/#demo) in the Framer example. You can paste the result into your preferred AI tool. Include relevant screenshots or source files again when switching chats.
 
 Edit [preferences.md](forma/preferences.md) to set your preferred language, detail and design conventions. Keep secrets out of this file. Forma uses your selected model. The skill has no separate API or subscription. Your usual model usage limits apply.
 
