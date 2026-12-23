@@ -4,6 +4,8 @@
 
 Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes the brief and leaves implementation to you.
 
+**Open source under MIT. [Help improve Forma](#help-improve-forma).** If a prompt missed something, I’d love to see the note you started with.
+
 If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.gumroad.com/l/forma). A $5 contribution means a lot to me and helps me keep improving Forma.
 
 **Tested with Codex and Claude Code.** [Compare both original prompts](https://riccardofala.github.io/forma/#demo).
@@ -51,3 +53,9 @@ Edit [preferences.md](forma/preferences.md) to set your preferred language, deta
 ## Licence
 
 [MIT](LICENSE). The static landing page is in [docs](docs/index.html).
+
+## Help improve Forma
+
+Found a rough note that Forma misunderstood? [Open an issue](https://github.com/riccardofala/forma/issues/new) with a short, anonymised example, the tool you used and the detail you wanted Forma to keep. Leave out client names, private links and confidential material.
+
+Have a fix? Edit [the skill](forma/SKILL.md) and open a pull request. Include a before and after prompt from the same note, and tell us what you tested in Codex or Claude Code. If the change affects the defaults, check that it still works with a fresh preferences file.
