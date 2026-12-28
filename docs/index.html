@@ -728,9 +728,71 @@ surface.ontouchend=e=>{
 <li><small>01 / Download</small><a href="https://rfstudio7.gumroad.com/l/forma">Get Forma on Gumroad ↗</a> and unzip it. Keep the <code>forma</code> folder intact. Choose the instructions for your app.</li>
 <li><small>02A / Codex</small>Copy the folder into <code>~/.agents/skills/</code>. Start a new Codex chat, type <code>$forma</code>, select Forma and add your rough notes.</li>
 <li><small>02B / Claude Code</small>Copy the folder into <code>~/.claude/skills/</code>. Start a new Claude Code session and type <code>/forma</code> followed by your rough notes.</li>
-</ul></section><footer><a href="https://riccardofala.com/" style="text-transform:none;font-weight:600">RF Studio↗</a><span><a href="https://umami.is/privacy">Analytics by Umami ↗</a></span></footer><script>
+</ul></section><footer><a href="https://riccardofala.com/" style="text-transform:none;font-weight:600">RF Studio↗</a><span><a href="https://umami.is/privacy">Analytics by Umami ↗</a></span><button id="analyticsSettings">Cookie settings</button></footer><style>
+#analyticsChoice{position:fixed;z-index:1000;inset:auto 16px 16px auto;width:min(385px,calc(100% - 32px));background:#edece7;color:#101014;border:1px solid #98968c;border-radius:16px;padding:18px;font:400 15px/1.4 "Mozilla Text",sans-serif;max-height:65dvh;overflow:auto}
+#analyticsChoice a{color:#3724d8;text-decoration:underline}
+#analyticsChoice div{display:flex;gap:10px;margin-top:14px}
+#analyticsChoice button{flex:1;min-height:44px;border:1px solid currentColor;border-radius:40px;font:inherit;background:transparent;color:inherit;cursor:pointer}
+#analyticsChoice button:hover,#analyticsChoice button:focus-visible{background:#4232ff;color:white}
+#analyticsSettings{color:inherit;font:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer}
+</style>
+<aside id="analyticsChoice" aria-label="Optional analytics cookies" hidden>
+<strong>Allow Google Analytics cookies?</strong>
+<p>These help me see which examples you try and whether visits lead to Gumroad orders. I also use cookieless Umami. Change your choice in the footer.</p>
+<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data ↗</a>
+<div><button id="analyticsNo">Decline</button><button id="analyticsYes">Allow</button></div>
+</aside>
+<script>
+;(() => {
+  const id='G-J51LH9P1JS', key='forma.ga4.choice', banner=document.querySelector('#analyticsChoice')
+  const settings=document.querySelector('#analyticsSettings')
+  let started=false,choice
+  if(location.hostname!=='riccardofala.github.io'||!location.pathname.startsWith('/forma/'))return
+  try {choice=localStorage.getItem(key)}catch{}
+  function start(){
+    if(started)return
+    started=true
+    window.dataLayer=window.dataLayer||[]
+    window.gtag=function(){window.dataLayer.push(arguments)}
+    const page=new URL(location.origin+'/forma/')
+    const params=new URLSearchParams(location.search)
+    for(const k of ['utm_source','utm_medium','utm_campaign']){
+      const v=params.get(k)
+      if(v && /^[a-z0-9_-]{1,48}$/i.test(v))page.searchParams.set(k,v)
+    }
+    let ref=''
+    try{ref=new URL(document.referrer).origin}catch{}
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+    gtag('set','linker',{domains:['riccardofala.github.io','rfstudio7.gumroad.com','gumroad.com']})
+    gtag('js',new Date())
+    gtag('config',id,{page_location:page.href,page_referrer:ref,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:'/forma/',cookie_domain:'none'})
+    const tag=document.createElement('script')
+    tag.async=true
+    tag.src='https://www.googletagmanager.com/gtag/js?id='+id
+    document.head.append(tag)
+  }
+  function set(value){
+    try{localStorage.setItem(key,value)}catch{}
+    banner.hidden=true
+    if(value==='yes')start()
+    else if(started){
+      window['ga-disable-'+id]=true
+      gtag('consent','update',{analytics_storage:'denied'})
+      for(const name of ['_ga','_ga_'+id.slice(2)])document.cookie=name+'=; Max-Age=0; Path=/forma/'
+      location.reload()
+    }
+  }
+  settings.onclick=()=>{banner.hidden=false;document.querySelector('#analyticsNo').focus()}
+  document.querySelector('#analyticsNo').onclick=()=>set('no')
+  document.querySelector('#analyticsYes').onclick=()=>set('yes')
+  if(choice==='yes')start()
+  else if(choice!=='no' && navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl)banner.hidden=false
+})()
+</script>
+<script>
 ;(() => {
   function count(event, fields = {}) {
+    window.gtag?.('event', 'forma_'+event.toLowerCase().replaceAll(' ','_'), {...fields,send_to:'G-J51LH9P1JS'})
     try { window.umami?.track(event, fields)?.catch?.(() => {}) } catch {}
   }
   const selection = () => document.querySelector('.examples [aria-pressed="true"]')?.textContent.trim()
