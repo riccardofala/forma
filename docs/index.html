@@ -303,9 +303,9 @@ footer{flex-wrap:wrap;gap:12px}
 </style>
 <style>
 .compareTools{display:flex;gap:6px;justify-content:center;margin:24px auto 0}
-.compareTools button,#revealStudy,#obRead,#obDialog button{background:none;color:inherit;border:1px solid #99978d;border-radius:32px;padding:11px 20px;font:500 16px/1.35 "Mozilla Text",sans-serif;cursor:pointer}
-.compareTools button[aria-pressed=true],#revealStudy,#obRead{background:#4232ff;color:white;border-color:transparent}
-#compare-builds button:hover,#obRead:hover{background:#111;color:white}
+.compareTools button,#revealStudy,#obRead,#expand,#obDialog button{background:none;color:inherit;border:1px solid #99978d;border-radius:32px;padding:11px 20px;font:500 16px/1.35 "Mozilla Text",sans-serif;cursor:pointer}
+.compareTools button[aria-pressed=true],#revealStudy,#obRead,#expand{background:#4232ff;color:white;border-color:transparent}
+#compare-builds button:hover,#obRead:hover,#expand:hover{background:#111;color:white}
 #compare-builds #dragHint{text-align:center;max-width:56ch;margin:18px auto}
 #revealStudy{display:block;margin:20px auto}
 #studyAnswer{max-width:66ch;margin:28px auto}
@@ -321,6 +321,20 @@ footer{flex-wrap:wrap;gap:12px}
 #obDialog pre{box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;max-height:68dvh;overflow:auto;padding:24px 5%;margin:0;font:15px/1.65 Menlo,monospace;letter-spacing:normal}
 .proof:has(+.compareTools button:is(:first-child,:last-child)[aria-pressed=true]) .divider{visibility:hidden}
 @media(max-width:450px){.compareTools button{padding:11px 15px;font-size:14px}.splitLinks{font-size:14px;gap:6px}#obDialog strong{font-size:14px}}
+</style><style>
+#results{font-size:clamp(38px,5.1vw,76px);text-wrap:balance}
+#gallery{background:#242426;color:#faf9f5;border-radius:16px;max-height:92dvh;width:min(1120px,94vw)}
+#gallery::backdrop{background:#000a}
+#gallery .bar{padding:12px clamp(12px,2vw,24px);gap:10px;flex:none;border-bottom:1px solid #494949}
+#gallery .caption{padding:16px clamp(14px,2vw,24px);flex:none;font:400 16px/1.45 "Mozilla Text",sans-serif}
+#gallery #verdict{font:inherit;letter-spacing:normal;color:#d4d3d0;margin:6px 0 0}
+#gallery #frame{margin:0;box-shadow:none;background:#242426;max-height:62dvh}
+#gallery #position,#count{font:500 15px/1.3 "Mozilla Text",sans-serif;font-variant-numeric:tabular-nums}
+#gallery .bar button,.reelControls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #99978d;background:transparent;color:inherit;border-radius:50%}
+#gallery .bar button:hover,.reelControls button:hover{background:#4232ff;border-color:#4232ff;color:white}
+#gallery button:focus-visible{outline:2px solid white;outline-offset:3px}
+#prev svg,#earlier svg{transform:rotate(180deg)}
+@media(max-width:600px){#gallery .caption{font-size:14px}#gallery .bar{gap:8px}}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top" aria-label="Forma"><svg aria-hidden="true" viewBox="14 0 124 62"><text x="76" y="42" text-anchor="middle" style="font:500 49px Caveat,cursive;letter-spacing:0;text-transform:none" textLength="118" lengthAdjust="spacingAndGlyphs" fill="white">forma</text></svg></a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">Open source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
@@ -375,7 +389,7 @@ footer{flex-wrap:wrap;gap:12px}
 <div class="runs" role="group" aria-label="Choose a Forma output"><button type="button" aria-pressed="true">Codex</button><button type="button" aria-pressed="false">Claude Code</button></div><div id="reader" tabindex="0" role="region" aria-label="Full example prompt"><div id="brief"></div><button id="back">Back to note ↑</button></div></dialog></article>
 <aside id="compare-builds" aria-labelledby="builds-title">
 <div class="label"><small>(02)</small>Blind comparison</div>
-<h2 id="builds-title">One thought.<br>Two interpretations.</h2>
+<h2 id="builds-title">Can you spot<br>the difference?</h2>
 <blockquote>“photographer website, architectural stuff… want the pictures floating around, like walking through an exhibition. something different, a bit experimental. minimal but memorable.”</blockquote>
 <div class="splitLinks"><a target="_blank" rel="noopener">Open A ↗</a><a target="_blank" rel="noopener">Open B ↗</a></div>
 <div class="proof">
@@ -456,15 +470,15 @@ Check desktop, tablet and phone layouts in Framer. Verify the form without sendi
  })
 })()
 </script>
-<aside aria-labelledby="results"><div class="spread"><img src="compare.jpg" loading="lazy" alt=""><div><div class="label"><small>(04)</small>Comparison</div><h2 id="results">Is Stitch better?</h2>
-<p>For browsing projects, the AI reviewer preferred Stitch in the first round. For overall design, it picked Forma in both rounds. We tested Google Stitch’s Enhance Prompt skill, not its website builder.</p></div></div>
+<aside aria-labelledby="results"><div class="spread"><img src="compare.jpg" loading="lazy" alt=""><div><div class="label"><small>(04)</small>Comparison</div><h2 id="results">One brief. Twelve websites. Forma came out on top.</h2>
+<p>We tested Forma, Google Stitch’s Enhance Prompt skill and standard AI prompting with the same model. In both rounds, the AI reviewer picked a site built from a Forma brief. For project browsing, it preferred Stitch in round one.</p></div></div>
 <div class="reel" role="region" aria-roledescription="carousel" aria-label="12 architecture websites">
-<div class="reelControls"><small id="count"></small><button id="earlier" aria-label="Previous website">←</button><button id="later" aria-label="Next website">→</button></div>
+<div class="reelControls"><small id="count"></small><button id="earlier" aria-label="Previous website"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button><button id="later" aria-label="Next website"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button></div>
 <button id="enlarge" aria-haspopup="dialog"><span class="window"><img id="preview" alt="" loading="lazy"></span></button>
 <div aria-live="polite" aria-atomic="true"><div class="reelInfo"><strong id="siteName"></strong><span id="sourceName"></span></div><p id="observation"></p></div>
-<button id="expand" aria-haspopup="dialog">View larger ↗</button></div>
+<button id="expand" aria-haspopup="dialog">See the results ↗</button></div>
 <dialog id="gallery" aria-label="Architecture website study">
-<div class="bar"><button id="prev" aria-label="Previous screenshot">←</button><span id="position"></span><button id="next" aria-label="Next screenshot">→</button><button id="dismiss" aria-label="Close study" autofocus>×</button></div>
+<div class="bar"><button id="prev" aria-label="Previous screenshot"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button><span id="position"></span><button id="next" aria-label="Next screenshot"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button><button id="dismiss" aria-label="Close study" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div>
 <div id="frame" tabindex="0" role="region" aria-label="Website screenshot"><img id="shot" alt=""></div>
 <div class="caption" aria-live="polite"><strong id="project"></strong><p id="verdict"></p></div>
 </dialog>
@@ -823,7 +837,7 @@ function slide(i){
  preview.classList.remove('arrive')
  preview.onload=()=>preview.classList.add('arrive')
  preview.src='study/'+id+'.jpg'
- el('position').textContent=(current+1)+' / 12'
+ el('position').textContent=el('count').textContent
  el('project').textContent='Round '+id[0]+' · '+id[1]+' · '+name+' · '+method+' · '+words+' words'
  el('verdict').textContent=note
  el('shot').alt=name+' homepage. '+note
