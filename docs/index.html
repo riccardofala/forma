@@ -375,6 +375,12 @@ footer{flex-wrap:wrap;gap:12px}
 #install .spread img{mix-blend-mode:normal;filter:none;clip-path:url(#installCut)}
 #install .spread{position:relative}
 #install .cutDefs{position:absolute;pointer-events:none;width:0;height:0}
+ .paper.claude{background:#d97757;color:#18120f}
+.paper.claude i,.paper.claude #stats,.paper.claude .runs button{color:#18120f}
+.paper.claude #note::after{background:#18120f}
+.paper.claude .runs{border-color:#18120f88}
+.paper.claude .runs button[aria-pressed=true]{background:#18120f;color:white}
+.paper.claude button:focus-visible{outline:3px solid #18120f;outline-offset:3px}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top" aria-label="Forma"><svg aria-hidden="true" viewBox="14 0 124 62"><text x="76" y="42" text-anchor="middle" style="font:500 49px Caveat,cursive;letter-spacing:0;text-transform:none" textLength="118" lengthAdjust="spacingAndGlyphs" fill="white">forma</text></svg></a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">Open source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
@@ -778,6 +784,7 @@ switches.forEach(group=>Array.from(group.children).forEach((btn,i)=>{
 }))
 function render(index,fromHero=false){
  const compare=index===0&&!fromHero
+ document.querySelector('.paper').classList.toggle('claude',compare&&run===1)
  switches.forEach(group=>{
   group.hidden=!compare
   Array.from(group.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===run)))
