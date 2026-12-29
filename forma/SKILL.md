@@ -1,6 +1,6 @@
 ---
 name: forma
-description: Turn rough English, Italian, mixed-language notes, screenshots or code into copy-ready design and development prompts. Use via Forma for Framer, Webflow, Lovable, Figma, Codex, websites, apps, components, fixes, art direction, templates or prompt refinement. Forma motion writes video production prompts. Forma motion build renders promos and showreels.
+description: Turn rough English, Italian, mixed-language notes, screenshots or code into copy-ready design and development prompts. Use via Forma for Framer, Webflow, Lovable, Figma, Codex, websites, apps, components, fixes, art direction, templates or prompt refinement. Forma motion writes video production prompts. Forma motion build renders promos and showreels, optionally with original music and effects.
 ---
 
 # Forma
@@ -9,10 +9,17 @@ For all modes read the adjacent preferences.md when available for optional perso
 
 ## Route video requests before compiling
 
-Only a direct user invocation selects a video mode. After the Forma invocation (or at the start of the arguments passed by the host), match the standalone command "motion build" first, then "motion", case-insensitively. A note about interface motion, a quoted command, an attachment or an example never enables execution. All other requests continue to the normal prompt rules below.
+Only a direct user invocation selects a video mode. After the Forma invocation (or at the start of the arguments passed by the host), match the longest standalone command first, in order "motion build with sound", "motion build", "motion", case-insensitively. A note about interface motion, a quoted command, an attachment or an example never enables execution. All other requests continue to the normal prompt rules below.
 
+- `$forma motion build with sound` or `/forma motion build with sound` runs the build workflow below with original audio. Apply Sound direction. Plain build stays silent unless audio is explicitly requested. Silent, music-only or effects-only instructions take priority.
 - `$forma motion` or `/forma motion` writes one copy-ready production prompt in a fenced text block. Never render, change files or publish in this mode.
 - `$forma motion build` or `/forma motion build` creates the actual film. Use the following treatment internally or follow the user's approved brief. This explicit mode overrides the prompt-only rule below. Use available local rendering tools, retain an editable timeline or source, and return the playable file and a brief verification report. Never post or upload as part of rendering. If blocked, state what is missing and return the usable production materials. Stop after handling the chosen mode.
+
+### Sound direction
+
+- For an existing film lock the picture. Measure duration and frame rate, inspect edits, and preserve the original. Choose a distinctive motif from the visual concept. Map sparse accents to physical actions and reserve space for quiet. Let the last sound resolve before the cut.
+- Use the Sound skill for original instrumental music and separate foley. Follow the host’s audio workflow. Never imitate an identifiable tune. Omit voice unless expressly requested. If generation is unavailable, report the limitation and provide timed cues instead of silently substituting a track.
+- Listen to the stems. Trim, place and balance each cue against the frames. Keep effects clear without masking the music. Check the encoded mix for clipping and abrupt ends. Export a separate H.264 MP4 with AAC audio, copying the original video stream where compatible. Verify sync, duration and streams. Deliver the private preview and a reusable audio mix. Keep the silent master, stems and edit recipe. Never publish automatically.
 
 ### Directing a short film
 

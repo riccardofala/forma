@@ -2,20 +2,23 @@
 
 **Think messy. Prompt clearly.**
 
-Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes a brief by default. The optional motion build mode can also render a video.
+Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes a brief by default. The optional motion build mode can also render a video with optional original music and sound effects.
 
 For ambitious sites, Forma writes a detailed creative brief and walks through the experience from a visitor’s perspective. In a photography portfolio, that means considering how someone explores the work, finds a photograph again and returns without losing their place. Small fixes stay focused.
 
 ## Motion
 
-[Watch Obscura and CMS Lightbox Gallery](https://riccardofala.github.io/forma/#motion), two silent 20-second promos made with Forma. Both modes are free. Rendering requires your footage and a host with access to local video tools such as FFmpeg.
+[Watch Obscura and CMS Lightbox Gallery](https://riccardofala.github.io/forma/#motion), two silent 20-second promos made with Forma. Forma is free. Rendering requires your footage and a host with access to local video tools such as FFmpeg.
 
 - `$forma motion 20s Contra promo for my gallery, silent` returns a production prompt with a timed shot list.
 - `$forma motion build 20s Contra promo for my gallery, silent` renders the film using available source material and local video tools. Include the asset paths and style references. Publishing is separate.
+- `$forma motion build with sound Make a 20-second promo from this screen recording. Add a soft click as the gallery opens and bring in a house beat when the grid appears.` requests a film with original instrumental music and sound effects.
 
-Both motion modes use the footage to guide the edit. In the CMS Lightbox film, the opening staircase photograph shrinks into its place in the grid. The real gallery interaction opens it again. Build mode checks the cut at phone size and revises the weakest transition before export.
+Sound requires access to audio generation. If it’s unavailable, Forma supplies timed audio cues. You can also request music only or effects only.
 
-In Claude Code start with `/forma motion` or `/forma motion build`. The default export is silent.
+The footage guides the edit. In the CMS Lightbox film, the opening staircase photograph shrinks into its place in the grid. The real gallery interaction opens it again. Build mode checks the cut at phone size and revises the weakest transition before export.
+
+In Claude Code start with `/forma motion`, `/forma motion build` or `/forma motion build with sound`. The default export is silent.
 
 **Open source under MIT. [Help improve Forma](#help-improve-forma).** If a prompt missed something, I’d love to see the note you started with.
 
