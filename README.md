@@ -14,7 +14,7 @@ If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.g
 
 ## What Forma includes by default
 
-For a Framer website, Forma asks for an editable Canvas build. If you ask for a code component, it keeps that scope. Visual briefs cover typography, hierarchy, responsive layouts, accessibility and checks on the rendered design. For repeating content, Forma asks the builder to test adding an item without editing the layout.
+For a Framer website, Forma asks for an editable Canvas build. If you ask for a code component, it keeps that scope. Forma also has specific rules for Webflow (CMS, client editing and staging), Lovable (small build steps, data access and privacy) and Figma (variables, components and clickable flows). Visual briefs cover typography, hierarchy, responsive layouts, accessibility and checks on the rendered design. For repeating content, Forma asks the builder to test adding an item without editing the layout.
 
 These instructions live in [SKILL.md](forma/SKILL.md) so they remain available even if a model skips the optional preferences file. Forma writes the brief. The tool building the site still needs to perform the checks.
 
