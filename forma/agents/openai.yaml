@@ -1,7 +1,7 @@
 interface:
   display_name: "Forma"
-  short_description: "Turn design ideas into concise, copy-ready AI prompts"
-  default_prompt: "Use $forma to turn my design or development idea into an efficient, copy-ready prompt."
+  short_description: "Creative briefs with art direction and practical UX"
+  default_prompt: "Use $forma to turn my design or development idea into a copy-ready prompt with art direction and UX guidance suited to the task."
 
 policy:
   allow_implicit_invocation: false

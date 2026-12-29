@@ -4,6 +4,8 @@
 
 Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes the brief and leaves implementation to you.
 
+For ambitious sites, Forma writes a detailed creative brief and walks through the experience from a visitor’s perspective. In a photography portfolio, that means considering how someone explores the work, finds a photograph again and returns without losing their place. Small fixes stay focused.
+
 **Open source under MIT. [Help improve Forma](#help-improve-forma).** If a prompt missed something, I’d love to see the note you started with.
 
 If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.gumroad.com/l/forma). A $5 contribution means a lot to me and helps me keep improving Forma.
