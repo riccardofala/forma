@@ -323,12 +323,18 @@ footer{flex-wrap:wrap;gap:12px}
 @media(max-width:450px){.compareTools button{padding:11px 15px;font-size:14px}.splitLinks{font-size:14px;gap:6px}#obDialog strong{font-size:14px}}
 </style><style>
 #results{font-size:clamp(38px,5.1vw,76px);text-wrap:balance}
-#gallery{background:#242426;color:#faf9f5;border-radius:16px;max-height:92dvh;width:min(1120px,94vw)}
+#gallery{background:#242426;color:#faf9f5;border-radius:16px;--inset:clamp(16px,2vw,34px);width:80vw;height:80dvh;max-height:80dvh}
 #gallery::backdrop{background:#000a}
-#gallery .bar{padding:12px clamp(12px,2vw,24px);gap:10px;flex:none;border-bottom:1px solid #494949}
-#gallery .caption{padding:16px clamp(14px,2vw,24px);flex:none;font:400 16px/1.45 "Mozilla Text",sans-serif}
+#gallery .bar{padding:12px var(--inset);gap:10px;flex:none}
+#gallery .caption{padding:18px var(--inset) 22px;flex:none;font:400 16px/1.45 "Mozilla Text",sans-serif}
 #gallery #verdict{font:inherit;letter-spacing:normal;color:#d4d3d0;margin:6px 0 0}
-#gallery #frame{margin:0;box-shadow:none;background:#242426;max-height:62dvh}
+#gallery #frame{margin:0 var(--inset);flex:1 1 auto;min-height:90px;max-height:none;background:#f5f4ef;border-radius:9px;box-shadow:0 0 0 1px #ffffff38}
+#frame:before{content:"";display:block;position:sticky;top:0;height:25px;background:radial-gradient(circle at 15px 50%,#aaa9a4 3px,transparent 3.5px),radial-gradient(circle at 26px 50%,#aaa9a4 3px,transparent 3.5px),radial-gradient(circle at 37px 50%,#aaa9a4 3px,transparent 3.5px),#e5e4df;border-bottom:1px solid #0001}
+#gallery #project{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;font:600 clamp(22px,2vw,32px)/1.12 "Mozilla Headline",sans-serif;letter-spacing:-.035em}
+#gallery #round{font:500 14px/1.4 "Mozilla Text",sans-serif;letter-spacing:0;color:#deddd8}
+#gallery #verdict{max-width:80ch}
+@media(max-width:760px){#gallery{--inset:12px;width:95vw;height:auto;max-height:90dvh}#gallery .caption{padding-block:14px}#gallery #round{font-size:13px;width:100%}}
+@media(max-height:500px){#gallery{height:96dvh;max-height:96dvh}#gallery .caption,#gallery .bar{padding-block:6px}}
 #gallery #position,#count{font:500 15px/1.3 "Mozilla Text",sans-serif;font-variant-numeric:tabular-nums}
 #gallery .bar button,.reelControls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #99978d;background:transparent;color:inherit;border-radius:50%}
 #gallery .bar button:hover,.reelControls button:hover{background:#4232ff;border-color:#4232ff;color:white}
@@ -480,7 +486,7 @@ Check desktop, tablet and phone layouts in Framer. Verify the form without sendi
 <dialog id="gallery" aria-label="Architecture website study">
 <div class="bar"><button id="prev" aria-label="Previous screenshot"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button><span id="position"></span><button id="next" aria-label="Next screenshot"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button><button id="dismiss" aria-label="Close study" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div>
 <div id="frame" tabindex="0" role="region" aria-label="Website screenshot"><img id="shot" alt=""></div>
-<div class="caption" aria-live="polite"><strong id="project"></strong><p id="verdict"></p></div>
+<div class="caption" aria-live="polite"><strong id="project"><span id="studyName"></span><span id="round"></span></strong><p id="verdict"></p></div>
 </dialog>
 <details><summary>See how we tested 12 websites</summary>
 <p>We compared three ways to refine a brief for an architecture studio website. We used Forma, Google Stitch’s Enhance Prompt skill and standard AI refinement without a skill. All 12 builds used the same underlying AI model. The AI reviewer knew which method produced each site.</p>
@@ -838,7 +844,8 @@ function slide(i){
  preview.onload=()=>preview.classList.add('arrive')
  preview.src='study/'+id+'.jpg'
  el('position').textContent=el('count').textContent
- el('project').textContent='Round '+id[0]+' · '+id[1]+' · '+name+' · '+method+' · '+words+' words'
+ el('studyName').textContent=name
+ el('round').textContent='Round '+id[0]+' · '+id[1]+' · '+method+' · '+words+' words'
  el('verdict').textContent=note
  el('shot').alt=name+' homepage. '+note
  el('shot').src='study/'+id+'.jpg'
