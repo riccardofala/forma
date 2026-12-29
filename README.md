@@ -59,3 +59,11 @@ Edit [preferences.md](forma/preferences.md) to set your preferred language, deta
 Found a rough note that Forma misunderstood? [Open an issue](https://github.com/riccardofala/forma/issues/new) with a short, anonymised example, the tool you used and the detail you wanted Forma to keep. Leave out client names, private links and confidential material.
 
 Have a fix? Edit [the skill](forma/SKILL.md) and open a pull request. Include a before and after prompt from the same note, and tell us what you tested in Codex or Claude Code. If the change affects the defaults, check that it still works with a fresh preferences file.
+
+## First Light comparison
+
+[Drag the divider](https://riccardofala.github.io/forma/#compare-builds) or open [the direct version](https://riccardofala.github.io/forma/study/field/before.html) and [the Forma version](https://riccardofala.github.io/forma/study/field/after.html) separately.
+
+Both builds used Claude Sonnet 5.5 in isolated, tool-free sessions. The same [HTML requirements and four assets](docs/study/field/conditions.txt) were supplied to both. One received the [original note](docs/study/field/note.txt), the other the [expanded brief](docs/study/field/brief.txt) generated using the published skill instructions and preferences plus those project constraints. An earlier development brief suggested eight plates, so we revised the inventory guidance before the final run. The builds were captured with reduced motion at the same viewport sizes. Model outputs vary. This pair illustrates different choices and cannot establish which approach wins in general.
+
+The photographer is fictional. Photography from Unsplash, subject to the [Unsplash licence](https://unsplash.com/license), is separate from the MIT skill licence. [Ridge](https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05), [woods](https://images.unsplash.com/photo-1441974231531-c6227db76b6e), [dawn](https://images.unsplash.com/photo-1470252649378-9c29740c9fa8), [lake](https://images.unsplash.com/photo-1470770841072-f978cf4d019e).

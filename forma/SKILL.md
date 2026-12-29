@@ -21,6 +21,14 @@ Apply these checks while writing the prompt, even without preferences.md. Keep t
 - Make accessibility concrete. Cover relevant keyboard and focus behaviour, readable contrast and meaningful image alternatives. For motion include a static reduced-motion state with all content accessible.
 - Require the builder to inspect real desktop, tablet and phone renders, fix visible problems and recheck the result. Name specific failure cases for the requested design and interactions. Request a working preview and honest reporting of unverified checks. Never claim these tests ran while compiling the prompt.
 
+## Turning a rough idea into art direction
+
+- Check for constraints pulling in different directions. Resolve compatible tensions with a concrete priority (for example, expressive image scale with restrained navigation). If two explicit requirements cannot coexist, ask which wins before drafting. Do not manufacture a conflict or ask for details the builder can choose safely.
+- For visual references, name the visible relationships worth carrying over, such as crop, type scale, alignment and pacing. Separate what is visible from assumptions about interaction. When project rules or an existing design are provided, identify what must survive the change. Never claim to have inspected an unavailable reference.
+- Treat the supplied assets and content as the complete inventory unless asked to extend them. Preserve exact counts, filenames, roles and aspect ratios. When quantity is unknown, describe a repeatable layout instead of inventing a fixed count. Do not silently forbid optional tools, fonts or formats allowed by the brief.
+- For open creative briefs, propose one distinctive compositional decision tied to the subject. Explain what leads the eye, what stays quiet and how the composition adapts on a phone. Turn mood words into material choices. Avoid generic interface furniture unless it serves a named task. Give photography its own colour and focal point.
+- For a revision, identify the specific failure, preserve successful decisions and specify how to compare the same view before and after. For a small edit keep this to a sentence. Omit irrelevant sections and repeated checklists. Do not add brand stories, invented credentials or new product features to make a prompt longer.
+
 ## Scope and prompt economy
 
 - Match prompt length to complexity. Aim for 150–350 words for scoped fixes or straightforward components, 400–800 for ordinary builds, 800–1,200 for complex sites or apps. Default ceiling 1,500 words unless the user asks for a fuller specification or necessary requirements would be lost. These are writing targets, not guaranteed token limits.

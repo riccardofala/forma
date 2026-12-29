@@ -1,0 +1,31 @@
+Build one standalone, responsive photography portfolio as a single HTML document with inline CSS and JS. Return only the complete HTML, with no explanation before or after. Do not edit other files.
+
+CONTENT (complete inventory, do not add images, graphics or placeholders)
+- Photographer: Alba Serra. Series: First Light. Contact: alba@example.com, as a working mailto link with visible address.
+- Four sibling landscape images, referenced by relative path, in this order:
+  1. ridge.jpg: mountain ridge at sunset
+  2. woods.jpg: sunlit forest
+  3. dawn.jpg: fields at sunrise
+  4. lake.jpg: lakeside cabin
+- Write alt text that describes each image. Captions use only what is visible, with no invented locations, dates, equipment or biography. Add at most one short neutral intro line. No em dashes anywhere.
+
+CREATIVE DIRECTION: a printed photo essay, with each image as a numbered plate
+- Palette (proposed defaults): warm paper background around #efe6d2, ink text around #221c17, one faded oxblood accent around #8a2f22 for plate numbers, rules and link hover. Use no gradients, glass or blur. Do not tint or filter the photographs. Let their own colour carry the page.
+- Type: serif only, from the Google Fonts stylesheet, with Georgia/serif fallback. Proposed pairing is Libre Caslon Display for the title and name, and Libre Caslon Text for body and captions. Roles: a large "First Light" title, small-caps masthead line for "Alba Serra", italic captions, roman-numeral plate labels (I to IV). Use fluid sizes with clamp().
+- First screen: a thin masthead (name at left, "Contact" anchor at right, no other nav), then the large title, then plate I (ridge.jpg) at full content width. The title leads the eye and the photograph should begin to show without scrolling on desktop.
+- Layout: a 12-column grid with generous margins and hairline rules between plates. Alternate plate widths and alignment (for example wide, then narrower and offset) with the caption beside or below, so the rhythm feels editorial and not a uniform stack. Show images at their natural aspect ratio with no cropping. Use width:100%, height:auto, and set width and height attributes from the real dimensions if they can be read.
+- Phone: one column, plates full width inside the page margin, captions below, title scaled down, no horizontal overflow at 320px. Tablet keeps a simplified version of the offset rhythm.
+- Contact section at the end: one line, the mailto link, a small footer credit with Alba Serra.
+
+MOTION (subtle, scroll only)
+- Each plate fades in and rises about 12px with a very slight settle in scale (1.02 to 1) over about 700ms ease-out as it enters the viewport, via IntersectionObserver, once only.
+- A 2px accent progress rule at the top of the page reflects scroll position.
+- Content must be visible by default. JS adds the hidden pre-reveal state only if it runs, so a JS failure never hides anything. With prefers-reduced-motion: reduce, disable all transitions and the progress animation, and show everything statically.
+- Natural scrolling only. No scroll hijacking.
+
+ACCESSIBILITY AND QUALITY
+- Semantic header, main, figure/figcaption and footer. Use a logical heading order, a skip link, and a visible focus ring on every interactive element. Body text contrast must be at least 4.5:1 on the paper colour, including the accent colour when it is used for text.
+- Hero image loads eagerly, the others use loading="lazy". No external scripts, and no libraries beyond the font stylesheet.
+
+VERIFY BEFORE FINALISING (if you can render)
+- Check desktop (about 1440px), tablet (about 820px) and phone (about 390px and 320px) renders. Look for cropped or distorted images, layout shift, weak contrast, caption collisions, overflow, and the email link wrapping or being hard to tap. Fix problems and recheck. Test the keyboard tab order, the reduced-motion state, and the page with JS disabled. If you cannot render or test something, do not claim you did, and keep the output HTML only.
