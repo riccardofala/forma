@@ -13,6 +13,8 @@ For ambitious sites, Forma writes a detailed creative brief and walks through th
 - `$forma motion 20s Contra promo for my gallery, silent` returns a production prompt with a timed shot list.
 - `$forma motion build 20s Contra promo for my gallery, silent` renders the film using available source material and local video tools. Include the asset paths and style references. Publishing is separate.
 
+Both motion modes use the footage to guide the edit. In the CMS Lightbox film, the opening staircase photograph shrinks into its place in the grid. The real gallery interaction opens it again. Build mode checks the cut at phone size and revises the weakest transition before export.
+
 In Claude Code start with `/forma motion` or `/forma motion build`. The default export is silent.
 
 **Open source under MIT. [Help improve Forma](#help-improve-forma).** If a prompt missed something, I’d love to see the note you started with.
