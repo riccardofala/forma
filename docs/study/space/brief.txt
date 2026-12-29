@@ -1,0 +1,46 @@
+Build one working, responsive, standalone photography homepage for Luca Valli, an architectural photographer. Deliver a single HTML file only, with inline CSS and JS, no external scripts, fonts, libraries or dependencies. Keep the page free of any mention of prompts, AI or tools. Do not use em dashes anywhere in the page text, code comments or your report.
+
+CONCEPT: "The walk-through"
+The page is one continuous gallery hall. The visitor moves forward through it and the eight photographs float at different depths, left and right of centre, like works hung in space at an exhibition. Minimal chrome, one memorable gesture: the camera glides forward and each image arrives, becomes sharp and fully lit at its moment, then drifts past.
+
+CONTENT (complete inventory, use each image exactly once, no extras)
+Relative paths, in this order:
+1.webp Open sky (portrait)
+2.webp The timber spiral (landscape)
+3.webp Shadow steps (portrait)
+4.webp Twin silos (landscape)
+5.webp White facade (portrait)
+6.webp Between curves (square)
+7.webp Spiral study (portrait)
+8.webp Board marks (landscape)
+Text: "Luca Valli", "Architectural photography", the current image title and number (e.g. 03 / 08), and contact via luca@example.com as a mailto link. No bio, clients, awards, press or invented claims. The only link allowed is the mailto. Write all alt text as a concrete description of what the title suggests, without inventing details beyond it.
+
+DESIGN (proposed defaults, keep them coherent)
+- Palette: warm off-white paper background (about #ecebe6), near-black ink, one muted accent used only for the progress mark and focus ring. Let the photographs provide all other colour. No gradients, glass or blur effects.
+- Type: one refined grotesque or system sans. Name in a modest size with wide tracking, captions small and quiet, numbers tabular. Keep the type scale to three sizes.
+- First screen: name top left, contact top right, both always visible and unobstructed. Image 1 sits slightly off-centre at readable size with generous empty space, and image 2 is faintly visible further back to signal depth. Nothing else competes.
+- Layout in depth: stagger images alternately left and right with varied vertical offsets and sizes that respect orientation. Never crop. Preserve each aspect ratio, reserve space with width and height or aspect-ratio to avoid layout shift. Images behind the camera fade out, images far ahead sit smaller and softer in opacity only (no blur).
+- Caption: only the nearest image shows its title and number, set beside it like a wall label.
+- End of hall: the last image passes, leaving a calm closing view with the name and the email address large enough to read and tap.
+- Progress: a thin line or small tick marks with the active mark in the accent colour.
+
+INTERACTION
+- Use native page scroll mapped to camera depth (tall spacer, fixed or sticky stage) so scrolling stays natural and never hijacked. Ease camera movement with a light lerp. Add subtle pointer parallax on desktop only.
+- Keyboard: Arrow keys, Page Up and Down, Home, End move between images. Each image is a focusable element with a visible focus ring, and focusing one brings it to the camera. Tab order follows the visit order.
+- Optional click or Enter on an image enlarges it to fit the viewport with its title, Esc or a close control returns. Keep it only if it works cleanly, otherwise omit it.
+- Animate transform and opacity only, with requestAnimationFrame, and pause when the tab is hidden.
+- Reduced motion (prefers-reduced-motion): no drifting or parallax. Show a static vertical sequence of the eight images, each with title and number, followed by the contact. All content stays accessible. The same static layout is the no-JS fallback.
+
+RESPONSIVE
+- Desktop: wide staggered hall with strong depth.
+- Tablet: reduced stagger and smaller depth range, images never overlap the header or the caption.
+- Phone: a single narrow column drift, images mostly centred with small alternating offsets, portrait images capped to the viewport height, use dynamic viewport units so mobile browser bars do not clip content. Header stays compact, tap targets at least 44px.
+
+ACCEPTANCE
+- Eight images appear exactly once, in order, with correct titles and no cropping.
+- Contact mailto works, no other links, no console errors, no horizontal scrollbar.
+- Contrast of text on paper is readable at every state, including captions over or near photographs (place captions on clear paper, not on top of images).
+- Text never collides with an image at any scroll position.
+
+TEST BEFORE FINISHING
+Work autonomously. Open a working preview and inspect real renders at about 1440x900, 1024x768 and 390x844, at several scroll positions including the very start, between two images and the end. Check specific failures: image overlap with the header or caption, portrait images too tall on phones, an image never reaching full clarity, the last image or email unreachable, scroll feeling trapped, touch scrolling blocked, jank, and incorrect reduced-motion fallback (emulate it). Fix problems and recheck, with two refinement passes. In your final reply, state briefly what you verified and anything you could not verify. If the image files are not available in the preview, say so instead of substituting placeholders in the page.

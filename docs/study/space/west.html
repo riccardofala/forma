@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luca Valli, Architectural Photography</title>
+<meta name="description" content="Architectural photography by Luca Valli.">
+<style>
+*{margin:0;box-sizing:border-box}
+:root{--u:min(max(1vw,.9vh),15px)}
+body{background:#e8e6e1;color:#151515;font:11px/1.5 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;overflow-x:hidden}
+a{color:inherit;text-decoration:none;border-bottom:1px solid}
+a:focus-visible{outline:2px solid;outline-offset:4px}
+#st{position:fixed;inset:0;perspective:800px;overflow:hidden}
+#fl{position:absolute;left:50%;top:50%;width:3000px;height:3600px;margin:-1800px 0 0 -1500px;background:linear-gradient(90deg,#0002 1px,transparent 0) 0 0/200px 200px,linear-gradient(#0002 1px,transparent 0) 0 0/200px 200px;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);will-change:transform}
+#w{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.i{position:absolute;transform-style:preserve-3d;transform:translate3d(calc(var(--x)*var(--u) - 50%),calc(var(--y)*var(--u) - 50%),calc(var(--z)*-1px)) rotateY(calc(var(--x)*-.6deg))}
+.p{width:calc(var(--u)*24)}
+.l{width:calc(var(--u)*34)}
+.s{width:calc(var(--u)*27)}
+.t{text-align:center;white-space:nowrap}
+h1,h2{font:200 clamp(44px,9vw,130px)/1.1 system-ui,sans-serif;letter-spacing:-.04em;text-transform:none}
+.t p{margin-top:12px}
+img{display:block;width:100%;height:auto;box-shadow:0 30px 60px #0003}
+figcaption{margin-top:10px;font-size:10px;color:#666}
+header,footer{position:fixed;left:0;right:0;display:flex;justify-content:space-between;padding:20px 24px;z-index:2}
+header{top:0}
+footer{bottom:2px}
+#b{position:fixed;left:0;bottom:0;height:2px;width:100%;background:#151515;transform-origin:0 0;transform:scaleX(0)}
+</style>
+</head>
+<body>
+<div id="st"><div id="fl"></div><div id="w">
+<div class="i t" style="--x:0;--y:-12;--z:0"><h1>Luca Valli</h1><p>Architectural photography</p></div>
+<figure class="i p" style="--x:-16;--y:3;--z:1000"><img src="1.webp" alt="Open sky"><figcaption>01 Open sky</figcaption></figure>
+<figure class="i l" style="--x:17;--y:-3;--z:1700"><img src="2.webp" alt="The timber spiral"><figcaption>02 The timber spiral</figcaption></figure>
+<figure class="i p" style="--x:-18;--y:-2;--z:2400"><img src="3.webp" alt="Shadow steps"><figcaption>03 Shadow steps</figcaption></figure>
+<figure class="i l" style="--x:16;--y:4;--z:3100"><img src="4.webp" alt="Twin silos"><figcaption>04 Twin silos</figcaption></figure>
+<figure class="i p" style="--x:-15;--y:2;--z:3800"><img src="5.webp" alt="White facade"><figcaption>05 White facade</figcaption></figure>
+<figure class="i s" style="--x:18;--y:-4;--z:4500"><img src="6.webp" alt="Between curves"><figcaption>06 Between curves</figcaption></figure>
+<figure class="i p" style="--x:-17;--y:-1;--z:5200"><img src="7.webp" alt="Spiral study"><figcaption>07 Spiral study</figcaption></figure>
+<figure class="i l" style="--x:15;--y:3;--z:5900"><img src="8.webp" alt="Board marks"><figcaption>08 Board marks</figcaption></figure>
+<div class="i t" style="--x:0;--y:0;--z:6700"><h2>Say hello</h2><p><a href="mailto:luca@example.com">luca@example.com</a></p></div>
+</div></div>
+<header><span>Luca Valli</span><a href="mailto:luca@example.com">luca@example.com</a></header>
+<footer><span id="c"></span><span>Scroll or swipe</span></footer>
+<i id="b"></i>
+<script>
+const $=i=>document.getElementById(i),w=$('w'),s=$('st'),f=$('fl'),c=$('c'),b=$('b'),I=[...document.querySelectorAll('.i')],Z=I.map(e=>+e.style.getPropertyValue('--z')),M=6700,R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let t=0,mx=0,my=0,px=0,py=0,k;
+const fit=()=>document.body.style.height=innerHeight+M+'px';
+fit();addEventListener('resize',fit);
+addEventListener('pointermove',e=>{if(!R){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
+(function L(){
+t+=(Math.max(0,scrollY)-t)*(R?1:.08);px+=(mx-px)*.06;py+=(my-py)*.06;
+w.style.transform=`translateZ(${t}px)`;
+f.style.transform=`translate3d(0,330px,${t%200-1300}px) rotateX(90deg)`;
+s.style.perspectiveOrigin=`${50+px*12}% ${50+py*12}%`;
+let bd=1e9,bi;
+I.forEach((e,i)=>{const d=Z[i]-t;e.style.opacity=Math.max(0,Math.min(1,(2800-d)/900,(d+300)/200));
+if(e.tagName=='FIGURE'&&Math.abs(d-300)<bd){bd=Math.abs(d-300);bi=e}});
+if(bi!==k){k=bi;c.textContent='0'+I.indexOf(bi)+' / 08  '+bi.querySelector('img').alt}
+b.style.transform=`scaleX(${Math.min(1,t/M)})`;
+requestAnimationFrame(L)})()
+</script>
+</body>
+</html>

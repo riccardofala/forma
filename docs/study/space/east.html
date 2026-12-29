@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><meta name=viewport content="width=device-width,initial-scale=1"><title>Luca Valli, Architectural photography</title>
+<style>
+:root{--v:1vh;--ac:#9a4b2a}
+*{box-sizing:border-box;margin:0}
+body{background:#ecebe6;color:#151515;font:14px/1.4 system-ui,sans-serif;overflow-x:hidden}
+header{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 5vw;background:#ecebe6}
+b{font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+small{font-size:12px;margin-left:1rem;letter-spacing:.08em}
+a{color:inherit}
+header a{display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:6px}
+figure{position:relative;margin:10vh auto;width:min(86vw,560px)}
+img{display:block;width:100%;height:auto}
+figcaption{margin-top:.8rem;font-size:12px;font-variant-numeric:tabular-nums}
+.p{--w:min(25vw,var(--v)*37)}
+.l{--w:min(36vw,var(--v)*60)}
+.s{--w:min(28vw,var(--v)*50)}
+footer{text-align:center;padding:12vh 5vw;font-size:clamp(22px,5vw,48px)}
+footer b{display:block;margin-bottom:1rem}
+footer a{display:inline-block;padding:8px 0}
+#pg{display:none}
+#pg i{width:20px;height:2px;background:#bdbbb2}
+#pg .a{background:var(--ac)}
+.h main{position:fixed;inset:0;overflow:hidden}
+.h figure{position:absolute;left:50%;top:50%;margin:0;width:var(--w)}
+.h figcaption{position:absolute;top:100%;margin:.6rem 0 0;width:max-content;opacity:0;transition:opacity .3s}
+.h .o figcaption{opacity:1}
+.h footer{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;opacity:0;pointer-events:none}
+.h #pg{display:flex;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);gap:6px}
+@media(min-width:901px){.h figcaption{top:auto;bottom:0;margin:0 1rem}.h figure:nth-child(odd) figcaption{right:100%;text-align:right}.h figure:nth-child(even) figcaption{left:100%}}
+@media(max-width:900px){.p{--w:min(64vw,var(--v)*44)}.l{--w:min(78vw,var(--v)*70)}.s{--w:min(66vw,var(--v)*46)}}
+@media(max-width:700px){small{display:none}}
+</style>
+<header><span><b>Luca Valli</b><small>Architectural photography</small></span><a href=mailto:luca@example.com>luca@example.com</a></header>
+<main>
+<figure class=p><img src=1.webp alt="Open sky framed by architecture" width=4 height=5><figcaption>01 / 08<br>Open sky</figcaption></figure>
+<figure class=l><img src=2.webp alt="A timber spiral structure" width=3 height=2><figcaption>02 / 08<br>The timber spiral</figcaption></figure>
+<figure class=p><img src=3.webp alt="Steps with cast shadow" width=4 height=5><figcaption>03 / 08<br>Shadow steps</figcaption></figure>
+<figure class=l><img src=4.webp alt="Two silos side by side" width=3 height=2><figcaption>04 / 08<br>Twin silos</figcaption></figure>
+<figure class=p><img src=5.webp alt="A white building facade" width=4 height=5><figcaption>05 / 08<br>White facade</figcaption></figure>
+<figure class=s><img src=6.webp alt="Curved forms with space between" width=1 height=1><figcaption>06 / 08<br>Between curves</figcaption></figure>
+<figure class=p><img src=7.webp alt="A study of a spiral" width=4 height=5><figcaption>07 / 08<br>Spiral study</figcaption></figure>
+<figure class=l><img src=8.webp alt="Marks on boards" width=3 height=2><figcaption>08 / 08<br>Board marks</figcaption></figure>
+</main><div id=sp></div>
+<footer><b>Luca Valli</b><a href=mailto:luca@example.com>luca@example.com</a></footer>
+<div id=pg><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+const H=document.documentElement,Q=s=>[...document.querySelectorAll(s)],F=Q('figure'),T=Q('#pg i'),S=Q('footer')[0],N=8,M=8.6;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+H.classList.add('h');
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+let c=0,t=0,st,W,V,mx=0,my=0,tx=0,ty=0,go=0;
+const kick=()=>{go||(go=1,requestAnimationFrame(f))},
+read=()=>{t=cl(scrollY/st,0,M);kick()},
+size=()=>{W=innerWidth;V=innerHeight;H.style.setProperty('--v',V/100+'px');st=V*.7;sp.style.height=M*st+V+'px';read()};
+function f(){c+=(t-c)*.1;mx+=(tx-mx)*.08;my+=(ty-my)*.08;draw();Math.abs(t-c)+Math.abs(tx-mx)+Math.abs(ty-my)>.002?requestAnimationFrame(f):go=0}
+function draw(){const X=W*(W<600?.07:W<900?.11:.18),k=W<900?.6:1,n=Math.min(Math.round(c),7);
+F.forEach((e,i)=>{const o=i-c,u=o-cl(o,-.12,.12),s=u>0?Math.max(.5,1-.2*k*u):1-u/2,p=fine?1+Math.max(u,0):0,y=e.style;
+y.opacity=cl(u>0?1-.7*u:1+2.2*u,0,1);y.zIndex=N-i;
+y.transform=`translate(-50%,-50%) translate(${(i%2?1:-1)*X*s+mx*12*p}px,${(i*5%7-3)*V/50*s+my*8*p}px) scale(${s})`;
+e.classList.toggle('o',i==n&&Math.abs(o)<.6)});
+T.forEach((e,i)=>e.classList.toggle('a',i==n));
+const q=cl((c-7.6)/.7,0,1);S.style.opacity=q;S.style.pointerEvents=q>.5?'auto':'none'}
+size();c=t;draw();
+addEventListener('scroll',read,{passive:true});addEventListener('resize',size);
+fine&&addEventListener('mousemove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/V*2-1;kick()});
+F.forEach((e,i)=>{e.tabIndex=0;e.onfocus=()=>scrollTo(0,i*st)});
+S.onfocusin=()=>scrollTo(0,M*st);
+addEventListener('keydown',e=>{const k=e.key,m={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[k];
+if(e.altKey||e.ctrlKey||e.metaKey)return;let i=Math.min(Math.round(scrollY/st),N);
+if(m)i+=m;else if(k=='Home')i=0;else if(k=='End')i=M;else return;
+e.preventDefault();scrollTo(0,(i>=N?M:Math.max(i,0))*st)})}
+</script>

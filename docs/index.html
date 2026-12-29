@@ -301,7 +301,27 @@ footer{flex-wrap:wrap;gap:12px}
 .obRow button[aria-pressed=true]{background:#4232ff;color:#fff}
 #obFull img{display:block;width:100%;height:auto}
 </style>
-</head>
+<style>
+.compareTools{display:flex;gap:6px;justify-content:center;margin:24px auto 0}
+.compareTools button,#revealStudy,#obRead,#obDialog button{background:none;color:inherit;border:1px solid #99978d;border-radius:32px;padding:11px 20px;font:500 16px/1.35 "Mozilla Text",sans-serif;cursor:pointer}
+.compareTools button[aria-pressed=true],#revealStudy,#obRead{background:#4232ff;color:white;border-color:transparent}
+#compare-builds button:hover,#obRead:hover{background:#111;color:white}
+#compare-builds #dragHint{text-align:center;max-width:56ch;margin:18px auto}
+#revealStudy{display:block;margin:20px auto}
+#studyAnswer{max-width:66ch;margin:28px auto}
+#studyAnswer h3{font:600 clamp(26px,4vw,44px)/1.12 "Mozilla Headline",sans-serif;letter-spacing:-.04em;margin:0}
+#studyAnswer p{margin:16px 0}
+#obFilm{display:block;width:100%;height:auto;background:#faf9f5;margin:32px 0 18px}
+#obViews summary{cursor:pointer}
+#obDialog{background:#242426;color:white;width:min(850px,94vw);padding:0;border:none;border-radius:16px}
+#obDialog::backdrop{background:#000a}
+#obDialog>div{display:flex;align-items:center;gap:8px;padding:14px 4%;border-bottom:1px solid #555}
+#obDialog strong{margin-right:auto}
+#obDialog button{padding:10px 14px}
+#obDialog pre{box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;max-height:68dvh;overflow:auto;padding:24px 5%;margin:0;font:15px/1.65 Menlo,monospace;letter-spacing:normal}
+.proof:has(+.compareTools button:is(:first-child,:last-child)[aria-pressed=true]) .divider{visibility:hidden}
+@media(max-width:450px){.compareTools button{padding:11px 15px;font-size:14px}.splitLinks{font-size:14px;gap:6px}#obDialog strong{font-size:14px}}
+</style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top" aria-label="Forma"><svg aria-hidden="true" viewBox="14 0 124 62"><text x="76" y="42" text-anchor="middle" style="font:500 49px Caveat,cursive;letter-spacing:0;text-transform:none" textLength="118" lengthAdjust="spacingAndGlyphs" fill="white">forma</text></svg></a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">Open source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
 <svg class="wideArt" viewBox="0 0 2600 1000" role="img" aria-label="$forma photo site... Framer scroll effects, serif type, vintage ink. keep it minimal." fill="none">
@@ -354,33 +374,51 @@ footer{flex-wrap:wrap;gap:12px}
 <div class="tools"><h3 id="modalName" aria-live="polite"></h3><button type="button" id="copy" aria-live="polite">Copy full prompt</button><button id="close" aria-label="Close prompt" autofocus>×</button></div>
 <div class="runs" role="group" aria-label="Choose a Forma output"><button type="button" aria-pressed="true">Codex</button><button type="button" aria-pressed="false">Claude Code</button></div><div id="reader" tabindex="0" role="region" aria-label="Full example prompt"><div id="brief"></div><button id="back">Back to note ↑</button></div></dialog></article>
 <aside id="compare-builds" aria-labelledby="builds-title">
-<div class="label"><small>(02)</small>Photography portfolio</div>
-<h2 id="builds-title">One note. Two websites.</h2>
-<blockquote>“photography site… serif type, old magazine colours, subtle scroll effects. keep it minimal.”</blockquote>
-<div class="splitLinks"><a href="study/field/before.html" target="_blank" rel="noopener">Without Forma ↗</a><a href="study/field/after.html" target="_blank" rel="noopener">With Forma ↗</a></div>
+<div class="label"><small>(02)</small>Blind comparison</div>
+<h2 id="builds-title">One thought.<br>Two interpretations.</h2>
+<blockquote>“photographer website, architectural stuff… want the pictures floating around, like walking through an exhibition. something different, a bit experimental. minimal but memorable.”</blockquote>
+<div class="splitLinks"><a target="_blank" rel="noopener">Open A ↗</a><a target="_blank" rel="noopener">Open B ↗</a></div>
 <div class="proof">
-<picture><source media="(max-width:640px)" srcset="study/field/after390.jpg"><img src="study/field/after1440.jpg" alt="First Light photography homepage built from the Forma brief" loading="lazy"></picture>
-<picture class="original"><source media="(max-width:640px)" srcset="study/field/before390.jpg"><img src="study/field/before1440.jpg" alt="First Light photography homepage built directly from the rough note" loading="lazy"></picture>
+<picture><source media="(max-width:640px)"><img alt="Architecture homepage B" loading="lazy"></picture>
+<picture class="original"><source media="(max-width:640px)"><img alt="Architecture homepage A" loading="lazy"></picture>
 <div class="divider" aria-hidden="true"><b>↔</b></div>
-<input id="fieldRange" type="range" min="0" max="100" value="50" aria-label="Percentage visible without Forma" aria-describedby="dragHint">
+<input id="fieldRange" type="range" min="0" max="100" value="50" aria-label="Percentage of A visible" aria-describedby="dragHint">
 </div>
-<p id="dragHint">Drag the divider or use the arrow keys. Open either site above to try the scroll effects.</p>
-<details><summary>How I ran the comparison</summary>
-<p>I used Claude Sonnet 5.5 in two fresh sessions with the same four photographs, portfolio details and HTML requirements. One session got my note directly. In the other, I used Forma to expand it into a design brief first.</p>
-<p>These are real browser captures of the opening screen at 1440 × 960 or 390 × 740, depending on your screen. This is one pair of results. Another run can look different.</p>
-<div class="materials"><a href="study/field/brief.txt" target="_blank" rel="noopener">Read the Forma brief ↗</a><a href="study/field/conditions.txt" target="_blank" rel="noopener">Shared instructions ↗</a></div>
-</details>
+<div class="compareTools"><button>Only A</button><button aria-pressed="true">Split</button><button>Only B</button></div>
+<p id="dragHint">Drag the divider or use the arrow keys. Open both sites to try the movement. Which one feels more like an exhibition?</p>
+<button id="revealStudy" aria-expanded="false" aria-controls="studyAnswer">Reveal which used Forma</button>
+<div id="studyAnswer" hidden>
+<h3 aria-live="polite"></h3>
+<p>I gave Claude Sonnet 5.5 the same eight photos and build requirements in two fresh sessions. One got the note above. The other got a brief written by Forma from that note. These are the two actual HTML builds. The order is random each time you load this page.</p>
+<div class="materials"><a href="study/space/brief.txt" target="_blank" rel="noopener">Read the Forma brief ↗</a><a href="study/space/conditions.txt" target="_blank" rel="noopener">Shared instructions ↗</a></div>
+</div>
 </aside>
 <script>
 ;(()=>{
-const slider=document.getElementById('fieldRange')
-function draw(){
- const n=Number(slider.value)
- slider.parentElement.style.setProperty('--cut',n+'%')
- slider.setAttribute('aria-valuetext',n+'% without Forma, '+(100-n)+'% with Forma')
-}
-draw()
-slider.addEventListener('input',draw)
+ const root=document.querySelector('#compare-builds'), slider=root.querySelector('input'), controls=root.querySelectorAll('.compareTools button'), reveal=root.querySelector('#revealStudy'), answer=root.querySelector('#studyAnswer')
+ const flip=Math.random()<.5, order=flip?['east','west']:['west','east']
+ root.querySelectorAll('.splitLinks a').forEach((link,i)=>{
+  const path='study/space/'+order[i], pic=root.querySelectorAll('picture')[1-i]
+  link.href=path+'.html'
+  pic.querySelector('source').srcset=path+'390.jpg'
+  pic.querySelector('img').src=path+'1440.jpg'
+ })
+ function draw(){
+  const v=Number(slider.value)
+  slider.parentElement.style.setProperty('--cut',v+'%')
+  slider.setAttribute('aria-valuetext',v+'% A, '+(100-v)+'% B')
+  controls.forEach((b,i)=>b.setAttribute('aria-pressed',String([100,50,0][i]===v)))
+ }
+ controls.forEach((b,i)=>b.onclick=()=>{slider.value=[100,50,0][i];draw();slider.dispatchEvent(new Event('change'))})
+ slider.oninput=draw;draw()
+ reveal.onclick=()=>{
+  answer.hidden=!answer.hidden
+  reveal.setAttribute('aria-expanded',String(!answer.hidden))
+  reveal.textContent=answer.hidden?'Reveal which used Forma':'Hide result'
+  const a=flip?'A':'B', b=flip?'B':'A'
+  answer.querySelector('h3').textContent=a+' used Forma. '+b+' used the rough note.'
+  root.querySelectorAll('.splitLinks a').forEach((el,i)=>el.textContent=(answer.hidden?'Open '+('AB'[i]):'AB'[i]+(order[i]==='east'?' · With Forma':' · Without Forma'))+' ↗')
+ }
 })()
 </script>
 <aside id="obscura" aria-labelledby="obscura-title">
@@ -388,13 +426,29 @@ slider.addEventListener('input',draw)
 <h2 id="obscura-title">Obscura</h2>
 <div class="obIntro">I used Forma to brief my architectural photography template. I wanted a place to wander through the photographs and a quick way to find one again.</div>
 <blockquote>“Use the visual language of a printed photographic index. Let the moving archive occupy the whole first screen.”</blockquote>
-<div class="obRow"><span>From the Forma brief</span><div role="group" aria-label="Obscura gallery preview"><button type="button" aria-pressed="true">Field</button><button type="button" aria-pressed="false">List</button></div></div>
+<div class="obRow"><button type="button" id="obRead" aria-haspopup="dialog">View full prompt ↗</button></div>
+<dialog id="obDialog" aria-labelledby="obTitle"><div><strong id="obTitle">Obscura · Framer</strong><button id="obCopy">Copy</button><button id="obClose" aria-label="Close prompt">✕</button></div><pre tabindex="0">Build Obscura in Framer on Main as a photography template for architectural photographers, editors and small practices. Preserve DepthGallery’s spatial Field, List transition, nearest-image browsing and second-click notes. Use the existing Obscura photographs as credited demonstration work. Keep ordinary page content, shared navigation, typography and forms editable on Canvas.
+
+Use the visual language of a printed photographic index. Let the moving archive occupy the whole first screen. Pin a tightly set wordmark and a small vermilion registration mark opposite a restrained, translucent menu. Keep the thin orange brackets and soft 80 px edge masks. Use an ink-on-paper grotesque, offset by small monospaced figure labels. Preserve space around the photos. Motion should describe a change of position and stop under reduced motion.
+
+Give About and Contact full-viewport native routes with a shared fixed header and a short page transition. In About, contrast a large, tightly tracked heading and a first-person studio note with an uninterrupted architectural print and its caption. Include an obvious route to commissions. In Contact, align the invitation and a small photographic detail with a ruled form using native labels, required inputs and a submit component with visible states. Stack the two columns at phone widths. Provide a useful missing-page route back to Work.
+
+Bind the archive to a Photographs collection. Give the owner control of titles, ordering, images, credit and notes. Keep the stage separate from the repeated source items. The site should remember where a visitor was in Work when moving between routes. Plan for no photographs, long titles, keyboard use and motion sensitivity.
+
+Check desktop, tablet and phone layouts in Framer. Verify the form without sending an enquiry, add a photograph without editing the layout, and test navigation at narrow widths. Deliver a private design system and buyer notes. Leave the destination unset for the buyer. Do not publish, branch, create a remix or submit the project.</pre></dialog>
+<video id="obFilm" controls playsinline muted preload="none" poster="study/field/field.jpg" width="1280" height="760" aria-label="Silent Obscura demo. Pan through photographs, switch to the numbered list and return to the field." src="study/space/obscura.mp4"></video>
+<details id="obViews"><summary>Explore stills</summary>
+<div class="obRow"><span>Gallery preview</span><div role="group" aria-label="Obscura gallery preview"><button type="button" aria-pressed="true">Field</button><button type="button" aria-pressed="false">List</button></div></div>
 <a id="obFull" href="study/field/field.jpg" target="_blank" rel="noopener"><img width="1440" height="860" loading="lazy" src="study/field/field.jpg" alt="Open full-size preview of Obscura’s spatial photo field"></a>
-<div class="obRow">Obscura gallery demo <a href="https://github.com/riccardofala/forma/blob/codex/docs/study/field/credits.md">Photo credits ↗</a></div>
+</details><div class="obRow">Obscura gallery demo <a href="https://github.com/riccardofala/forma/blob/codex/docs/study/field/credits.md">Photo credits ↗</a></div>
 </aside>
 <script>
 ;(()=>{
- const link=document.querySelector('#obFull'), img=link.querySelector('img'),buttons=document.querySelectorAll('#obscura button')
+ const dialog=document.getElementById('obDialog'),copy=document.getElementById('obCopy')
+ document.getElementById('obRead').onclick=()=>{document.getElementById('obFilm').pause();copy.textContent='Copy';dialog.showModal();dialog.querySelector('pre').scrollTop=0}
+ document.getElementById('obClose').onclick=()=>dialog.close()
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(dialog.querySelector('pre').textContent);copy.textContent='Copied'}catch{getSelection().selectAllChildren(dialog.querySelector('pre'));copy.textContent='Selected'}}
+ const link=document.querySelector('#obFull'), img=link.querySelector('img'),buttons=document.querySelectorAll('#obViews button')
  buttons.forEach((button,i)=>button.onclick=()=>{
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(button===b)))
   link.href=img.src='study/field/'+(i?'list':'field')+'.jpg'
@@ -881,7 +935,7 @@ surface.ontouchend=e=>{
     if (!el || !event.isTrusted) return
     if (el.matches('a')) {
       const area = el.closest('header') ? 'navigation' : el.closest('#install') ? 'install' : 'hero'
-      if (el.closest('.splitLinks')) count('Portfolio opened',{version:el.textContent.includes('Without')?'without':'with'})
+      if (el.closest('.splitLinks')) count('Portfolio opened',{position:el===el.parentNode.firstElementChild?'A':'B'})
       if (el.getAttribute('href') === '#install') count('Installation opened')
       if (el.hostname === 'rfstudio7.gumroad.com') count('Gumroad click', {area})
       if (el.hostname === 'github.com') count('GitHub click', {area, target:el.pathname.includes('/issues')?'issue':'repository'})

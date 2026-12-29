@@ -60,9 +60,17 @@ Found a rough note that Forma misunderstood? [Open an issue](https://github.com/
 
 Have a fix? Edit [the skill](forma/SKILL.md) and open a pull request. Include a before and after prompt from the same note, and tell us what you tested in Codex or Claude Code. If the change affects the defaults, check that it still works with a fresh preferences file.
 
+## Blind architecture comparison
+
+[Compare both live designs before revealing the order](https://riccardofala.github.io/forma/#compare-builds). Each page load assigns A and B at random. Open either site to explore the galleries.
+
+Claude Sonnet 5.5 built both homepages in separate tool-free sessions with the same [instructions](docs/study/space/conditions.txt) and eight photographs. One session received the [rough note](docs/study/space/note.txt). The other received the [brief](docs/study/space/brief.txt) generated from that note and the shared constraints using Forma’s published instructions and preferences. After a timeout, both build sessions were restarted with the same request for compact code. The brief was generated before that length request. This is one pair of outputs. Results vary.
+
+[Obscura](https://riccardofala.github.io/forma/#obscura) is a separate gallery demonstration with its own prompt and silent video.
+
 ## First Light comparison
 
-[Drag the divider](https://riccardofala.github.io/forma/#compare-builds) or open [the direct version](https://riccardofala.github.io/forma/study/field/before.html) and [the Forma version](https://riccardofala.github.io/forma/study/field/after.html) separately.
+Open [the direct version](https://riccardofala.github.io/forma/study/field/before.html) and [the Forma version](https://riccardofala.github.io/forma/study/field/after.html) separately.
 
 Both builds used Claude Sonnet 5.5 in isolated, tool-free sessions. The same [HTML requirements and four assets](docs/study/field/conditions.txt) were supplied to both. One received the [original note](docs/study/field/note.txt), the other the [expanded brief](docs/study/field/brief.txt) generated using the published skill instructions and preferences plus those project constraints. An earlier development brief suggested eight plates, so we revised the inventory guidance before the final run. The builds were captured with reduced motion at the same viewport sizes. Model outputs vary. This pair illustrates different choices and cannot establish which approach wins in general.
 
