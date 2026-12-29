@@ -363,6 +363,17 @@ footer{flex-wrap:wrap;gap:12px}
 #gallery button:focus-visible{outline:2px solid white;outline-offset:3px}
 #prev svg,#earlier svg{transform:rotate(180deg)}
 @media(max-width:600px){#gallery .caption{font-size:14px}#gallery .bar{gap:8px}}
+.formaBadge{display:inline-block;background:#4232ff;color:#fff;font:600 15px/1.3 "Mozilla Text",sans-serif;letter-spacing:normal;padding:4px 12px;border-radius:50px;vertical-align:middle}
+@media(prefers-reduced-motion:no-preference){
+ :is(#gallery,#blindViewer)[open]{animation:none;transition:opacity .3s ease,transform .38s cubic-bezier(.2,.75,.25,1)}
+ :is(#gallery,#blindViewer)[open]::backdrop{transition:opacity .3s ease}
+ :is(#gallery,#blindViewer).leaving{opacity:0;transform:translateY(5px) scale(.992);transition-duration:.21s}
+ :is(#gallery,#blindViewer).leaving::backdrop{opacity:0;transition-duration:.21s}
+ @starting-style{
+  :is(#gallery,#blindViewer)[open]{opacity:0;transform:translateY(9px) scale(.986)}
+  :is(#gallery,#blindViewer)[open]::backdrop{opacity:0}
+ }
+}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top" aria-label="Forma"><svg aria-hidden="true" viewBox="14 0 124 62"><text x="76" y="42" text-anchor="middle" style="font:500 49px Caveat,cursive;letter-spacing:0;text-transform:none" textLength="118" lengthAdjust="spacingAndGlyphs" fill="white">forma</text></svg></a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">Open source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
@@ -440,6 +451,18 @@ footer{flex-wrap:wrap;gap:12px}
 </div>
 </aside>
 <script>
+function bindViewerClose(dialog,buttonId){
+ async function closeViewer(){
+  if(!dialog.open || dialog.classList.contains('leaving')) return
+  dialog.classList.add('leaving')
+  const animations=dialog.getAnimations().filter(a=>a.transitionProperty==='opacity')
+  await Promise.allSettled(animations.map(a=>a.finished))
+  dialog.close()
+  dialog.classList.remove('leaving')
+ }
+ document.getElementById(buttonId).onclick=closeViewer
+ dialog.addEventListener('cancel',event=>{event.preventDefault();closeViewer()})
+}
 ;(()=>{
  const root=document.querySelector('#compare-builds'), slider=root.querySelector('input'), controls=root.querySelectorAll('.compareTools button'), reveal=root.querySelector('#revealStudy'), answer=root.querySelector('#studyAnswer')
  const flip=Math.random()<.5, order=flip?['east','west']:['west','east']
@@ -462,7 +485,7 @@ footer{flex-wrap:wrap;gap:12px}
   tab.onclick=()=>showSite(i)
   tab.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();showSite(1-i)}}
  })
- viewer.querySelector('#blindClose').onclick=()=>viewer.close()
+ bindViewerClose(viewer,'blindClose')
  viewer.onclose=()=>sites.replaceChildren()
  root.querySelectorAll('.splitLinks button').forEach((link,i)=>{
   const path='study/hall/'+order[i], pic=root.querySelectorAll('picture')[1-i]
@@ -883,7 +906,14 @@ function slide(i){
  const [id,name,method,words,note]=study[current]
  el('count').textContent='Website '+String(current+1).padStart(2,'0')+' / 12'
  el('siteName').textContent=name
- el('sourceName').textContent=method+' · '+words+' words'
+ function methodLabel(){
+  if(method!=='Forma')return method
+  const badge=document.createElement('span')
+  badge.className='formaBadge'
+  badge.textContent=method
+  return badge
+ }
+ el('sourceName').replaceChildren(methodLabel(),' · '+words+' words')
  el('observation').textContent=note
  el('enlarge').setAttribute('aria-label','View '+name+' larger, website '+(current+1)+' of 12')
  const preview=el('preview')
@@ -892,7 +922,7 @@ function slide(i){
  preview.src='study/'+id+'.jpg'
  el('position').textContent=el('count').textContent
  el('studyName').textContent=name
- el('round').textContent='Round '+id[0]+' · '+id[1]+' · '+method+' · '+words+' words'
+ el('round').replaceChildren('Round '+id[0]+' · '+id[1]+' · ',methodLabel(),' · '+words+' words')
  el('verdict').textContent=note
  el('shot').alt=name+' homepage. '+note
  el('shot').src='study/'+id+'.jpg'
@@ -906,7 +936,7 @@ el('later').onclick=()=>slide(current+1)
 document.querySelector('.reel').onkeydown=event=>{
  if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();slide(current+(event.key==='ArrowLeft'?-1:1))}
 }
-el('dismiss').onclick=()=>gallery.close()
+bindViewerClose(gallery,'dismiss')
 el('prev').onclick=()=>slide(current-1)
 el('next').onclick=()=>slide(current+1)
 gallery.onkeydown=event=>{
