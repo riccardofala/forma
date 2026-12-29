@@ -389,8 +389,8 @@ footer{flex-wrap:wrap;gap:12px}
 <button id="revealStudy" aria-expanded="false" aria-controls="studyAnswer">Reveal which used Forma</button>
 <div id="studyAnswer" hidden>
 <h3 aria-live="polite"></h3>
-<p>I gave Claude Sonnet 5.5 the same eight photos and build requirements in two fresh sessions. One got the note above. The other got a brief written by Forma from that note. These are the two actual HTML builds. The order is random each time you load this page.</p>
-<div class="materials"><a href="study/space/brief.txt" target="_blank" rel="noopener">Read the Forma brief ↗</a><a href="study/space/conditions.txt" target="_blank" rel="noopener">Shared instructions ↗</a></div>
+<p>Both started with the same note in Claude Sonnet 5.5. The original used eight photos. For the Forma version I asked for a larger exhibition with 20 photos, a project index and fixed navigation. I then centred the opening photograph by hand. The extra direction and edits also shaped the result.</p>
+<div class="materials"><a href="study/hall/brief.txt" target="_blank" rel="noopener">Read the Forma brief ↗</a><a href="study/hall/original.txt" target="_blank" rel="noopener">Original instructions ↗</a><a href="study/hall/conditions.txt" target="_blank" rel="noopener">Expanded instructions ↗</a><a href="https://github.com/riccardofala/forma/blob/codex/docs/study/hall/credits.md" target="_blank" rel="noopener">Photo credits ↗</a></div>
 </div>
 </aside>
 <script>
@@ -398,7 +398,7 @@ footer{flex-wrap:wrap;gap:12px}
  const root=document.querySelector('#compare-builds'), slider=root.querySelector('input'), controls=root.querySelectorAll('.compareTools button'), reveal=root.querySelector('#revealStudy'), answer=root.querySelector('#studyAnswer')
  const flip=Math.random()<.5, order=flip?['east','west']:['west','east']
  root.querySelectorAll('.splitLinks a').forEach((link,i)=>{
-  const path='study/space/'+order[i], pic=root.querySelectorAll('picture')[1-i]
+  const path='study/hall/'+order[i], pic=root.querySelectorAll('picture')[1-i]
   link.href=path+'.html'
   pic.querySelector('source').srcset=path+'390.jpg'
   pic.querySelector('img').src=path+'1440.jpg'

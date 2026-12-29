@@ -64,7 +64,7 @@ Have a fix? Edit [the skill](forma/SKILL.md) and open a pull request. Include a 
 
 [Compare both live designs before revealing the order](https://riccardofala.github.io/forma/#compare-builds). Each page load assigns A and B at random. Open either site to explore the galleries.
 
-Claude Sonnet 5.5 built both homepages in separate tool-free sessions with the same [instructions](docs/study/space/conditions.txt) and eight photographs. One session received the [rough note](docs/study/space/note.txt). The other received the [brief](docs/study/space/brief.txt) generated from that note and the shared constraints using Forma’s published instructions and preferences. After a timeout, both build sessions were restarted with the same request for compact code. The brief was generated before that length request. This is one pair of outputs. Results vary.
+Both Offset Office homepages started with [the same note](docs/study/hall/note.txt) in separate Claude Sonnet 5.5 sessions. The [original instructions](docs/study/hall/original.txt) supplied eight photographs. The [expanded direction](docs/study/hall/conditions.txt) supplied 20 photographs and requested fixed navigation, an index and a viewer. Forma generated the [full brief](docs/study/hall/brief.txt). I then adjusted the opening composition and scroll transition by hand to centre the first photograph. The comparison shows two design approaches. The differences in scope and editing mean it cannot isolate the effect of Forma alone. [Photo credits](docs/study/hall/credits.md).
 
 [Obscura](https://riccardofala.github.io/forma/#obscura) is a separate gallery demonstration with its own prompt and silent video.
 

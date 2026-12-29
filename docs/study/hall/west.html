@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Offset Office | Architectural photography</title><meta name=description content="Offset Office, architectural photography."><style>
+*{box-sizing:border-box}:root{--k:1}
+body{margin:0;height:900vh;background:radial-gradient(#f6f4f0,#d5d1c9) fixed;color:#161616;font:16px/1.5 ui-sans-serif,system-ui,sans-serif}
+#s{position:fixed;inset:0;perspective:900px;overflow:hidden}
+#w{position:absolute;inset:0;transform-style:preserve-3d}
+.i{position:absolute;left:50%;top:50%;margin:0;transform:translate3d(calc(var(--x,0)*var(--k)*1vw - 50%),calc(var(--y,0)*1vh - 50%),calc(var(--z)*-1px))}
+.p{width:min(44vw,34vh)}.l{width:min(66vw,52vh)}.q{width:min(52vw,40vh)}
+img{width:100%;display:block;box-shadow:0 40px 60px -30px #0006;animation:f 7s ease-in-out infinite alternate}
+figure:nth-of-type(even) img{animation-duration:9s}
+@keyframes f{to{transform:translateY(-14px)}}
+figure{cursor:pointer}
+figcaption,header,footer{font:11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+figcaption{position:absolute;top:100%;margin-top:18px;white-space:nowrap}
+.t{width:min(86vw,900px);text-align:center}
+h1,h2{margin:0;font-weight:300;letter-spacing:-.04em;line-height:1;font-size:clamp(34px,8vw,120px)}
+.t p{opacity:.7}.t a{display:block;margin-top:18px;font-size:clamp(20px,4vw,48px)}
+a{color:inherit}
+header,footer{position:fixed;left:0;right:0;display:flex;justify-content:space-between;padding:20px 24px;color:#fff;mix-blend-mode:difference;z-index:2;pointer-events:none}
+header{top:0}footer{bottom:0}header a{pointer-events:auto}
+#b{position:fixed;left:0;bottom:0;height:2px;width:100%;background:#161616;transform:scaleX(0);transform-origin:0 0;z-index:2}
+@media(max-width:700px){:root{--k:.45}}
+@media(prefers-reduced-motion:reduce){img{animation:none}}
+</style>
+<header><span>Offset Office</span><a href="mailto:hello@offset.example">hello@offset.example</a></header>
+<div id=s><div id=w>
+<div class="i t" style="--z:0"><h1>Look slightly to the side.</h1><p>Architectural photography by Offset Office. Scroll to walk the room.</p></div>
+<figure class="i p" style="--x:-22;--y:-4;--z:700"><img src=1.webp alt="Open sky"></figure>
+<figure class="i l" style="--x:20;--y:6;--z:1500"><img src=2.webp alt="The timber spiral"></figure>
+<figure class="i p" style="--x:-16;--y:8;--z:2300"><img src=3.webp alt="Shadow steps"></figure>
+<figure class="i l" style="--x:18;--y:-8;--z:3100"><img src=4.webp alt="Twin silos"></figure>
+<figure class="i p" style="--x:-24;--y:-2;--z:3900"><img src=5.webp alt="White facade"></figure>
+<figure class="i q" style="--x:14;--y:10;--z:4700"><img src=6.webp alt="Between curves"></figure>
+<figure class="i p" style="--x:-14;--y:-8;--z:5500"><img src=7.webp alt="Spiral study"></figure>
+<figure class="i l" style="--x:20;--y:4;--z:6300"><img src=8.webp alt="Board marks"></figure>
+<div class="i t" style="--z:7300"><h2>Say hello.</h2><a href="mailto:hello@offset.example">hello@offset.example</a></div>
+</div></div>
+<footer><span id=h></span><span>Scroll</span></footer><i id=b></i>
+<script>
+const $=i=>document.getElementById(i),w=$('w'),h=$('h'),b=$('b'),I=[...w.children],D=7300,R=matchMedia('(prefers-reduced-motion:reduce)').matches,Z=I.map(e=>+e.style.getPropertyValue('--z')),M=()=>document.documentElement.scrollHeight-innerHeight;
+let c=0,t=0,x=0,y=0,u=0,v=0,n=0;
+const S=()=>t=Math.min(1,Math.max(0,scrollY/M()||0));
+addEventListener('scroll',S);addEventListener('resize',S);S();
+R||addEventListener('pointermove',e=>{u=e.clientX/innerWidth-.5;v=e.clientY/innerHeight-.5});
+I.forEach((e,i)=>{if(e.firstChild.alt){e.insertAdjacentHTML('beforeend',`<figcaption>0${++n} ${e.firstChild.alt}`);e.onclick=()=>scrollTo({top:(Z[i]-200)/D*M(),behavior:'smooth'})}});
+(function f(){c+=(t-c)*(R?1:.07);x+=(u-x)*.05;y+=(v-y)*.05;const g=c*D;let a,m=1e9;
+w.style.transform=`rotateX(${-y*5}deg) rotateY(${x*8}deg) translateZ(${g}px)`;
+I.forEach((e,i)=>{const r=g-Z[i],o=Math.max(0,Math.min(1,(r+2200)/900,(600-r)/400)),d=Math.abs(r+200);e.style.opacity=o;e.style.pointerEvents=o>.5?'auto':'none';if(e.firstChild.alt&&d<m){m=d;a=e}});
+h.textContent=a.lastChild.textContent+' / 08';b.style.transform=`scaleX(${c})`;requestAnimationFrame(f)})()
+</script>

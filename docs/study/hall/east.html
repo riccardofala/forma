@@ -1,0 +1,116 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Offset Office</title><style>
+:root{--p:#e8e5df;--k:#161513;--a:#c8442a}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--p);color:var(--k);font:11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:0;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit}:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+#nv{position:fixed;inset:0 0 auto;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;padding:10px 12px;pointer-events:none}
+#nv>*{pointer-events:auto;background:var(--p);padding:7px 9px;display:flex;gap:18px;align-items:center}
+#nv [aria-current]{text-decoration:underline;text-underline-offset:5px}
+#rd i{width:6px;height:6px;border-radius:50%;background:var(--a)}
+#st{position:fixed;inset:0;overflow:hidden;z-index:1}
+.w{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;display:block}
+.w:focus-visible{outline:calc(2px*var(--z,3)) solid var(--k);outline-offset:calc(3px*var(--z,3))}
+.w img{display:block;width:100%;height:100%}
+.pn{position:fixed;inset:0;z-index:3;background:var(--p);overflow:auto;padding:110px 6vw 48px;overscroll-behavior:contain}.pn:focus{outline:0}
+.pn ol{list-style:none;max-width:520px}
+.pn li button{display:flex;align-items:center;gap:22px;width:100%;padding:10px 0;border-bottom:1px solid #16151322;font-size:12px}
+.pn li button:hover,.pn li button:focus-visible{padding-left:10px}
+.th{display:none;margin-left:auto;width:34px;height:auto}
+#pv{position:fixed;right:7vw;top:50%;transform:translateY(-50%);max-width:34vw;max-height:62vh;width:auto;height:auto}
+@media(hover:none){#pv{display:none!important}.th{display:block}}
+.tx{max-width:460px;font-size:15px;line-height:1.7;letter-spacing:.02em;text-transform:none;display:grid;gap:14px}
+#vw{position:fixed;inset:0;z-index:9;background:var(--p);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:14px 16px}
+#vw>div{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#vw figure{min-height:0;display:flex;align-items:center;justify-content:center}
+#vi{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+#vw button{padding:10px 4px}
+.rm #sp{display:none}.rm #st{position:static;overflow:visible;padding:110px 4vw 12vh}
+.rm .w{position:relative;visibility:visible;width:min(var(--r),44vw);margin:0 0 9vh}
+.rm #st .w:first-child{margin-inline:auto;width:min(68vw,38vh);margin-top:max(0px,calc(50vh - 110px - min(51vw,28.5vh)))}.rm .w img{height:auto}.rm .l{margin-right:auto}.rm .r{margin-left:auto}
+</style></head><body>
+<div id=app><header id=nv><button id=hm>Offset Office</button><nav aria-label=Primary><button data-v=f aria-current=page>Field</button><button data-v=i>Index</button><button data-v=n>Info</button></nav><div id=rd><i></i><b></b></div></header>
+<main id=fl><div id=sp></div><div id=st></div></main>
+<section id=ix class=pn tabindex=-1 hidden aria-label=Index><ol></ol><img id=pv alt="" hidden></section>
+<section id=in class=pn tabindex=-1 hidden aria-label=Info><div class=tx><p><strong>Offset Office</strong><br>Architectural photography</p><p><a href="mailto:hello@offset.example">hello@offset.example</a></p><p>The sample photographs are credited in <a href="credits.md">credits.md</a>.</p></div></section></div>
+<div id=vw role=dialog aria-modal=true aria-label="Photograph viewer" hidden><div><span id=vt></span><button id=vc>Close</button></div><figure><img id=vi alt="" width=10 height=10></figure><div><button id=vp>Previous</button><button id=vn>Next</button></div></div>
+<script>(()=>{
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,0);
+const W=[["1.webp","Open sky",767,1150,1,0,0],["2.webp","The timber spiral",1150,767,1,1,1],["3.webp","Shadow steps",767,1150,0,0,0],["4.webp","Twin silos",1150,863,2,0,0],["5.webp","White facade",767,1150,1,0,2],["6.webp","Between curves",1150,1140,2,0,4],["7.webp","Spiral study",863,1150,0,0,2],["8.webp","Board marks",1150,767,0,1,1],["9.webp","Grass house",767,1150,2,1,1],["10.webp","Inner turn",920,1150,3,0,2],["11.webp","Monument",767,1150,0,0,4],["12.webp","Tree line",863,1150,3,0,3],["13.webp","Brick red",986,1150,3,0,1],["14.webp","Blue hour",762,1150,2,0,3],["15.webp","House on the hill",1150,920,3,0,0],["16.webp","Half circle",1150,767,0,2,3],["17.webp","Brickwork",767,1150,3,0,4],["18.webp","Amber ceiling",1150,767,2,2,2],["19.webp","Reflection",767,1150,1,0,4],["20.webp","Timber rhythm",1150,767,1,1,3]];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,st=$('#st'),sp=$('#sp'),rb=$('#rd b'),fl=$('#fl'),app=$('#app'),vw=$('#vw'),vi=$('#vi'),pv=$('#pv'),ix=$('#ix'),inf=$('#in'),
+LN=[[-1,0],[1,1],[1,0],[-1,1]],CP=[.52,.46,.52,.46];
+let C,k,Wd,Ht,P=0,cur=-1,tk=0,view='f',sy=0,lf=null,vo=null,vn=0,O=[];
+const els=W.map((w,i)=>{const e=document.createElement('button');e.className='w';e.innerHTML=`<img src=${w[0]} alt="${w[1]}" width=${w[2]} height=${w[3]} decoding=async loading=${i<6?'eager':'lazy'}>`;e.onclick=()=>ov(i,e);st.append(e);return e});
+const setR=b=>{if(b>=0)rb.textContent=pad(b+1)+' / 20 '+W[b][1]};
+function lay(){
+Wd=innerWidth;Ht=innerHeight;const m=Wd<1180;
+k=m?Math.min(2,Math.max(1,Math.min(Wd/390,Ht/700))):Math.min(1.7,Math.max(.93,Math.min(Wd/1440,Ht/900)));
+C=m?{R:5.4,X:9,L:98,G:6,E:4,d:1,ph:[.54,.1,.34,.22],T:4.25,U:1.1,y:.4}:{R:5.6,X:126,L:162,G:9,E:7,d:.5,ph:[.58,.47,.53,.5],T:2.1,U:2.2,y:.47};
+C.D=Math.max(0,(Wd/2+8)/(C.X*k*C.R)-1);
+sp.style.height=Ht*(1.7+C.T*C.U)+'px';
+W.forEach((w,i)=>{const a=w[2]/w[3],L=C.L*k*(a>=1?.92:1),o=O[i]={w:a>=1?L:L*a,h:a>=1?L/a:L};els[i].style.width=o.w*C.R+'px';els[i].style.height=o.h*C.R+'px'})}
+function uu(i,p){const w=W[i],l=w[4],u=p+C.ph[l]-w[6]*C.d;return w[6]==4?Math.min(u,CP[l]):u}
+function near(p){let b=-1,m=-1;W.forEach((w,i)=>{const u=uu(i,p);if(u>=0&&u<.93&&u>m){m=u;b=i}});return b}
+function draw(){
+const q=Math.max(0,1-scrollY/(.7*Ht)),mix=q*q*(3-2*q),heroH=Math.min(Ht*.56,Wd*.71),heroW=heroH*O[0].w/O[0].h;
+const ae=document.activeElement,vx=Wd/2,vy=Ht*C.y;
+W.forEach((w,i)=>{const e=els[i],u=uu(i,P),v=u>=0&&u<1;
+if(v!==e._v){e.style.visibility=v?'visible':'hidden';e._v=v}
+if(!v)return;
+const[sg,up]=LN[w[4]],s=C.R**u,f=1+C.D*u**6,g=(C.G+w[5]*C.E)*k*s,o=O[i],ww=o.w*s,hh=o.h*s,
+x=sg>0?vx+C.X*k*s*f:vx-C.X*k*s*f-ww,y=up?vy-g-hh:vy+g;
+let X=x,Y=y,S=s;
+if(mix){
+ const gap=Math.min(48,Wd*.045),room=vx-heroW/2-gap,small=Wd<780;
+ const w0=i===0?heroW:Math.min(ww,room*.70,Ht*.265*ww/hh);
+ const h0=w0*hh/ww;
+ const x0=i===0?vx-heroW/2:sg<0?room-w0-(room-w0)*.52:Wd-room+(room-w0)*.52;
+ const y0=i===0?(Ht-heroH)/2:Ht*(up?.32:.68)-h0/2;
+ X+=(x0-x)*mix;Y+=(y0-y)*mix;S+=(w0/o.w-s)*mix;
+ if(!i){C.edge=Y+S*o.h;C.right=X+S*o.w}
+ if(sg>0&&!up)Y=Math.max(Y,C.edge+12-Math.max(0,X-C.right-10)*3);
+
+}
+e.style.transform=`translate(${X}px,${Y}px) scale(${S/C.R})`;e.style.opacity=Math.min(1,u/.06)*(w[6]?Math.max(0,1-45*mix):1);
+if(e==ae)e.style.setProperty('--z',C.R/s)});
+const b=mix>.5?0:near(P);if(b!=cur)setR(cur=b)}
+const fr=()=>{P=Math.min(C.T,Math.max(0,scrollY/Ht-.7)/C.U);draw()};
+function rmn(){let b=0,m=1e9;els.forEach((e,i)=>{const r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<m){m=d;b=i}});setR(b)}
+function jump(i){
+if(RM){els[i].scrollIntoView({block:'center'});els[i].focus({preventScroll:true});rmn();return}
+const l=W[i][4],p0=Math.min(C.T,Math.max(0,(LN[l][1]?.4:.55)-C.ph[l]+W[i][6]*C.d));let p=p0;
+for(let d=1;near(p)!=i&&d<40;d++)p=Math.min(C.T,Math.max(0,p0+(d%2?1:-1)*(d+1>>1)*.02));
+if(near(p)!=i)p=p0;
+scrollTo(0,i===0?0:(.7+p*C.U)*Ht);fr();els[i].focus({preventScroll:true})}
+const lk=()=>document.documentElement.style.overflow=(view!='f'||!vw.hidden)?'hidden':'';
+function go(v){
+if(v==view)return;
+if(view=='f'){sy=scrollY;lf=document.activeElement}
+view=v;ix.hidden=v!='i';inf.hidden=v!='n';fl.inert=v!='f';lk();
+document.querySelectorAll('[data-v]').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+if(v=='f'){scrollTo(0,sy);if(lf&&lf!=document.body&&lf.isConnected)lf.focus({preventScroll:true})}
+else(v=='i'?ix:inf).focus()}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function sv(n){vn=(n+20)%20;const w=W[vn];vi.src=w[0];vi.width=w[2];vi.height=w[3];vi.alt=w[1];$('#vt').textContent=pad(vn+1)+' / 20 '+w[1]}
+function ov(i,e){vo=e;sv(i);vw.hidden=false;app.inert=true;lk();$('#vc').focus()}
+function cv(){vw.hidden=true;app.inert=false;lk();if(vo)vo.focus({preventScroll:true})}
+$('#vc').onclick=cv;$('#vp').onclick=()=>sv(vn-1);$('#vn').onclick=()=>sv(vn+1);
+$('#hm').onclick=()=>{if(!vw.hidden)cv();go('f');scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+addEventListener('keydown',e=>{if(vw.hidden)return;
+if(e.key=='Escape')cv();else if(e.key=='ArrowLeft')sv(vn-1);else if(e.key=='ArrowRight')sv(vn+1);
+else if(e.key=='Tab'){const b=[...vw.querySelectorAll('button')],f=b[0],l=b[b.length-1],a=document.activeElement;
+if(!vw.contains(a)||e.shiftKey&&a==f||!e.shiftKey&&a==l){e.preventDefault();(e.shiftKey?l:f).focus()}}});
+let tx=0;vw.ontouchstart=e=>tx=e.touches[0].clientX;
+vw.ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)sv(vn+(d<0?1:-1))};
+const ol=$('#ix ol');
+W.forEach((w,i)=>{const li=document.createElement('li'),b=document.createElement('button');
+b.innerHTML=`<span>${pad(i+1)}</span>${w[1]}<img class=th src=${w[0]} alt="" width=${w[2]} height=${w[3]} loading=lazy>`;
+const sh=()=>{pv.src=w[0];pv.width=w[2];pv.height=w[3];pv.hidden=false};
+b.onmouseenter=b.onfocus=sh;b.onclick=()=>{go('f');jump(i)};li.append(b);ol.append(li)});
+ol.onmouseleave=ol.onfocusout=()=>pv.hidden=true;
+if(RM){document.body.classList.add('rm');els.forEach((e,i)=>{e.classList.add(i%2?'r':'l');e.style.setProperty('--r',[300,420,240,360,280,460,320][i%7]+'px')});
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;rmn()})}},{passive:true});rmn()}
+else{lay();fr();
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;fr()})}},{passive:true});
+addEventListener('resize',()=>{if(innerWidth==Wd&&Math.abs(innerHeight-Ht)<140)return;const f=scrollY/Ht;lay();scrollTo(0,f*Ht);fr()})}
+})()</script></body></html>
