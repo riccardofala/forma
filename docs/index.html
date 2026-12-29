@@ -323,7 +323,9 @@ footer{flex-wrap:wrap;gap:12px}
 @media(max-width:450px){.compareTools button{padding:11px 15px;font-size:14px}.splitLinks{font-size:14px;gap:6px}#obDialog strong{font-size:14px}}
 </style><style>
 #results{font-size:clamp(38px,5.1vw,76px);text-wrap:balance}
-#gallery,#blindViewer{background:transparent;color:#faf9f5;--inset:0px;width:80vw;height:80dvh;max-height:80dvh}
+#gallery,#blindViewer{background:transparent;color:#faf9f5;--inset:5.5vw;width:91vw;height:90dvh;max-height:90dvh}
+#liveSites{margin-inline:var(--inset)}
+@media(max-width:760px){#blindViewer{--inset:0px}}
 #gallery::backdrop,#blindViewer::backdrop{background:rgb(6 6 10/.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 #blindViewer .bar{flex:none;gap:8px;padding:0 0 14px}
 #blindViewer .bar button{display:grid;place-items:center;background:transparent;color:white;border:1px solid #aaa;font:500 16px "Mozilla Text",sans-serif;cursor:pointer}
@@ -339,12 +341,21 @@ footer{flex-wrap:wrap;gap:12px}
 #gallery .bar{padding:0 0 14px;gap:10px;flex:none}
 #gallery .caption{padding:18px 0 0;flex:none;font:400 16px/1.45 "Mozilla Text",sans-serif}
 #gallery #verdict{font:inherit;letter-spacing:normal;color:#d4d3d0;margin:6px 0 0}
-#gallery #frame{margin:0 var(--inset);flex:1 1 auto;min-height:90px;max-height:none;background:transparent;border-radius:0;box-shadow:none}
+#gallery #shot{flex:none;margin-block:auto}
+#gallery #frame{display:flex;flex-direction:column;margin:0 var(--inset);flex:1 1 auto;min-height:90px;max-height:none;background:transparent;border-radius:0;box-shadow:none}
 
 #gallery #project{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;font:600 clamp(22px,2vw,32px)/1.12 "Mozilla Headline",sans-serif;letter-spacing:-.035em}
 #gallery #round{font:500 14px/1.4 "Mozilla Text",sans-serif;letter-spacing:0;color:#deddd8}
 #gallery #verdict{max-width:80ch}
 @media(max-width:760px){#gallery{--inset:0px;width:95vw;height:auto;max-height:90dvh}#gallery .caption{padding-block:14px}#gallery #round{font-size:13px;width:100%}}
+@media(min-width:761px){
+ #gallery .bar,#blindViewer .bar{padding-bottom:clamp(16px,3dvh,48px)}
+ #gallery .caption{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:end;padding-top:clamp(16px,3dvh,48px)}
+ #gallery .caption #project{display:contents}
+ #gallery #studyName{grid-column:1/-1}
+ #gallery #round{grid-column:2;grid-row:2;text-align:right}
+ #gallery .caption #verdict{grid-column:1;grid-row:2;margin:0}
+}
 @media(max-height:500px){#gallery{height:96dvh;max-height:96dvh}#gallery .caption,#gallery .bar{padding-block:6px}}
 #gallery #position,#count{font:500 15px/1.3 "Mozilla Text",sans-serif;font-variant-numeric:tabular-nums}
 #gallery .bar button,.reelControls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #99978d;background:transparent;color:inherit;border-radius:50%}
