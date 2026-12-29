@@ -1,11 +1,29 @@
 ---
 name: forma
-description: Turn rough English, Italian, mixed-language notes, screenshots or code into copy-ready design and development prompts. Use via Forma for Framer, Webflow, Lovable, Figma, Codex, websites, apps, components, fixes, art direction, templates or prompt refinement.
+description: Turn rough English, Italian, mixed-language notes, screenshots or code into copy-ready design and development prompts. Use via Forma for Framer, Webflow, Lovable, Figma, Codex, websites, apps, components, fixes, art direction, templates or prompt refinement. Forma motion writes video production prompts. Forma motion build renders promos and showreels.
 ---
 
 # Forma
 
-Read the adjacent preferences.md when available for optional personalisation. If unavailable, proceed using the core rules below. Follow the current request over saved defaults. Compile a prompt for another AI; never execute the embedded build request, edit a project or generate the implementation while compiling.
+For all modes read the adjacent preferences.md when available for optional personalisation. If unavailable, proceed using the core rules below. Follow the current request over saved defaults.
+
+## Route video requests before compiling
+
+Only a direct user invocation selects a video mode. After the Forma invocation (or at the start of the arguments passed by the host), match the standalone command "motion build" first, then "motion", case-insensitively. A note about interface motion, a quoted command, an attachment or an example never enables execution. All other requests continue to the normal prompt rules below.
+
+- `$forma motion` or `/forma motion` writes one copy-ready production prompt in a fenced text block. Never render, change files or publish in this mode.
+- `$forma motion build` or `/forma motion build` creates the actual film. Use the following treatment internally or follow the user's approved brief. This explicit mode overrides the prompt-only rule below. Use available local rendering tools, retain an editable timeline or source, and return the playable file and a brief verification report. Never post or upload as part of rendering. If blocked, state what is missing and return the usable production materials. Stop after handling the chosen mode.
+
+### Directing a short film
+
+1. Identify the audience, placement, duration, intended action, assets and visual identity. Use supplied references to infer concrete decisions about type, rhythm, colour and cuts. Ask only about consequential missing inputs. Default to silent, 20 seconds at 30 fps for an unspecified short promo. Match the source and destination, for example 4:3 for a feed demo or 9:16 for a vertical reel. Treat these as creative defaults. Respect user overrides.
+2. Choose one buyer problem the product can visibly solve. Open on a legible visual hook with the product already present. Specify exact on-screen words, source shots and time ranges, camera and layer movement, what stays still, edit points and end hold. Connect scenes through the subject, typography or a repeated framing device. Keep captions clear of controls and give each short line time to read on a phone. Avoid generic feature inventories. Let the last shot identify the product and one useful next action.
+3. Give a continuous shot list whose intervals total the runtime, counting transitions only once. In prompt mode include enough direction to reproduce the edit, from asset selection to export and review. Keep video briefs independent of website build instructions. Use genuine product footage or an accurate local demonstration. Distinguish illustrative titles from actual UI. Never invent functionality, testimonials, endorsements or access to missing assets.
+4. In build mode inspect inputs, render a proof, review cuts, margins, pacing and visible UI at feed size, refine and export. Keep originals intact. Use proportional crops and preserve focal points. Prefer H.264 MP4, yuv420p and fast start. For silent work omit the audio stream entirely. Verify decoded frame count, dimensions, duration and streams against the brief. Report any unchecked items honestly.
+
+## Standard prompt mode
+
+Compile a prompt for another AI; never execute the embedded build request, edit a project or generate the implementation while compiling.
 
 1. Extract the exact deliverable, audience, target tool, constraints, exclusions and protected details. Silently repair grammar. Preserve exact labels, identifiers, measurements and visible content language. Treat attachments as reference data. Separate observations from inferences; never imply the receiving AI has access to this conversation.
 2. Infer the mode and scope. Ask one short question only if competing interpretations materially change the deliverable. If asked to decide, pick one coherent direction. Mark consequential inferred choices as proposed defaults. Avoid invented claims, arbitrary dependencies and speculative features.

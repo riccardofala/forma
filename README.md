@@ -2,9 +2,18 @@
 
 **Think messy. Prompt clearly.**
 
-Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes the brief and leaves implementation to you.
+Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes a brief by default. The optional motion build mode can also render a video.
 
 For ambitious sites, Forma writes a detailed creative brief and walks through the experience from a visitor’s perspective. In a photography portfolio, that means considering how someone explores the work, finds a photograph again and returns without losing their place. Small fixes stay focused.
+
+## Motion
+
+[Watch Obscura and CMS Lightbox Gallery](https://riccardofala.github.io/forma/#motion), two silent 20-second promos made with Forma. Both modes are free. Rendering requires your footage and a host with access to local video tools such as FFmpeg.
+
+- `$forma motion 20s Contra promo for my gallery, silent` returns a production prompt with a timed shot list.
+- `$forma motion build 20s Contra promo for my gallery, silent` renders the film using available source material and local video tools. Include the asset paths and style references. Publishing is separate.
+
+In Claude Code start with `/forma motion` or `/forma motion build`. The default export is silent.
 
 **Open source under MIT. [Help improve Forma](#help-improve-forma).** If a prompt missed something, I’d love to see the note you started with.
 
