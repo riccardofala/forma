@@ -323,17 +323,28 @@ footer{flex-wrap:wrap;gap:12px}
 @media(max-width:450px){.compareTools button{padding:11px 15px;font-size:14px}.splitLinks{font-size:14px;gap:6px}#obDialog strong{font-size:14px}}
 </style><style>
 #results{font-size:clamp(38px,5.1vw,76px);text-wrap:balance}
-#gallery{background:#242426;color:#faf9f5;border-radius:16px;--inset:clamp(16px,2vw,34px);width:80vw;height:80dvh;max-height:80dvh}
-#gallery::backdrop{background:#000a}
-#gallery .bar{padding:12px var(--inset);gap:10px;flex:none}
-#gallery .caption{padding:18px var(--inset) 22px;flex:none;font:400 16px/1.45 "Mozilla Text",sans-serif}
+#gallery,#blindViewer{background:transparent;color:#faf9f5;--inset:0px;width:80vw;height:80dvh;max-height:80dvh}
+#gallery::backdrop,#blindViewer::backdrop{background:rgb(6 6 10/.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#blindViewer .bar{flex:none;gap:8px;padding:0 0 14px}
+#blindViewer .bar button{display:grid;place-items:center;background:transparent;color:white;border:1px solid #aaa;font:500 16px "Mozilla Text",sans-serif;cursor:pointer}
+#blindViewer .bar button[aria-pressed=true],#blindViewer .bar button:hover{background:#4232ff;border-color:#4232ff}
+#blindViewer .bar button:focus-visible{outline:2px solid white;outline-offset:3px}
+#blindClose{margin-left:auto}
+#liveSites{position:relative;flex:1;min-height:0}
+#liveSites iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#edece7}
+#liveSites iframe[inert]{visibility:hidden}
+.splitLinks button{background:none;border:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
+.splitLinks button:hover{color:#4232ff}
+@media(max-width:760px){#blindViewer{width:95vw;height:90dvh;max-height:90dvh}}
+#gallery .bar{padding:0 0 14px;gap:10px;flex:none}
+#gallery .caption{padding:18px 0 0;flex:none;font:400 16px/1.45 "Mozilla Text",sans-serif}
 #gallery #verdict{font:inherit;letter-spacing:normal;color:#d4d3d0;margin:6px 0 0}
-#gallery #frame{margin:0 var(--inset);flex:1 1 auto;min-height:90px;max-height:none;background:#f5f4ef;border-radius:9px;box-shadow:0 0 0 1px #ffffff38}
-#frame:before{content:"";display:block;position:sticky;top:0;height:25px;background:radial-gradient(circle at 15px 50%,#aaa9a4 3px,transparent 3.5px),radial-gradient(circle at 26px 50%,#aaa9a4 3px,transparent 3.5px),radial-gradient(circle at 37px 50%,#aaa9a4 3px,transparent 3.5px),#e5e4df;border-bottom:1px solid #0001}
+#gallery #frame{margin:0 var(--inset);flex:1 1 auto;min-height:90px;max-height:none;background:transparent;border-radius:0;box-shadow:none}
+
 #gallery #project{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;font:600 clamp(22px,2vw,32px)/1.12 "Mozilla Headline",sans-serif;letter-spacing:-.035em}
 #gallery #round{font:500 14px/1.4 "Mozilla Text",sans-serif;letter-spacing:0;color:#deddd8}
 #gallery #verdict{max-width:80ch}
-@media(max-width:760px){#gallery{--inset:12px;width:95vw;height:auto;max-height:90dvh}#gallery .caption{padding-block:14px}#gallery #round{font-size:13px;width:100%}}
+@media(max-width:760px){#gallery{--inset:0px;width:95vw;height:auto;max-height:90dvh}#gallery .caption{padding-block:14px}#gallery #round{font-size:13px;width:100%}}
 @media(max-height:500px){#gallery{height:96dvh;max-height:96dvh}#gallery .caption,#gallery .bar{padding-block:6px}}
 #gallery #position,#count{font:500 15px/1.3 "Mozilla Text",sans-serif;font-variant-numeric:tabular-nums}
 #gallery .bar button,.reelControls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #99978d;background:transparent;color:inherit;border-radius:50%}
@@ -397,7 +408,11 @@ footer{flex-wrap:wrap;gap:12px}
 <div class="label"><small>(02)</small>Blind comparison</div>
 <h2 id="builds-title">Can you spot<br>the difference?</h2>
 <blockquote>“photographer website, architectural stuff… want the pictures floating around, like walking through an exhibition. something different, a bit experimental. minimal but memorable.”</blockquote>
-<div class="splitLinks"><a target="_blank" rel="noopener">Open A ↗</a><a target="_blank" rel="noopener">Open B ↗</a></div>
+<div class="splitLinks"><button aria-haspopup="dialog">Open A</button><button aria-haspopup="dialog">Open B</button></div>
+<dialog id="blindViewer" aria-label="Compare portfolio websites">
+<div class="bar"><button aria-label="Show website A" aria-pressed="true">A</button><button aria-label="Show website B" aria-pressed="false">B</button>
+<button id="blindClose" aria-label="Close comparison"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div>
+<div id="liveSites"></div></dialog>
 <div class="proof">
 <picture><source media="(max-width:640px)"><img alt="Architecture homepage B" loading="lazy"></picture>
 <picture class="original"><source media="(max-width:640px)"><img alt="Architecture homepage A" loading="lazy"></picture>
@@ -417,9 +432,30 @@ footer{flex-wrap:wrap;gap:12px}
 ;(()=>{
  const root=document.querySelector('#compare-builds'), slider=root.querySelector('input'), controls=root.querySelectorAll('.compareTools button'), reveal=root.querySelector('#revealStudy'), answer=root.querySelector('#studyAnswer')
  const flip=Math.random()<.5, order=flip?['east','west']:['west','east']
- root.querySelectorAll('.splitLinks a').forEach((link,i)=>{
+ const viewer=root.querySelector('#blindViewer'), sites=root.querySelector('#liveSites'), tabs=viewer.querySelectorAll('[aria-pressed]')
+ function showSite(i){
+  if(!viewer.open)viewer.showModal()
+  tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)))
+  let active=sites.querySelector('[data-side="'+i+'"]')
+  if(!active){
+   active=document.createElement('iframe')
+   active.dataset.side=i
+   active.title='Website '+'AB'[i]
+   active.src='study/hall/'+order[i]+'.html'
+   sites.append(active)
+  }
+  for(const page of sites.children)page.inert=page!==active
+  tabs[i].focus({preventScroll:true})
+ }
+ tabs.forEach((tab,i)=>{
+  tab.onclick=()=>showSite(i)
+  tab.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();showSite(1-i)}}
+ })
+ viewer.querySelector('#blindClose').onclick=()=>viewer.close()
+ viewer.onclose=()=>sites.replaceChildren()
+ root.querySelectorAll('.splitLinks button').forEach((link,i)=>{
   const path='study/hall/'+order[i], pic=root.querySelectorAll('picture')[1-i]
-  link.href=path+'.html'
+  link.onclick=()=>showSite(i)
   pic.querySelector('source').srcset=path+'390.jpg'
   pic.querySelector('img').src=path+'1440.jpg'
  })
@@ -437,7 +473,7 @@ footer{flex-wrap:wrap;gap:12px}
   reveal.textContent=answer.hidden?'Reveal which used Forma':'Hide result'
   const a=flip?'A':'B', b=flip?'B':'A'
   answer.querySelector('h3').textContent=a+' used Forma. '+b+' used the rough note.'
-  root.querySelectorAll('.splitLinks a').forEach((el,i)=>el.textContent=(answer.hidden?'Open '+('AB'[i]):'AB'[i]+(order[i]==='east'?' · With Forma':' · Without Forma'))+' ↗')
+  root.querySelectorAll('.splitLinks button').forEach((el,i)=>el.textContent=(answer.hidden?'Open '+('AB'[i]):'AB'[i]+(order[i]==='east'?' · With Forma':' · Without Forma')))
  }
 })()
 </script>
@@ -954,9 +990,10 @@ surface.ontouchend=e=>{
   document.addEventListener('click', event => {
     const el = event.target.closest('button,a')
     if (!el || !event.isTrusted) return
+    if(el.closest('.splitLinks')) count('Portfolio opened',{position:el===el.parentNode.firstElementChild?'A':'B'})
     if (el.matches('a')) {
       const area = el.closest('header') ? 'navigation' : el.closest('#install') ? 'install' : 'hero'
-      if (el.closest('.splitLinks')) count('Portfolio opened',{position:el===el.parentNode.firstElementChild?'A':'B'})
+
       if (el.getAttribute('href') === '#install') count('Installation opened')
       if (el.hostname === 'rfstudio7.gumroad.com') count('Gumroad click', {area})
       if (el.hostname === 'github.com') count('GitHub click', {area, target:el.pathname.includes('/issues')?'issue':'repository'})
