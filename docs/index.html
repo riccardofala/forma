@@ -400,7 +400,7 @@ footer{flex-wrap:wrap;gap:12px}
 .intro .outcome{max-width:620px;text-wrap:balance}
 .outcome strong{display:block;font-size:clamp(24px,2vw,34px);letter-spacing:-.04em;margin-bottom:6px}
 .intro .join{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px auto}
-.intro .join a{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border:1px solid #787779;border-radius:99px;color:#fff;font-weight:500;text-decoration:none;min-height:46px;transition:background .18s,color .18s}
+.intro .join a{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border:1px solid #787779;border-radius:99px;color:#fff;font-weight:500;text-decoration:none;min-height:46px}
 .intro .join a[href="#motion"]{background:#4334ff;border-color:#4334ff}
 .intro .join a:is(:hover,:focus-visible){background:white;color:#111;border-color:white}
 @media(max-width:630px){.intro .join{width:min(100%,340px);display:grid;grid-template-columns:1fr;gap:8px}.intro .join a{width:100%}}
@@ -412,6 +412,18 @@ footer{flex-wrap:wrap;gap:12px}
 #studyRead,#obRead{background:#101012;color:white}
 #studyRead:hover,#obRead:hover,#screenRead:hover,#open:hover{background:#d4fc86;color:#101012}
 .materials{align-items:center}
+</style><style>
+:is(#screenRead,#open,#studyRead,#obRead):focus-visible{background:#d4fc86;color:#101012}
+:is(button,.intro .join a,nav a,#studyRead):focus-visible{outline:2px solid #897eff;outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+ :where(button,.intro .join a,nav a,#studyRead){
+  transition:background-color .22s ease,color .2s ease,border-color .22s ease,scale .16s ease-out,translate .22s cubic-bezier(.2,.7,.3,1)
+ }
+ @media (hover:hover) and (pointer:fine){
+  :where(.intro .join a,nav .cta,#screenRead,#open,#studyRead,#obRead,#expand,#revealStudy,.reelControls button,.motionPlayer button,.compareTools button):hover{translate:0 -2px}
+ }
+ :where(button:not(#enlarge),.intro .join a,nav .cta,#studyRead):active{scale:.965;translate:0 0;transition-duration:.09s}
+}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top" aria-label="Forma"><svg aria-hidden="true" viewBox="14 0 124 62"><text x="76" y="42" text-anchor="middle" style="font:500 49px Caveat,cursive;letter-spacing:0;text-transform:none" textLength="118" lengthAdjust="spacingAndGlyphs" fill="white">forma</text></svg></a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">Open source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
