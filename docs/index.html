@@ -385,10 +385,10 @@ footer{flex-wrap:wrap;gap:12px}
 .films .spread p{max-width:38ch;margin-top:24px}
 .filmGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:44px 0}
 .films figure{margin:0}
-.reel{position:relative}
-.reel button{position:absolute;inset:0;margin:auto;width:64px;height:64px;border:0;border-radius:50%;background:#4032ff;color:white;cursor:pointer;display:grid;place-items:center}
-.reel button:after{content:"";border:10px solid transparent;border-left:16px solid white;margin-right:-14px}
-.reel button:hover{background:#171718}
+.motionPlayer{position:relative}
+.motionPlayer button{position:absolute;inset:0;margin:auto;width:64px;height:64px;border:0;border-radius:50%;background:#4032ff;color:white;cursor:pointer;display:grid;place-items:center}
+.motionPlayer button:after{content:"";border:10px solid transparent;border-left:16px solid white;margin-right:-14px}
+.motionPlayer button:hover{background:#171718}
 .films video{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#111}
 .films figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px;font-size:clamp(19px,2vw,27px);letter-spacing:-.04em}
 .films code,.films small{color:#4131ed}
@@ -1004,7 +1004,7 @@ surface.ontouchend=e=>{
 <script>
 for(const film of document.querySelectorAll('.filmGrid video')){
   const wrap=document.createElement('div'), play=document.createElement('button')
-  wrap.className='reel'
+  wrap.className='motionPlayer'
   play.setAttribute('aria-label','Play '+film.nextElementSibling.querySelector('strong').textContent)
   film.before(wrap)
   wrap.append(film,play)
