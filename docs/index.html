@@ -368,6 +368,13 @@ footer{flex-wrap:wrap;gap:12px}
 #install .designerLine{color:#4232ff;font-size:clamp(26px,2.5vw,36px);margin:18px 0 14px}
 #compare-builds .designerNote{margin:18px 0 0;max-width:55ch}
 @media(max-width:600px){.intro .designerLine{font-size:clamp(26px,7vw,32px)}.intro{gap:14px}}
+#install,body>footer{background:#0c0c0e;color:#fff;border-color:#ffffff30}
+#install .designerLine,#install small,#install .setup a{color:#bbb3ff}
+#install .setup a:hover,body>footer :is(a,button):hover{color:white}
+#install .setup li,#install .spread p:not(.designerLine),body>footer{color:#edece7}
+#install .spread img{mix-blend-mode:normal;filter:none;clip-path:url(#installCut)}
+#install .spread{position:relative}
+#install .cutDefs{position:absolute;pointer-events:none;width:0;height:0}
 </style></head>
 <body id="top"><header><div class="identity"><a class="forma" href="#top" aria-label="Forma"><svg aria-hidden="true" viewBox="14 0 124 62"><text x="76" y="42" text-anchor="middle" style="font:500 49px Caveat,cursive;letter-spacing:0;text-transform:none" textLength="118" lengthAdjust="spacingAndGlyphs" fill="white">forma</text></svg></a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">Open source ↗</span><span class="compact">GitHub</span></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad ↗</span><span class="compact">Gumroad</span></a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
@@ -948,7 +955,10 @@ surface.ontouchend=e=>{
 }
 }
 </script></section>
-<section id="install"><div class="spread"><div><div class="label"><small>(05)</small>Installation</div><h2>Get started</h2><p class="designerLine">Built by a designer, for designers.</p><p>Forma is free and open source. If it saves you time, a $5 contribution means a lot to me and helps me keep improving it.</p></div><img src="start.jpg" loading="lazy" alt=""></div><ul class="setup">
+<section id="install"><svg class="cutDefs" aria-hidden="true" width="0" height="0"><defs><clipPath id="installCut" clipPathUnits="objectBoundingBox" transform="scale(.00294117647 .00442477876)">
+<circle cx="165.5" cy="114" r="88"/>
+<path d="M8 64L26 8L66 18L79 22L103 38L143 50L121 79L82 76L57 70L40 74L32 85Z M115 160L162 147L215 162L256 204Q169 241 72 204Z M212 148L267 127L252 157Z M252 44L309 31L281 66L269 60L262 65L263 55Z"/>
+</clipPath></defs></svg><div class="spread"><div><div class="label"><small>(05)</small>Installation</div><h2>Get started</h2><p class="designerLine">Built by a designer, for designers.</p><p>Forma is free and open source. If it saves you time, a $5 contribution means a lot to me and helps me keep improving it.</p></div><img src="start.jpg" loading="lazy" alt=""></div><ul class="setup">
 <li><small>01 / Download</small><a href="https://rfstudio7.gumroad.com/l/forma">Get Forma on Gumroad ↗</a> and unzip it. Keep the <code>forma</code> folder intact. Choose the instructions for your app.</li>
 <li><small>02A / Codex</small>Copy the folder into <code>~/.agents/skills/</code>. Start a new Codex chat, type <code>$forma</code>, select Forma and add your rough notes.</li>
 <li><small>02B / Claude Code</small>Copy the folder into <code>~/.claude/skills/</code>. Start a new Claude Code session and type <code>/forma</code> followed by your rough notes.</li>
