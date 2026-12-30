@@ -10,8 +10,8 @@
 #demo{max-width:820px;margin:auto}
 .showcase .label{font:500 16px/1.5 "Mozilla Text",sans-serif;letter-spacing:.02em;margin:0}
 .examples{display:flex;gap:clamp(12px,4vw,36px);border-bottom:1px solid #aaa9a4;margin:22px 0 28px}
-.examples button,#back{font:500 clamp(14px,3.8vw,18px) "Mozilla Text",sans-serif;background:none;border:0;border-bottom:3px solid transparent;min-height:48px;color:#494845;padding:0;cursor:pointer}
-.examples button[aria-pressed=true],.examples button:hover,#back{color:#3f33ff;border-color:currentColor}
+.examples button{font:500 clamp(14px,3.8vw,18px) "Mozilla Text",sans-serif;background:none;border:0;border-bottom:3px solid transparent;min-height:48px;color:#494845;padding:0;cursor:pointer}
+.examples button[aria-pressed=true],.examples button:hover{color:#3f33ff;border-color:currentColor}
 button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .demo{display:block;margin:0}
 .paper{background:#3f33ff;color:white;padding:clamp(20px,4vw,42px)}
@@ -233,7 +233,7 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 #copy,#close{min-width:44px;min-height:44px;border-radius:12px;padding:0 6px}
 #copy{display:flex;align-items:center;gap:8px;font-size:13px}
 #copy:before{content:"";width:13px;height:13px;border:1.5px solid currentColor;border-radius:4px;box-shadow:-4px 4px #292929,-4px 4px 0 1px currentColor;transform:translate(2px,-2px)}
-#prompt #back{padding:12px 0;color:#d4ceff}
+
 @media(max-width:540px){#copy{margin-right:0}#modalName:before{display:none}#copy{font-size:0;gap:0;justify-content:center}#copy.done{font-size:12px}#copy.done:before{display:none}}
 
 .examples{flex-wrap:wrap;justify-content:flex-start;column-gap:clamp(14px,3vw,34px);row-gap:0}
@@ -409,15 +409,15 @@ footer{flex-wrap:wrap;gap:12px}
 .intro .join a:is(:hover,:focus-visible){background:white;color:#111;border-color:white}
 @media(max-width:630px){.intro .join{width:min(100%,340px);display:grid;grid-template-columns:1fr;gap:8px}.intro .join a{width:100%}}
 </style><style>
-#screenRead,#obRead,#studyRead,#open{display:inline-flex;justify-content:center;align-items:center;gap:.35em;cursor:pointer;letter-spacing:-.025em;text-decoration:none;border:none;background:white;color:#101012;border-radius:32px;font:500 16px/1.2 "Mozilla Text",sans-serif;padding:14px 22px;min-height:44px}
+#screenRead,#obRead,#studyRead,#open,#prompt #back{display:inline-flex;justify-content:center;align-items:center;gap:.35em;cursor:pointer;letter-spacing:-.025em;text-decoration:none;border:none;background:white;color:#101012;border-radius:32px;font:500 16px/1.2 "Mozilla Text",sans-serif;padding:14px 22px;min-height:44px}
 #open span{margin:0}
 #screenRead{font-size:clamp(12px,1vw,15px);padding:9px 12px;white-space:normal;text-align:center}
 #compare-builds #studyRead{margin-bottom:30px;text-decoration:none;border-bottom:0}
 #studyRead,#obRead{background:#101012;color:white}
-#studyRead:hover,#obRead:hover,#screenRead:hover,#open:hover{background:#d4fc86;color:#101012}
+#studyRead:hover,#obRead:hover,#screenRead:hover,#open:hover,#prompt #back:hover{background:#d4fc86;color:#101012}
 .materials{align-items:center}
 </style><style>
-:is(#screenRead,#open,#studyRead,#obRead):focus-visible{background:#d4fc86;color:#101012}
+:is(#screenRead,#open,#studyRead,#obRead):focus-visible,#prompt #back:focus-visible{background:#d4fc86;color:#101012}
 :is(button,.intro .join a,nav a,#studyRead):focus-visible{outline:2px solid #897eff;outline-offset:4px}
 @media (prefers-reduced-motion:no-preference){
  :where(button,.intro .join a,nav a,#studyRead){
@@ -479,7 +479,7 @@ footer{flex-wrap:wrap;gap:12px}
 <div class="paper"><div class="runHead"><h3>Your note</h3><div class="runs" role="group" aria-label="Choose a Forma output"><button type="button" aria-pressed="true">Codex</button><button type="button" aria-pressed="false">Claude Code</button></div></div><p class="note"><i>$forma</i> <span id="note"></span></p><div class="reveal"><button id="open" aria-haspopup="dialog" aria-controls="prompt">View full prompt</button><span id="stats" role="status"></span></div></div>
 <dialog id="prompt" aria-labelledby="modalName">
 <div class="tools"><h3 id="modalName" aria-live="polite"></h3><button type="button" id="copy" aria-live="polite">Copy full prompt</button><button id="close" aria-label="Close prompt" autofocus>×</button></div>
-<div class="runs" role="group" aria-label="Choose a Forma output"><button type="button" aria-pressed="true">Codex</button><button type="button" aria-pressed="false">Claude Code</button></div><div id="reader" tabindex="0" role="region" aria-label="Full example prompt"><div id="brief"></div><button id="back">Back to note ↑</button></div></dialog></article>
+<div class="runs" role="group" aria-label="Choose a Forma output"><button type="button" aria-pressed="true">Codex</button><button type="button" aria-pressed="false">Claude Code</button></div><div id="reader" tabindex="0" role="region" aria-label="Full example prompt"><div id="brief"></div><button id="back">Back to note</button></div></dialog></article>
 <aside id="compare-builds" aria-labelledby="builds-title">
 <div class="label"><small>(02)</small>Blind comparison</div>
 <h2 id="builds-title">Can you spot<br>the difference?</h2><p class="designerNote">Look at the first photograph, then scroll. Which design makes you feel like you’re walking through an exhibition?</p>
