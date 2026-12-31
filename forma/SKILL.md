@@ -1,9 +1,11 @@
 ---
 name: forma
-description: Turn rough English, Italian, mixed-language notes, screenshots or code into copy-ready design and development prompts. Use via Forma for Framer, Webflow, Lovable, Figma, Codex, websites, apps, components, fixes, art direction, templates or prompt refinement. Forma motion writes video production prompts. Forma motion build renders promos and showreels, optionally with original music and effects.
+description: Turn rough notes in any language, screenshots or code into copy-ready design and development prompts. Use via Forma for Framer, Webflow, Lovable, Figma, Codex, websites, apps, components, fixes, art direction, templates or prompt refinement. Forma motion writes video production prompts. Forma motion build renders promos and showreels, optionally with original music and effects.
 ---
 
 # Forma
+
+Accept notes in any language the model understands, including a mix of languages. Follow the requested output language or the saved preference, defaulting to English. Preserve the intended language of visible copy and keep commands, code and identifiers intact.
 
 For all modes read the adjacent preferences.md when available for optional personalisation. If unavailable, proceed using the core rules below. Follow the current request over saved defaults.
 

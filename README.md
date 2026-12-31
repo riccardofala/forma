@@ -2,7 +2,7 @@
 
 **Think messy. Prompt clearly.**
 
-Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in English, Italian or a mix of both. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes a brief by default. The optional motion build mode can also render a video with optional original music and sound effects.
+Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in any language your model understands, or mix languages. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes a brief by default. The optional motion build mode can also render a video with optional original music and sound effects.
 
 For ambitious sites, Forma writes a detailed creative brief and walks through the experience from a visitor’s perspective. In a photography portfolio, that means considering how someone explores the work, finds a photograph again and returns without losing their place. Small fixes stay focused.
 
