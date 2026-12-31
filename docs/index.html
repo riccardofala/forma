@@ -431,12 +431,16 @@ footer{flex-wrap:wrap;gap:12px}
  }
  :where(button:not(#enlarge),.intro .join a,nav .cta,#studyRead):active{scale:.965;translate:0 0;transition-duration:.09s}
 }
-html{scroll-padding-top:var(--bar-height,92px)}
-header{--extra:26px;--grow:.5;--reveal:1;position:sticky;top:calc(-1 * var(--extra));z-index:20;height:calc(var(--bar-height,92px) + var(--extra));padding-top:var(--extra)}
+html{--compact:64px;scroll-padding-top:var(--compact)}
+header{--extra:26px;--grow:.5;--reveal:1;--closed:calc(1 - var(--reveal));--shift:calc((var(--bar-height,92px) - var(--compact)) / 2);position:sticky;top:0;z-index:20;transform:translateY(calc((0px - var(--extra) - 2 * var(--shift)) * var(--closed)));height:calc(var(--bar-height,92px) + var(--extra));padding-top:var(--extra)}
+header nav{transform:translateY(calc(var(--shift) * var(--closed)))}
+header .brandBlock{transform:translateY(calc((var(--shift) + .55 * clamp(19px,1.55vw,25px) - 2px) * var(--closed)))}
+header .designerLine{opacity:clamp(0,2 * var(--reveal) - 1,1);pointer-events:none}
 header .identity .forma{transform-origin:left bottom;transform:scale(calc(1 + var(--grow) * var(--reveal)))}
 header .identity .rf{transform:translate(calc(45px * var(--reveal)),calc(-12px * var(--reveal)))}
 @media(max-width:680px){
- html{--bar-height:74px}
+ html{--bar-height:74px;--compact:54px}
+ header .brandBlock{transform:translateY(calc(16px * var(--closed)))}
  header{--extra:17px;--grow:.35}
  header .identity .rf{transform:translate(calc(24px * var(--reveal)),calc(-7px * var(--reveal)))}
 }
