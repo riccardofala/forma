@@ -8,7 +8,7 @@ For ambitious sites, Forma writes a detailed creative brief and walks through th
 
 ## Motion
 
-[Watch Obscura and CMS Lightbox Gallery](https://riccardofala.github.io/forma/#motion), two silent 20-second promos made with Forma. Forma is free. Rendering requires your footage and a host with access to local video tools such as FFmpeg.
+[Watch Obscura and CMS Lightbox Gallery](https://forma.riccardofala.com/#motion), two silent 20-second promos made with Forma. Forma is free. Rendering requires your footage and a host with access to local video tools such as FFmpeg.
 
 - `$forma motion 20s Contra promo for my gallery, silent` returns a production prompt with a timed shot list.
 - `$forma motion build 20s Contra promo for my gallery, silent` renders the film using available source material and local video tools. Include the asset paths and style references. Publishing is separate.
@@ -24,7 +24,7 @@ In Claude Code start with `/forma motion`, `/forma motion build` or `/forma moti
 
 If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.gumroad.com/l/forma). A $5 contribution means a lot to me and helps me keep improving Forma.
 
-**Tested with Codex and Claude Code.** [Compare both original prompts](https://riccardofala.github.io/forma/#demo).
+**Tested with Codex and Claude Code.** [Compare both original prompts](https://forma.riccardofala.com/#demo).
 
 ## What Forma includes by default
 
@@ -34,7 +34,7 @@ These instructions live in [SKILL.md](forma/SKILL.md) so they remain available e
 
 ## Install
 
-[Download the skill ZIP](https://riccardofala.github.io/forma/forma.zip) and unzip it. Copy the entire `forma` folder, including `SKILL.md` and `preferences.md`. Create the parent directories if needed. Back up your preferences before upgrading.
+[Download the skill ZIP](https://forma.riccardofala.com/forma.zip) and unzip it. Copy the entire `forma` folder, including `SKILL.md` and `preferences.md`. Create the parent directories if needed. Back up your preferences before upgrading.
 
 ### Codex
 
@@ -62,7 +62,7 @@ $forma photography site in Framer... serif type, old magazine colours, subtle sc
 /forma photography site in Framer... serif type, old magazine colours, subtle scroll effects. keep it minimal.
 ```
 
-[Switch between the two full prompts](https://riccardofala.github.io/forma/#demo) in the Framer example. You can paste the result into your preferred AI tool. Include relevant screenshots or source files again when switching chats.
+[Switch between the two full prompts](https://forma.riccardofala.com/#demo) in the Framer example. You can paste the result into your preferred AI tool. Include relevant screenshots or source files again when switching chats.
 
 Edit [preferences.md](forma/preferences.md) to set your preferred language, detail and design conventions. Keep secrets out of this file. Forma uses your selected model. The skill has no separate API or subscription. Your usual model usage limits apply.
 
@@ -78,15 +78,15 @@ Have a fix? Edit [the skill](forma/SKILL.md) and open a pull request. Include a 
 
 ## Blind architecture comparison
 
-[Compare both live designs before revealing the order](https://riccardofala.github.io/forma/#compare-builds). Each page load assigns A and B at random. Open either site to explore the galleries.
+[Compare both live designs before revealing the order](https://forma.riccardofala.com/#compare-builds). Each page load assigns A and B at random. Open either site to explore the galleries.
 
 Both Offset Office homepages started with [the same note](docs/study/hall/note.txt) in separate Claude Sonnet 5.5 sessions. The [original instructions](docs/study/hall/original.txt) supplied eight photographs. The [expanded direction](docs/study/hall/conditions.txt) supplied 20 photographs and requested fixed navigation, an index and a viewer. Forma generated the [full brief](docs/study/hall/brief.txt). I then adjusted the opening composition and scroll transition by hand to centre the first photograph. The comparison shows two design approaches. The differences in scope and editing mean it cannot isolate the effect of Forma alone. [Photo credits](docs/study/hall/credits.md).
 
-[Obscura](https://riccardofala.github.io/forma/#obscura) is a separate gallery demonstration with its own prompt and silent video.
+[Obscura](https://forma.riccardofala.com/#obscura) is a separate gallery demonstration with its own prompt and silent video.
 
 ## First Light comparison
 
-Open [the direct version](https://riccardofala.github.io/forma/study/field/before.html) and [the Forma version](https://riccardofala.github.io/forma/study/field/after.html) separately.
+Open [the direct version](https://forma.riccardofala.com/study/field/before.html) and [the Forma version](https://forma.riccardofala.com/study/field/after.html) separately.
 
 Both builds used Claude Sonnet 5.5 in isolated, tool-free sessions. The same [HTML requirements and four assets](docs/study/field/conditions.txt) were supplied to both. One received the [original note](docs/study/field/note.txt), the other the [expanded brief](docs/study/field/brief.txt) generated using the published skill instructions and preferences plus those project constraints. An earlier development brief suggested eight plates, so we revised the inventory guidance before the final run. The builds were captured with reduced motion at the same viewport sizes. Model outputs vary. This pair illustrates different choices and cannot establish which approach wins in general.
 
