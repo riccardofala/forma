@@ -6,6 +6,12 @@ Forma is a free, open-source AI skill for designers and developers, created by [
 
 For ambitious sites, Forma writes a detailed creative brief and walks through the experience from a visitor’s perspective. In a photography portfolio, that means considering how someone explores the work, finds a photograph again and returns without losing their place. Small fixes stay focused.
 
+## Design review
+
+Attach a screenshot or share an accessible page. Try `$forma review Can visitors find the next project on mobile?` in Codex or `/forma review` in Claude Code. Forma identifies what works, prioritises up to three issues and suggests one change to try first.
+
+The [art direction guide](forma/references/art-direction.md) helps Forma turn the material you supply into decisions about composition, typography, motion and navigation.
+
 ## Motion
 
 [Watch Obscura and CMS Lightbox Gallery](https://forma.riccardofala.com/#motion), two silent 20-second promos made with Forma. Forma is free. Rendering requires your footage and a host with access to local video tools such as FFmpeg.
@@ -34,7 +40,7 @@ These instructions live in [SKILL.md](forma/SKILL.md) so they remain available e
 
 ## Install
 
-[Download the skill ZIP](https://forma.riccardofala.com/forma.zip) and unzip it. Copy the entire `forma` folder, including `SKILL.md` and `preferences.md`. Create the parent directories if needed. Back up your preferences before upgrading.
+[Download the skill ZIP](https://forma.riccardofala.com/forma.zip) and unzip it. Copy the entire `forma` folder, including `SKILL.md`, `preferences.md` and the `references` folder. Create the parent directories if needed. Back up your preferences before upgrading.
 
 ### Codex
 
@@ -45,6 +51,10 @@ These instructions live in [SKILL.md](forma/SKILL.md) so they remain available e
 
 1. Copy `forma` to `~/.claude/skills/forma/` for all your local projects or `.claude/skills/forma/` inside one project.
 2. Start a new Claude Code session. For a project installation, start it in that project. Type `/forma` followed by your notes.
+
+### Claude chat
+
+[Download the Claude skill](https://forma.riccardofala.com/forma-claude.zip). Keep it zipped and upload it as a personal skill in [Claude Plugins](https://claude.ai/plugins). For example, attach a screenshot and ask Claude to use Forma to review it. Film rendering and sound depend on the tools available in your session.
 
 ## Same note, two prompts
 
