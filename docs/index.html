@@ -485,20 +485,17 @@ header .identity .rf{transform:translate(calc(45px * var(--reveal)),calc(-12px *
 @media(min-width:801px) and (max-width:980px){.heroSwitch:not([hidden]){gap:2px}.heroSwitch button{width:30px}.story .processor{gap:9px}#excerpt{font-size:12px}}
 </style><style>
 @media(prefers-reduced-motion:no-preference){
- .hero h1{--arrival:0s}
- main .intro .outcome{--arrival:.12s}
- main .intro .join{--arrival:.22s}
- .platforms>*{--arrival:.32s}
- .extras>a{--arrival:.42s}
- :is(.hero h1,main .intro .outcome,main .intro .join,.platforms>*,.extras>a){
- transition:opacity .65s ease-out var(--arrival),translate .74s cubic-bezier(.2,.7,.25,1) var(--arrival),visibility 0s var(--arrival)}
- html.forming :is(.hero h1,main .intro .outcome,main .intro .join,.platforms>*,.extras>a){opacity:0;visibility:hidden;translate:0 12px;transition:none}
+ @keyframes heroEntrance{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+ html.heroEntrance :is(.pluginNews,.hero h1,main .intro .outcome,main .intro .join,.platforms>*){
+ animation:heroEntrance .68s cubic-bezier(.2,.7,.25,1) var(--arrival,0s) backwards}
+ .hero h1{--arrival:.38s}
+ main .intro .outcome{--arrival:.52s}
+ main .intro .join{--arrival:.66s}
+ .platforms>*{--arrival:.84s}
+ html.heroEntrance main .intro .join:focus-within{animation:none}
 }
 </style><script>
-if(!location.hash && matchMedia('(prefers-reduced-motion:no-preference)').matches){
- document.documentElement.classList.add('forming')
- setTimeout(()=>document.documentElement.classList.remove('forming'),8500)
-}
+if(!location.hash) document.documentElement.classList.add('heroEntrance')
 </script><style>
 .hero .story{margin-block:clamp(30px,4vw,70px) clamp(38px,4.6vw,80px)}
 @media(prefers-reduced-motion:no-preference){
@@ -1028,7 +1025,7 @@ function previewPrompt(i,delay=2050){
  function tick(){
   text.textContent=message.slice(0,++n)
   text.classList.toggle('writing',n<message.length)
-  if(n<message.length)typingTimer=setTimeout(tick,8);else document.documentElement.classList.remove("forming")
+  if(n<message.length)typingTimer=setTimeout(tick,8)
  }
  typingTimer=setTimeout(tick,delay)
 }
@@ -1192,8 +1189,8 @@ for(const film of document.querySelectorAll('.filmGrid video')){
 </div>
 <div class="firstFilm"><h3>Make your first video</h3>
 Attach a screen recording or give Forma the file path. Try one of these in Claude Code or Codex.
-<div class="sample"><strong>Claude Code</strong><code>/forma:forma motion build Make a silent 20-second promo from this recording.</code></div>
-<div class="sample"><strong>Codex</strong><code>$forma motion build Make a silent 20-second promo from this recording.</code></div>
+<div class="sample"><strong>Claude Code</strong><code>/forma:forma motion build Make a silent 20-second promo from this recording.</code><button type="button" aria-label="Copy Claude Code video command" aria-live="polite">Copy</button></div>
+<div class="sample"><strong>Codex</strong><code>$forma motion build Make a silent 20-second promo from this recording.</code><button type="button" aria-label="Copy Codex video command" aria-live="polite">Copy</button></div>
 Use <code>motion</code> for a written plan, <code>motion build</code> to render or <code>motion build with sound</code> for sound effects. Rendering needs access to local video tools such as FFmpeg. <a href="#motion">Watch the examples ↑</a>
 </div>
 <details><summary>Other ways to install</summary><small>Alternative install via GitHub for Claude Code</small>
@@ -1214,7 +1211,7 @@ For Claude chat, upload the <a href="forma-claude.zip" download>Claude ZIP</a> i
 .installCmd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:18px 0}
 #pluginInstall code{font-size:.94em;color:#bbb3ff;white-space:normal;min-width:0;user-select:all}
 #pluginInstall button{background:white;color:#0c0c0e;font:500 15px Manrope,sans-serif;border:0;border-radius:99px;padding:13px 21px;transition:background .2s,color .2s;cursor:pointer}
-#pluginInstall button:hover{background:#4232ff;color:white}
+#pluginInstall .sample button{min-width:84px;padding:10px 14px;min-height:44px}#pluginInstall button:hover{background:#4232ff;color:white}
 
 #pluginInstall .paths{display:grid;grid-template-columns:1fr 1fr;gap:6%}
 .paths>div{display:flex;flex-direction:column;align-items:flex-start}
@@ -1224,20 +1221,22 @@ For Claude chat, upload the <a href="forma-claude.zip" download>Claude ZIP</a> i
 .paths li::marker{color:#bbb3ff}
 .paths .installClaude{margin-top:auto;font-size:16px}
 .firstFilm,#pluginInstall details{border-top:1px solid #ffffff30;margin-top:32px;padding-top:28px}
-.sample{display:grid;grid-template-columns:8em 1fr;margin:18px 0;gap:8px}
+.sample{display:grid;grid-template-columns:8em minmax(0,1fr) auto;align-items:center;margin:18px 0;gap:8px}
 #pluginInstall a:not(.installClaude){color:inherit;text-decoration:underline;text-underline-offset:4px}
 #pluginInstall summary{cursor:pointer;color:#bbb3ff}#pluginInstall code{font-family:Manrope,sans-serif;font-weight:600}
 #pluginInstall details[open] summary{margin-bottom:24px}
 .supportLinks{margin-top:20px;font-size:14px;color:#ccc}
-@media(max-width:700px){#pluginInstall .paths,.sample{grid-template-columns:1fr}#pluginInstall .paths{gap:36px}}
+@media(max-width:700px){#pluginInstall .paths{grid-template-columns:1fr}.sample{grid-template-columns:1fr auto}.sample code{grid-column:1/-1;grid-row:2}#pluginInstall .paths{gap:36px}}
 </style>
 <script>
-document.querySelector('#pluginInstall button').onclick=async function(){
- const cmd=document.getElementById('pluginCmd')
- try{await navigator.clipboard.writeText(cmd.textContent);this.textContent='Copied'}
- catch{getSelection().selectAllChildren(cmd);this.textContent='Selected'}
- clearTimeout(this.resetLabel)
- this.resetLabel=setTimeout(()=>this.textContent='Copy command',2200)
+for(const btn of document.querySelectorAll('#pluginInstall button')){
+ const cmd=btn.previousElementSibling, label=btn.textContent
+ btn.onclick=async()=>{
+  try{await navigator.clipboard.writeText(cmd.textContent);btn.textContent='Copied'}
+  catch{getSelection().selectAllChildren(cmd);btn.textContent='Selected'}
+  clearTimeout(btn.resetLabel)
+  btn.resetLabel=setTimeout(()=>btn.textContent=label,2200)
+ }
 }
 </script>
 </section><footer><a href="https://riccardofala.com/" style="text-transform:none;font-weight:600">RF Studio<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="analyticsSettings">Cookie settings</button></footer><style>
