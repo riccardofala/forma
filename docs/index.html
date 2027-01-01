@@ -1161,7 +1161,7 @@ surface.ontouchend=e=>{
 <dl><dt><code>$forma motion</code></dt><dd>Plan the shots and timing.</dd>
 <dt><code>$forma motion build</code></dt><dd>Render a silent cut with local tools such as FFmpeg.</dd>
 <dt><code>$forma motion build with sound</code></dt><dd>Add original music and effects. If audio generation is unavailable, you’ll get timed cues instead.</dd></dl>
-<p>In Claude Code, start with <code>/forma</code> instead of <code>$forma</code>. <a href="#install">Get started ↓</a></p></div>
+<p>For the Claude plugin, replace <code>$forma</code> with <code>/forma:forma</code> in Claude Code. The directory plugin adds sound effects only. <a href="#install">Get started ↓</a></p></div>
 </div>
 <script>
 for(const film of document.querySelectorAll('.filmGrid video')){
@@ -1178,15 +1178,34 @@ for(const film of document.querySelectorAll('.filmGrid video')){
 <section id="install"><svg class="cutDefs" aria-hidden="true" width="0" height="0"><defs><clipPath id="installCut" clipPathUnits="objectBoundingBox" transform="scale(.00294117647 .00442477876)">
 <circle cx="165.5" cy="114" r="88"/>
 <path d="M8 64L26 8L66 18L79 22L103 38L143 50L121 79L82 76L57 70L40 74L32 85Z M115 160L162 147L215 162L256 204Q169 241 72 204Z M212 148L267 127L252 157Z M252 44L309 31L281 66L269 60L262 65L263 55Z"/>
-</clipPath></defs></svg><div class="spread"><div><div class="label"><small>(06)</small>Installation</div><h2>Get started</h2><p class="designerLine">Built by a designer, for designers.</p><p>Install Forma as a Claude plugin or add it to Codex as a skill. Use <code>explore</code> to compare three directions, <code>build:</code> to make a working version and <code>audit</code> to check it. Forma is free and <a href="https://github.com/riccardofala/forma">open source on GitHub</a>. If it saves you time, a $5 contribution means a lot to me and helps me keep improving it.</p></div><img src="start.jpg" loading="lazy" alt=""></div>
+</clipPath></defs></svg><div class="spread"><div><div class="label"><small>(06)</small>Installation</div><h2>Get started</h2><p class="designerLine">Built by a designer, for designers.</p><p>Choose Claude or Codex. One install covers both websites and videos. Forma is free and open source.</p></div><img src="start.jpg" loading="lazy" alt=""></div>
 <div id="pluginInstall">
-<div class="claudeListing"><div><small>Claude plugin</small>Open the Claude Directory and choose <strong>Add</strong> to use Forma in Claude Code, Cowork or Claude apps.</div><a class="installClaude" href="https://claude.ai/plugins/id/7e0a5762-6cb5-4306-bc67-03f34bce5b7d%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener noreferrer">Install on Claude<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-<small>Alternative install via GitHub for Claude Code</small>
+<div class="paths">
+<div><h3>Claude</h3>
+<ol><li>Open the plugin page below and choose <strong>Add</strong>.</li>
+<li>In Claude Code, type <code>/forma:forma</code> followed by your idea.</li></ol>
+<a class="installClaude" href="https://claude.ai/plugins/id/7e0a5762-6cb5-4306-bc67-03f34bce5b7d%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener noreferrer">Install on Claude<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div><h3>Codex</h3>
+<ol><li>Download and unzip Forma. Move the entire <code>forma</code> folder into <code>~/.agents/skills/</code>. Create that directory if needed.</li>
+<li>Start a new chat, type <code>$forma</code>, select Forma and add your idea.</li></ol>
+<a class="installClaude" href="forma.zip" download>Download for Codex ↓</a></div>
+</div>
+<div class="firstFilm"><h3>Make your first video</h3>
+Attach a screen recording or give Forma the file path. Try one of these in Claude Code or Codex.
+<div class="sample"><strong>Claude Code</strong><code>/forma:forma motion build Make a silent 20-second promo from this recording.</code></div>
+<div class="sample"><strong>Codex</strong><code>$forma motion build Make a silent 20-second promo from this recording.</code></div>
+Use <code>motion</code> for a written plan, <code>motion build</code> to render or <code>motion build with sound</code> for sound effects. Rendering needs access to local video tools such as FFmpeg. <a href="#motion">Watch the examples ↑</a>
+</div>
+<details><summary>Other ways to install</summary><small>Alternative install via GitHub for Claude Code</small>
 <div>Paste this into Claude Code 2.1.275 or later. No ZIP needed.</div>
 <div class="installCmd"><code id="pluginCmd">/plugin install forma --marketplace riccardofala/forma</code><button type="button" aria-live="polite">Copy command</button></div>
 <div>Run <code>/reload-plugins</code>, then type <code>/forma:forma</code> followed by your idea.</div>
-</div>
-<style>
+
+<br><small>Manual downloads</small>
+For Claude chat, upload the <a href="forma-claude.zip" download>Claude ZIP</a> intact in <a href="https://claude.ai/plugins">Claude Plugins</a>. For a manual Claude Code install, unzip the <a href="forma.zip" download>skill ZIP</a> into <code>~/.claude/skills/</code> and use <code>/forma</code>. Choose just one installation method.
+</details>
+<div class="supportLinks"><a href="https://github.com/riccardofala/forma">Source on GitHub ↗</a> · <a href="https://rfstudio7.gumroad.com/l/forma">Download or support Forma on Gumroad ↗</a></div>
+</div><style>
 #pluginInstall{margin:48px auto 0;padding:28px 0;border-block:1px solid #ffffff30;color:#edece7;font:400 clamp(16px,1.4vw,20px)/1.5 Manrope,sans-serif;overflow-wrap:anywhere}
 .claudeListing{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid #ffffff30}
 #pluginInstall .installClaude,.intro .join .installClaude{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#101014;border:0;border-radius:99px;text-decoration:none;white-space:nowrap;padding:11px 20px;min-height:44px;font-weight:500;transition:background .2s,color .2s}
@@ -1196,6 +1215,21 @@ for(const film of document.querySelectorAll('.filmGrid video')){
 #pluginInstall code{font-size:.94em;color:#bbb3ff;white-space:normal;min-width:0;user-select:all}
 #pluginInstall button{background:white;color:#0c0c0e;font:500 15px Manrope,sans-serif;border:0;border-radius:99px;padding:13px 21px;transition:background .2s,color .2s;cursor:pointer}
 #pluginInstall button:hover{background:#4232ff;color:white}
+
+#pluginInstall .paths{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.paths>div{display:flex;flex-direction:column;align-items:flex-start}
+#pluginInstall h3{font:500 clamp(25px,2.5vw,38px)/1.2 Manrope,sans-serif;margin:0 0 18px;color:white}
+#pluginInstall .paths ol{display:block;width:100%;max-width:none;margin:0 0 24px;padding-left:1.5em;list-style:decimal}
+#pluginInstall .paths li{margin:0;padding:0;max-width:none;width:auto}#pluginInstall .paths li+li{margin-top:10px}
+.paths li::marker{color:#bbb3ff}
+.paths .installClaude{margin-top:auto;font-size:16px}
+.firstFilm,#pluginInstall details{border-top:1px solid #ffffff30;margin-top:32px;padding-top:28px}
+.sample{display:grid;grid-template-columns:8em 1fr;margin:18px 0;gap:8px}
+#pluginInstall a:not(.installClaude){color:inherit;text-decoration:underline;text-underline-offset:4px}
+#pluginInstall summary{cursor:pointer;color:#bbb3ff}#pluginInstall code{font-family:Manrope,sans-serif;font-weight:600}
+#pluginInstall details[open] summary{margin-bottom:24px}
+.supportLinks{margin-top:20px;font-size:14px;color:#ccc}
+@media(max-width:700px){#pluginInstall .paths,.sample{grid-template-columns:1fr}#pluginInstall .paths{gap:36px}}
 </style>
 <script>
 document.querySelector('#pluginInstall button').onclick=async function(){
@@ -1206,11 +1240,7 @@ document.querySelector('#pluginInstall button').onclick=async function(){
  this.resetLabel=setTimeout(()=>this.textContent='Copy command',2200)
 }
 </script>
-<ul class="setup">
-<li><small>01 / Manual download</small><a href="https://rfstudio7.gumroad.com/l/forma">Get Forma on Gumroad<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a> and unzip it. Keep the whole <code>forma</code> folder, including <code>references</code> and <code>scripts</code>. For Claude chat, <a href="forma-claude.zip" download>download the Claude ZIP</a> and upload it intact in <a href="https://claude.ai/plugins">Claude Plugins</a>.</li>
-<li><small>02A / Codex</small>Copy the folder into <code>~/.agents/skills/</code>. Start a new Codex chat, type <code>$forma</code>, select Forma and add your rough notes. For feedback, attach a screenshot and try <code>$forma review</code>.</li>
-<li><small>02B / Claude Code</small>Copy the folder into <code>~/.claude/skills/</code>. Start a new Claude Code session and type <code>/forma</code> followed by your rough notes. Use <code>/forma review</code> for a design critique.</li>
-</ul></section><footer><a href="https://riccardofala.com/" style="text-transform:none;font-weight:600">RF Studio<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="analyticsSettings">Cookie settings</button></footer><style>
+</section><footer><a href="https://riccardofala.com/" style="text-transform:none;font-weight:600">RF Studio<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="analyticsSettings">Cookie settings</button></footer><style>
 #analyticsChoice{position:fixed;z-index:1000;inset:auto 16px 16px auto;width:min(385px,calc(100% - 32px));background:#edece7;color:#101014;border:1px solid #98968c;border-radius:16px;padding:18px;font:400 15px/1.4 Manrope,sans-serif;max-height:65dvh;overflow:auto}
 #analyticsChoice>p{font:400 14px/1.45 Manrope,sans-serif;letter-spacing:.02em;margin:8px 0}
 #analyticsChoice a{color:#3724d8;text-decoration:underline}
