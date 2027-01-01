@@ -4,7 +4,7 @@
 
 Forma is a free, open-source AI skill for designers and developers, created by [Riccardo Fala](https://riccardofala.com). Write a rough idea in any language your model understands, or mix languages. Get a prompt you can paste into Codex, ChatGPT or Claude. Forma writes a brief by default. The optional motion build mode can also render a video with optional original music and sound effects.
 
-For ambitious sites, Forma writes a detailed creative brief and walks through the experience from a visitor’s perspective. In a photography portfolio, that means considering how someone explores the work, finds a photograph again and returns without losing their place. Small fixes stay focused.
+For ambitious sites, Forma writes a detailed creative brief and walks through the experience from a visitor’s perspective. In a photography portfolio, that means considering how someone explores the work, finds a photograph again and returns without losing their place. A small fix gets two short sentences covering the change and how to check it.
 
 ## Explore, build and audit
 
@@ -44,7 +44,7 @@ If Forma saves you time, please [support my work on Gumroad](https://rfstudio7.g
 
 For a Framer website, Forma asks for an editable Canvas build. If you ask for a code component, it keeps that scope. Forma also has specific rules for Webflow (CMS, client editing and staging), Lovable (small build steps, data access and privacy) and Figma (variables, components and clickable flows). Visual briefs cover typography, hierarchy, responsive layouts, accessibility and checks on the rendered design. For repeating content, Forma asks the builder to test adding an item without editing the layout.
 
-These instructions live in [SKILL.md](forma/SKILL.md) so they remain available even if a model skips the optional preferences file. Forma writes the brief. The tool building the site still needs to perform the checks.
+The [main skill](forma/SKILL.md) loads [specialist guides](forma/references) as needed. Keep the folder together when installing. For a working prototype, ask Forma to build it now. The build guide starts with a usable page, then adds motion and checks the result when browser tools are available.
 
 ## Install
 
