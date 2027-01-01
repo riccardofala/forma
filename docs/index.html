@@ -471,6 +471,14 @@ header .identity .rf{transform:translate(calc(45px * var(--reveal)),calc(-12px *
 @media(min-width:801px) and (max-width:1050px){#excerpt{height:7.5em}#excerpt span,#excerpt::before{-webkit-line-clamp:5}}
 #excerpt::before,#excerpt span{grid-area:1/1;overflow-wrap:anywhere}
 #excerpt::before{content:attr(data-preview);visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .processor small{display:flex;align-items:center;justify-content:space-between;width:100%;white-space:nowrap}
+ .processor small::before,.processor small::after{content:"";width:clamp(14px,1.4vw,20px);aspect-ratio:1;opacity:0;transition:opacity .24s ease;background:#b9afff;clip-path:polygon(50% 0,62% 37%,100% 88%,50% 73%,0 88%,38% 37%)}
+ .processor small::after{background:#ff845d}
+ .processor:has(.writing) small::before,.processor:has(.writing) small::after{opacity:1;animation:promptSpark 1.1s ease-in-out infinite alternate}
+ .processor:has(.writing) small::after{animation-delay:-.85s}
+ @keyframes promptSpark{from{transform:scale(.65) rotate(-12deg)}to{transform:scale(1) rotate(12deg)}}
+}
 #excerpt .writing:after{content:"";position:absolute;height:1.2em;width:2px;background:#b2aaff;margin:.12em 0 0 2px}
 .intro .join a[href="#install"]{border:1px solid #777;text-decoration:none}
 .intro .join a[href="#install"]:is(:hover,:focus-visible){background:#4334ff;border-color:#4334ff;color:white}
