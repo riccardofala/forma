@@ -1,7 +1,7 @@
 {
   "name": "forma-by-rf-studio",
-  "version": "1.0.2",
-  "description": "Turn rough notes into creative briefs, build websites, review designs and direct promo films.",
+  "version": "1.0.3",
+  "description": "Turn rough notes into design briefs, websites and promo films. Informed by testing Claude’s Frontend Design and UI UX Pro Max. See Forma in action ↗ forma.riccardofala.com",
   "author": {
     "name": "Riccardo Fala"
   },
