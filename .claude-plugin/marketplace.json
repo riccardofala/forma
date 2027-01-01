@@ -1,0 +1,12 @@
+{
+  "name": "rfstudio",
+  "description": "Open-source design tools by Riccardo Fala.",
+  "owner": { "name": "Riccardo Fala" },
+  "plugins": [
+    {
+      "name": "forma",
+      "source": "./forma",
+      "description": "Creative briefs, design reviews, website builds and promo films from rough notes."
+    }
+  ]
+}

@@ -48,6 +48,20 @@ The [main skill](forma/SKILL.md) loads [specialist guides](forma/references) as 
 
 ## Install
 
+### Claude Code plugin
+
+In Claude Code 2.1.275 or later, paste this command directly into the chat.
+
+```text
+/plugin install forma --marketplace riccardofala/forma
+```
+
+Run `/reload-plugins`, then try `/forma:forma photography site, floating images, like walking through an exhibition`. Use `/forma:forma` in place of `/forma` for all examples. The plugin and manual install use the same skill. Choose one.
+
+For older versions, run `/plugin marketplace add riccardofala/forma` then `/plugin install forma@rfstudio` and restart Claude Code.
+
+### Manual installation
+
 [Download the skill ZIP](https://forma.riccardofala.com/forma.zip) and unzip it. Copy the entire `forma` folder, including `SKILL.md`, `preferences.md` and the `references` folder. Create the parent directories if needed. Back up your preferences before upgrading.
 
 ### Codex
@@ -55,7 +69,7 @@ The [main skill](forma/SKILL.md) loads [specialist guides](forma/references) as 
 1. Copy `forma` to `~/.agents/skills/forma/` for all your projects or `.agents/skills/forma/` inside one project.
 2. Start a new Codex chat, type `$forma`, select Forma and add your notes. If it is missing, restart Codex.
 
-### Claude Code
+### Claude Code (manual)
 
 1. Copy `forma` to `~/.claude/skills/forma/` for all your local projects or `.claude/skills/forma/` inside one project.
 2. Start a new Claude Code session. For a project installation, start it in that project. Type `/forma` followed by your notes.
