@@ -524,16 +524,6 @@ main .intro .join span{font-size:clamp(12px,1vw,15px);line-height:1.55;color:#c7
 @media(max-width:480px){header nav{gap:4px}header nav .cta{padding:8px 10px;font-size:12px}header nav .repo svg{width:19px}}
 
 </style><style>
-header nav .cta,main .intro .join a[href="#install"]{
- display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
- width:max-content;min-height:48px;padding:12px 24px;border:0;border-radius:999px;
- font:500 15px/24px Manrope,sans-serif;letter-spacing:.02em;white-space:nowrap
-}
-@media(max-width:480px){
- header nav .cta,main .intro .join a[href="#install"]{min-height:44px;padding:10px 14px;font-size:13px}
-}
-</style><style>
-@media(max-width:360px){header nav .repo{width:28px}header nav .cta,main .intro .join a[href="#install"]{font-size:12px;padding-inline:12px}}
 </style></head>
 <body id="top"><header><div class="brandBlock"><div class="identity"><a class="forma" href="#top" aria-label="Forma"><svg aria-hidden="true" viewBox="14 0 124 62"><text x="76" y="42" text-anchor="middle" style="font:500 49px Caveat,cursive;letter-spacing:0;text-transform:none" textLength="118" lengthAdjust="spacingAndGlyphs" fill="white">forma</text></svg></a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><p class="designerLine">Built by a designer, for designers.</p></div><nav><a class="repo" href="https://github.com/riccardofala/forma" aria-label="Forma on GitHub"><svg aria-hidden="true" width="23" height="23" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 3.85c.68 0 1.36.09 2 .27 1.52-1.03 2.2-.82 2.2-.82.43 1.1.15 1.92.07 2.12.52.56.83 1.27.83 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.49v2.2c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/></svg></a><a class="cta" href="#install">Get Forma free</a></nav></header>
 <main><div class="hero"><div class="story"><div class="thought"><img src="hero.jpg" alt="" fetchpriority="high">
@@ -1376,4 +1366,31 @@ for(const btn of document.querySelectorAll('#pluginInstall button')){
   },{once:true})
  }
 }
+</script><style>
+:root{--action-height:48px;--action-pad:24px;--action-size:15px}
+@media(max-width:480px){:root{--action-height:44px;--action-pad:14px;--action-size:13px}}
+@media(max-width:360px){header nav .repo{width:28px}:root{--action-pad:12px;--action-size:12px}}
+body :is(header nav .cta,main .intro .join a[href="#install"],#open,#prompt #back,#studyRead,#obRead,#revealStudy,#expand,#pluginInstall .installClaude,#pluginInstall button,.compareTools button,.obRow button,#analyticsNo,#analyticsYes){
+ box-sizing:border-box;min-height:var(--action-height);padding:0 var(--action-pad);border-radius:999px;
+ font:500 var(--action-size)/1.4 Manrope,sans-serif;letter-spacing:.02em;white-space:nowrap;
+ transition:background-color .25s ease,color .25s ease,border-color .25s ease;translate:none
+}
+body :is(header nav .cta,main .intro .join a[href="#install"]){display:inline-flex;align-items:center;justify-content:center;width:max-content;border:0}
+body :is(#revealStudy,#expand,#studyRead,#obRead,#prompt #back,#pluginInstall .installClaude,#pluginInstall button){background:#4334ff;color:white;border:0}
+body :is(header nav .cta,main .intro .join a[href="#install"],#open,#prompt #back,#studyRead,#obRead,#revealStudy,#expand,#pluginInstall .installClaude,#pluginInstall button,.compareTools button,.obRow button,#analyticsNo,#analyticsYes,.reelControls button,#gallery .bar button,.motionPlayer button):is(:hover,:focus-visible){
+ background:#6758ff;color:white;border-color:#6758ff;translate:none
+}
+body#top header nav .cta[hidden]{display:none}
+</style>
+<script>
+const headerAction=document.querySelector('header nav .cta')
+const heroAction=document.querySelector('main .intro .join a')
+function updateHeaderAction(){
+ const pastHero=heroAction.getBoundingClientRect().bottom<=document.querySelector('header').getBoundingClientRect().bottom
+ headerAction.hidden=!pastHero
+}
+updateHeaderAction()
+window.addEventListener('scroll',updateHeaderAction,{passive:true})
+window.addEventListener('resize',updateHeaderAction)
+window.addEventListener('pageshow',updateHeaderAction)
 </script></body></html>
