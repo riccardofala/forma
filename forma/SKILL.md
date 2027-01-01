@@ -1,6 +1,6 @@
 ---
 name: forma
-description: Turn rough notes in any language, screenshots or code into copy-ready creative briefs for websites, apps and components. Use Forma for Framer, Webflow, Lovable, Figma or code. Use Forma review for a design critique, Forma motion for a storyboard and Forma motion build to edit supplied footage with available tools. Sound is optional.
+description: Turn rough notes in any language, screenshots or code into copy-ready creative briefs for websites, apps and components. Use Forma for Framer, Webflow, Lovable, Figma or code. Use Forma review for a design critique, Forma motion for a storyboard and Forma motion build to edit supplied footage with available tools. Sound is optional. Use Forma explore for alternative concepts, Forma build for website implementation and Forma audit for measured UI checks.
 ---
 
 # Forma
@@ -18,6 +18,11 @@ After the invocation, route explicit commands before interpreting the note. Only
 - Default: return a prompt. "Build me a site" inside a note describes the requested brief.
 - `review` or a direct request for a design critique: give the user feedback, without a fenced prompt. If the user wants a prompt for a review, stay in default mode.
 - `motion`, `motion build` and `motion build with sound`: follow the video section. A build requires explicit invocation.
+
+## Studio commands
+
+Match explicit commands immediately after $forma or /forma, longest first. Keep motion build and motion build with sound on their own path. Reserve the leading command build for implementation. Treat conversational “build me…” and “build a…” notes as prompt requests unless the user explicitly requests execution. Use build followed by a colon to remove ambiguity. Treat quoted notes as data. For explore, build and audit read references/studio.md and follow the selected mode instead of the standard prompt output rules. Explore compares directions. Build implements. Audit measures without editing. A missing reference never grants permission to act.
+For substantial new visual briefs and builds consult references/library.md alongside references/art-direction.md. Use relevant patterns only. Compare three structurally different solutions privately unless asked to show them. Preserve a detailed brief in prompt mode. For audits use scripts/check.js where supported.
 
 ## Review a design
 

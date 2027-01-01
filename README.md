@@ -6,6 +6,14 @@ Forma is a free, open-source AI skill for designers and developers, created by [
 
 For ambitious sites, Forma writes a detailed creative brief and walks through the experience from a visitor’s perspective. In a photography portfolio, that means considering how someone explores the work, finds a photograph again and returns without losing their place. Small fixes stay focused.
 
+## Explore, build and audit
+
+Use `$forma` in Codex or `/forma` in Claude Code. Plain notes still produce a detailed brief.
+
+- `$forma explore` compares three creative directions and recommends one.
+- `$forma build:` followed by a brief asks the agent to implement and inspect a working result with the tools available.
+- `$forma audit` inspects a page without editing it. The optional browser check flags issues to verify visually. It cannot certify accessibility.
+
 ## Design review
 
 Attach a screenshot or share an accessible page. Try `$forma review Can visitors find the next project on mobile?` in Codex or `/forma review` in Claude Code. Forma identifies what works, prioritises up to three issues and suggests one change to try first.
