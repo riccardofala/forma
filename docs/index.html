@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offs
 
 .reveal{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:32px;font-size:16px}
 #open,#close{cursor:pointer;border:none;background:#fff;color:#101012;border-radius:32px;font:500 16px Manrope,sans-serif;padding:14px 22px}
-#open span{margin-left:10px}#open:hover{background:#d4fc86}#open:focus-visible{outline-color:white}
+#open span{margin-left:10px}#open:hover{background:#4334ff;color:white}#open:focus-visible{outline-color:white}
 html:has(dialog[open]){overflow:hidden}
 dialog{width:min(820px,94vw);max-width:none;max-height:88dvh;padding:0;border:0;background:#edece7;color:inherit;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
@@ -257,7 +257,7 @@ header nav{font:400 14px/1.42 Manrope,sans-serif;letter-spacing:-.02em;text-tran
 .runs button,#prompt .runs button{border:0;border-radius:24px;padding:0 clamp(12px,2vw,20px);min-height:40px;font:500 15px Manrope,sans-serif;cursor:pointer;background:transparent;color:white}
 .runs button:hover,#prompt .runs button:hover{background:#ffffff20}
 .runs button[aria-pressed=true],#prompt .runs button[aria-pressed=true]{color:#19171d;background:#fff}
-.runs button:focus-visible{outline:2px solid #d4fc86;outline-offset:2px}
+.runs button:focus-visible{outline:2px solid white;outline-offset:2px}
 #brief .original{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 <style>
@@ -418,13 +418,13 @@ header nav a{white-space:nowrap}
 </style><style>
 #screenRead,#obRead,#studyRead,#open,#prompt #back{display:inline-flex;justify-content:center;align-items:center;gap:.35em;cursor:pointer;letter-spacing:-.025em;text-decoration:none;border:none;background:white;color:#101012;border-radius:32px;font:500 16px/1.2 Manrope,sans-serif;padding:14px 22px;min-height:44px}
 #open span{margin:0}
-#screenRead{background:#4334ff;color:white;font-size:clamp(12px,.9vw,14px);padding:9px 12px;white-space:nowrap;width:max-content;min-height:38px;text-align:center}
+#screenRead{font-size:clamp(12px,.9vw,14px);padding:9px 12px;white-space:nowrap;width:max-content;min-height:38px;text-align:center}
 #compare-builds #studyRead{margin-bottom:30px;text-decoration:none;border-bottom:0}
 #studyRead,#obRead{background:#101012;color:white}
-#studyRead:hover,#obRead:hover,#screenRead:hover,#open:hover,#prompt #back:hover{background:#d4fc86;color:#101012}
+#compare-builds #studyRead:hover,#obRead:hover,#screenRead:hover,#open:hover,#prompt #back:hover{background:#4334ff;color:white}
 .materials{align-items:center}
 </style><style>
-:is(#screenRead,#open,#studyRead,#obRead):focus-visible,#prompt #back:focus-visible{background:#d4fc86;color:#101012}
+#compare-builds #studyRead:focus-visible,:is(#screenRead,#open,#studyRead,#obRead):focus-visible,#prompt #back:focus-visible{background:#4334ff;color:white}
 :is(button,.intro .join a,nav a,#studyRead):focus-visible{outline:2px solid #897eff;outline-offset:4px}
 @media (prefers-reduced-motion:no-preference){
  :where(button,.intro .join a,nav a,#studyRead){
