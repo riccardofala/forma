@@ -153,8 +153,9 @@ main{padding-block:clamp(14px,1.8vw,32px) clamp(40px,4vw,70px);text-align:center
 #note .platformHint{font:500 .62em/1.35 Menlo,Consolas,monospace;letter-spacing:-.04em;color:#f4f1ff}
 .thought .scribble{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.thought .scribble{stroke-dasharray:.28 .72;animation:thinkStroke 5.2s ease-in-out both}
-.thought .scribble + .scribble{animation-delay:.15s;stroke-dasharray:.19 .81}
+.thought .scribble{stroke-dasharray:.28 .72;animation:thinkStroke 5.2s ease-in-out both,thoughtDrift 15s linear 5.2s infinite}
+.thought .scribble + .scribble{animation-delay:.15s,5.35s;animation-duration:5.2s,19s;stroke-dasharray:.19 .81}
+@keyframes thoughtDrift{0%{opacity:0;stroke-dashoffset:-2}12%,88%{opacity:.66}50%{opacity:.9}100%{opacity:0;stroke-dashoffset:-3}}
 @keyframes thinkStroke{0%{opacity:0;stroke-dashoffset:.28}12%{opacity:.9}35%{stroke-dashoffset:-.7}55%{opacity:.65;stroke-dashoffset:-1.1}85%{opacity:.9}100%{opacity:0;stroke-dashoffset:-2}}
 }
 @media(max-width:600px){
@@ -475,9 +476,9 @@ header .identity .rf{transform:translate(calc(45px * var(--reveal)),calc(-12px *
 .processor .promptStars{width:clamp(28px,2.5vw,38px);height:auto;overflow:visible;flex:none}
 .promptStars path{transform-origin:center;transform-box:fill-box}
 @media(prefers-reduced-motion:no-preference){
- .processor:has(.writing) .promptStars path{animation:twinkle 1.2s ease-in-out infinite}
- .processor:has(.writing) .promptStars g path{animation-delay:.35s}
- @keyframes twinkle{50%{transform:translateY(-2px) rotate(12deg) scale(.78);opacity:.74}}
+ .processor .promptStars path{animation:twinkle 4.8s ease-in-out infinite}
+ .processor .promptStars g path{animation-duration:5.6s;animation-delay:-2s}
+ @keyframes twinkle{50%{transform:translateY(-2px) rotate(9deg) scale(.85);opacity:.74}}
 }
 #excerpt .writing:after{content:"";position:absolute;height:1.2em;width:2px;background:#b2aaff;margin:.12em 0 0 2px}
 .intro .join a[href="#install"]{border:1px solid #777;text-decoration:none}
