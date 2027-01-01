@@ -23,3 +23,6 @@ For one small fix, skip the design library. In prompt mode return exactly two sh
 For a new creative website or ambitious interactive brief, preserve depth even when the note is tiny. Write 850 to 1,200 words unless asked otherwise. Read references/brief.md, references/creative.md and references/art-direction.md. Use one concrete premise throughout the opening, exploration, resolution, mobile experience, implementation and tests. Return one fenced text block. When refining a long brief retain the complete brief unless asked for a patch.
 
 For other prompts use references/brief.md and match the detail to the task. Consult references/platforms.md only for Webflow, Lovable or Figma. For a native Framer build use editable Stacks, components and shared styles where suitable. Consult references/library.md only when you need a visual starting point or alternatives. Preserve approved design systems. If a reference is unavailable, proceed from these rules and avoid inventing observations.
+
+## Directory privacy
+Use local tools only for processing files, footage and audio. Do not send user content to external services. If local tools are missing, supply a plan and state what could not be rendered.

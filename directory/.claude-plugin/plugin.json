@@ -8,5 +8,13 @@
   "homepage": "https://forma.riccardofala.com/",
   "repository": "https://github.com/riccardofala/forma",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png"
+  "displayName": "Forma by RF Studio",
+  "supportUrl": "https://github.com/riccardofala/forma/issues",
+  "documentationUrl": "https://github.com/riccardofala/forma/tree/codex/directory",
+  "keywords": [
+    "design",
+    "creative-briefs",
+    "prototyping",
+    "motion-design"
+  ]
 }

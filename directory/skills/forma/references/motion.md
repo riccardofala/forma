@@ -11,7 +11,7 @@ Before a build, verify the supplied files open and check for a renderer, an enco
 ### Sound direction
 
 - For an existing film lock the picture. Measure duration and frame rate, inspect edits, and preserve the original. Choose a distinctive motif from the visual concept. Map sparse accents to physical actions and reserve space for quiet. Let the last sound resolve before the cut.
-- Check which audio tools the host provides. Use the Sound skill when available for original instrumental music and separate foley. Follow the host’s audio workflow. Never imitate an identifiable tune. Omit voice unless expressly requested. If generation is unavailable, report the limitation and provide timed cues instead of silently substituting a track.
+- Check which audio tools the host provides. Use local audio tools when available for original instrumental music and separate foley. Follow the host’s audio workflow. Never imitate an identifiable tune. Omit voice unless expressly requested. If generation is unavailable, report the limitation and provide timed cues instead of silently substituting a track.
 - Listen to the stems. Trim, place and balance each cue against the frames. Keep effects clear without masking the music. Check the encoded mix for clipping and abrupt ends. Export a separate H.264 MP4 with AAC audio, copying the original video stream where compatible. Verify sync, duration and streams. Deliver the private preview and a reusable audio mix. Keep the silent master, stems and edit recipe. Never publish automatically.
 
 ### Directing a short film
