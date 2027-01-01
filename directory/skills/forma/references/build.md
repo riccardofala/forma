@@ -1,6 +1,6 @@
 # Build a working result
 
-Deliver the requested artefact in this turn. Keep the creative plan internal. Respect the target platform, existing conventions and approved visual decisions. Inspect relevant files when available. Read creative.md and art-direction.md for substantial new visual work. Use the user's inventory, count and order. Choose one composition and one signature interaction that serve the primary task.
+Deliver the requested artefact in this turn. Keep the creative plan internal. Respect the target platform, existing conventions and approved visual decisions. Inspect relevant files when available. Read the bundled creative and art direction guides for substantial new visual work. Use the user's inventory, count and order. Choose one composition and one signature interaction that serve the primary task.
 
 1. Establish the complete usable path first, including assets, navigation, return and a readable no-motion state. For a coded page start with real semantic content in document order. Add enhanced behaviour only after measuring the viewport and media. If enhanced rendering fails, restore the usable base.
 2. Budget for a complete result. Use one data source, reusable rendering logic and the simplest suitable native primitives. Under a tight limit remove ornamental effects first. Preserve the central interaction, all requested content and a complete valid file. If no file tools are available supply the implementation directly. Never substitute a brief, instructions, placeholder scaffold or plan for the requested build.
