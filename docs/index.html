@@ -378,8 +378,8 @@ footer{flex-wrap:wrap;gap:12px}
 body>footer a:is(:hover,:focus-visible){color:inherit;text-decoration:none}
 #analyticsSettings:is(:hover,:focus-visible){opacity:1}
 @media(prefers-reduced-motion:no-preference){
- body>footer .arrowUpRight{transition:transform .25s ease}
- body>footer a:is(:hover,:focus-visible) .arrowUpRight{transform:translate(3px,-3px)}
+ a[href^="http"] .arrowUpRight{transition:transform .25s ease}
+ a[href^="http"]:is(:hover,:focus-visible) .arrowUpRight{transform:translate(3px,-3px)}
  #analyticsSettings{transition:opacity .25s ease}
 }
 #install .setup li,#install .spread p:not(.designerLine),body>footer{color:#edece7}
@@ -1212,7 +1212,7 @@ Use <code>motion</code> for a written plan, <code>motion build</code> to render 
 <div>Run <code>/reload-plugins</code>, then type <code>/forma:forma</code> followed by your idea.</div>
 
 <br><small>Manual downloads</small>
-For Claude chat, upload the <a href="forma-claude.zip" download>Claude ZIP</a> intact in <a href="https://claude.ai/plugins">Claude Plugins</a>. For a manual Claude Code install, unzip the <a href="forma.zip" download>skill ZIP</a> into <code>~/.claude/skills/</code> and use <code>/forma</code>. Choose just one installation method.
+For Claude chat, upload the <a href="forma-claude.zip" download>Claude ZIP</a> intact in <a href="https://claude.ai/plugins">Claude Plugins<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>. For a manual Claude Code install, unzip the <a href="forma.zip" download>skill ZIP</a> into <code>~/.claude/skills/</code> and use <code>/forma</code>. Choose just one installation method.
 </details>
 <div class="supportLinks"><a href="https://github.com/riccardofala/forma">Source on GitHub<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <span aria-hidden="true">·</span> <a href="https://rfstudio7.gumroad.com/l/forma">Download or support Forma on Gumroad<svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </div><style>
