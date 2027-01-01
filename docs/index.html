@@ -466,11 +466,14 @@ header .identity .rf{transform:translate(calc(45px * var(--reveal)),calc(-12px *
 @media(max-width:800px){.story .mobileWire{display:block;position:absolute;top:89%;left:60%;width:10%;height:calc(11% + 27px)}}
 .hero h1{letter-spacing:-.043em}
 .intro .join a.installClaude{opacity:1}
-#excerpt{display:grid;min-height:4.5em;text-align:left}
+#excerpt{display:grid;min-width:0;width:100%;height:10.5em;overflow:hidden;text-align:left;mask-image:linear-gradient(black 75%,rgba(0,0,0,.48))}
+#excerpt span,#excerpt::before{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+@media(min-width:801px) and (max-width:1050px){#excerpt{height:7.5em}#excerpt span,#excerpt::before{-webkit-line-clamp:5}}
 #excerpt::before,#excerpt span{grid-area:1/1;overflow-wrap:anywhere}
 #excerpt::before{content:attr(data-preview);visibility:hidden}
 #excerpt .writing:after{content:"";position:absolute;height:1.2em;width:2px;background:#b2aaff;margin:.12em 0 0 2px}
 .intro .join a[href="#install"]{border:1px solid #777;text-decoration:none}
+.intro .join a[href="#install"]:is(:hover,:focus-visible){background:#4334ff;border-color:#4334ff;color:white}
 @media(min-width:801px) and (max-width:980px){.heroSwitch:not([hidden]){gap:2px}.heroSwitch button{width:30px}.story .processor{gap:9px}#excerpt{font-size:12px}}
 </style></head>
 <body id="top"><header><div class="brandBlock"><div class="identity"><a class="forma" href="#top" aria-label="Forma"><svg aria-hidden="true" viewBox="14 0 124 62"><text x="76" y="42" text-anchor="middle" style="font:500 49px Caveat,cursive;letter-spacing:0;text-transform:none" textLength="118" lengthAdjust="spacingAndGlyphs" fill="white">forma</text></svg></a><a class="rf" href="https://riccardofala.com" aria-label="Riccardo Fala"><b>R<i>–</i>F</b></a></div><p class="designerLine">Built by a designer, for designers.</p></div><nav><a href="https://github.com/riccardofala/forma"><span class="wide">Free and open source</span><span class="compact">GitHub</span><svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="cta" href="https://rfstudio7.gumroad.com/l/forma"><span class="wide">Get on Gumroad</span><span class="compact">Gumroad</span><svg class="arrowUpRight" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></header>
@@ -968,7 +971,7 @@ function previewPrompt(i,delay=2050){
  clearTimeout(typingTimer)
  const el=document.querySelector('#excerpt')
  const words=examples[i].slice(2).join(' ').trim().split(/\s+/)
- const message=words.slice(0,words.findIndex((w,j)=>j>=7&&j<14&&w.endsWith('.'))+1||11).join(' ').replace(/[.,:;]$/,'')+'…'
+ const message=words.join(' ').slice(0,240).replace(/ [^ ]*$/,'')+'…'
  el.setAttribute('aria-label',message)
  const text=document.createElement('span')
  text.setAttribute('aria-hidden','true')
@@ -979,7 +982,7 @@ function previewPrompt(i,delay=2050){
  function tick(){
   text.textContent=message.slice(0,++n)
   text.classList.toggle('writing',n<message.length)
-  if(n<message.length)typingTimer=setTimeout(tick,22)
+  if(n<message.length)typingTimer=setTimeout(tick,12)
  }
  typingTimer=setTimeout(tick,delay)
 }
