@@ -1,0 +1,12 @@
+{
+  "name": "forma-by-rf-studio",
+  "version": "1.0.0",
+  "description": "Turn rough notes into creative briefs, build websites, review designs and direct promo films.",
+  "author": {
+    "name": "Riccardo Fala"
+  },
+  "homepage": "https://forma.riccardofala.com/",
+  "repository": "https://github.com/riccardofala/forma",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png"
+}
