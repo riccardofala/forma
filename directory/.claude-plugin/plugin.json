@@ -1,7 +1,7 @@
 {
   "name": "forma-by-rf-studio",
-  "version": "1.0.4",
-  "description": "Turn rough notes into design briefs, websites and promo films. Informed by testing Claude’s Frontend Design and UI UX Pro Max. See Forma in action ↗ Follow the link under Source.",
+  "version": "1.0.5",
+  "description": "Turn rough design notes into clear briefs, websites and promo films. Write messy, in any language. Free and open source, made by a designer.",
   "author": {
     "name": "Riccardo Fala"
   },
