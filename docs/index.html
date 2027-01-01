@@ -476,9 +476,10 @@ header .identity .rf{transform:translate(calc(45px * var(--reveal)),calc(-12px *
 .processor .promptStars{width:clamp(28px,2.5vw,38px);height:auto;overflow:visible;flex:none}
 .promptStars path{transform-origin:center;transform-box:fill-box}
 @media(prefers-reduced-motion:no-preference){
- .processor .promptStars path{animation:twinkle 4.8s ease-in-out infinite}
- .processor .promptStars g path{animation-duration:5.6s;animation-delay:-2s}
- @keyframes twinkle{50%{transform:translateY(-2px) rotate(9deg) scale(.85);opacity:.74}}
+ .processor .promptStars path{animation:twinkle 4.8s ease-in-out infinite,starTurn 18s linear infinite}
+ .processor .promptStars g path{animation-duration:5.6s,14s;animation-delay:-2s,0s}
+ @keyframes starTurn{to{rotate:1turn}}
+ @keyframes twinkle{50%{transform:translateY(-2px) scale(.85);opacity:.74}}
 }
 #excerpt .writing:after{content:"";position:absolute;height:1.2em;width:2px;background:#b2aaff;margin:.12em 0 0 2px}
 .intro .join a[href="#install"]{border:1px solid #777;text-decoration:none}
