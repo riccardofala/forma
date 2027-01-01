@@ -1373,22 +1373,35 @@ for(const btn of document.querySelectorAll('#pluginInstall button')){
 body :is(header nav .cta,main .intro .join a[href="#install"],#open,#prompt #back,#studyRead,#obRead,#revealStudy,#expand,#pluginInstall .installClaude,#pluginInstall button,.compareTools button,.obRow button,#analyticsNo,#analyticsYes){
  box-sizing:border-box;min-height:var(--action-height);padding:0 var(--action-pad);border-radius:999px;
  font:500 var(--action-size)/1.4 Manrope,sans-serif;letter-spacing:.02em;white-space:nowrap;
- transition:background-color .25s ease,color .25s ease,border-color .25s ease;translate:none
+ transition:var(--action-transition,background-color .25s ease,color .25s ease,border-color .25s ease);translate:none
 }
 body :is(header nav .cta,main .intro .join a[href="#install"]){display:inline-flex;align-items:center;justify-content:center;width:max-content;border:0}
 body :is(#revealStudy,#expand,#studyRead,#obRead,#prompt #back,#pluginInstall .installClaude,#pluginInstall button){background:#4334ff;color:white;border:0}
-body :is(header nav .cta,main .intro .join a[href="#install"],#open,#prompt #back,#studyRead,#obRead,#revealStudy,#expand,#pluginInstall .installClaude,#pluginInstall button,.compareTools button,.obRow button,#analyticsNo,#analyticsYes,.reelControls button,#gallery .bar button,.motionPlayer button):is(:hover,:focus-visible){
+body :is(header nav .cta,main .intro .join a[href="#install"],#prompt #back,#studyRead,#obRead,#revealStudy,#expand,#pluginInstall .installClaude,#pluginInstall button,.compareTools button,.obRow button,#analyticsNo,#analyticsYes,.reelControls button,#gallery .bar button,.motionPlayer button):is(:hover,:focus-visible){
  background:#6758ff;color:white;border-color:#6758ff;translate:none
 }
-body#top header nav .cta[hidden]{display:none}
+body#top #open:is(:hover,:focus-visible){background:#d8d2ff;color:#151325;translate:none}
+header nav .cta[inert]{opacity:0;transform:translateY(-5px);pointer-events:none}
+header nav:has(.cta[inert]) .repo{transform:translateX(var(--action-space))}
+@media(prefers-reduced-motion:no-preference){
+ header nav.ready .cta{--action-transition:opacity .25s ease,transform .3s ease,background-color .25s ease,color .25s ease}
+ header nav.ready .repo{transition:transform .3s ease,color .25s ease}
+}
 </style>
 <script>
 const headerAction=document.querySelector('header nav .cta')
 const heroAction=document.querySelector('main .intro .join a')
 function updateHeaderAction(){
  const pastHero=heroAction.getBoundingClientRect().bottom<=document.querySelector('header').getBoundingClientRect().bottom
- headerAction.hidden=!pastHero
+ if(headerAction.inert===pastHero) headerAction.inert=!pastHero
 }
+const actionNav=headerAction.parentElement
+new ResizeObserver(()=>{
+ const space=headerAction.offsetWidth+parseFloat(getComputedStyle(actionNav).columnGap)
+ actionNav.style.setProperty('--action-space',space+'px')
+ if(!actionNav.classList.contains("ready")) requestAnimationFrame(()=>actionNav.classList.add("ready"))
+ updateHeaderAction()
+}).observe(actionNav)
 updateHeaderAction()
 window.addEventListener('scroll',updateHeaderAction,{passive:true})
 window.addEventListener('resize',updateHeaderAction)
