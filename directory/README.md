@@ -11,7 +11,7 @@ Try these in Claude Code.
 /forma-by-rf-studio:forma motion plan a 20-second silent promo from my screen recording
 ```
 
-The directory edition contains one skill and no executable scripts. Audits use the inspection tools available in your session. Film rendering requires local video tools. Sound is optional.
+The directory edition contains one skill and no executable scripts. Audits use the inspection tools available in your session. Film rendering requires local video tools. Optional sound includes non-musical effects and requested voiceover. Music generation is unavailable in this edition.
 
 ## Data handling
 
